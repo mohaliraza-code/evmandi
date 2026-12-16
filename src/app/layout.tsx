@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     "EV Mandi: Pakistan's EV marketplace. Buy and sell electric bikes, electric scooty, EV cars and spare parts. Post your ad free.",
   openGraph: { siteName: "EV Mandi", type: "website", locale: "en_PK" },
   alternates: { canonical: "/" },
+  robots: process.env.NOINDEX === "1" ? { index: false, follow: false } : undefined,
 };
 
 export const viewport: Viewport = { themeColor: "#0A0A0A", width: "device-width", initialScale: 1, viewportFit: "cover" };
