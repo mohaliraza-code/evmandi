@@ -38,8 +38,8 @@ export default async function Done({ params }: { params: Promise<{ id: string }>
               <h2 style={{ fontSize: "1.3rem", display: "flex", gap: 8, alignItems: "center" }}><Icon name="star" /> {t.pPayTitle}</h2>
               <p className="hint" style={{ fontSize: ".95rem" }}>{t.pPaySub}</p>
               <div className="acct"><span>{t.pPayAmount} ({l.featuredDays} {t.pDays})</span><b>{amountText}</b></div>
-              {PAYMENT.jazzcash && <div className="acct"><span>JazzCash · {PAYMENT.title}</span><b>{PAYMENT.jazzcash}</b></div>}
-              {PAYMENT.easypaisa && <div className="acct"><span>Easypaisa · {PAYMENT.title}</span><b>{PAYMENT.easypaisa}</b></div>}
+              {PAYMENT.jazzcash && <div className="acct"><span>JazzCash{PAYMENT.title && ` · ${PAYMENT.title}`}</span><b>{PAYMENT.jazzcash}</b></div>}
+              {PAYMENT.easypaisa && <div className="acct"><span>Easypaisa{PAYMENT.title && ` · ${PAYMENT.title}`}</span><b>{PAYMENT.easypaisa}</b></div>}
               {!PAYMENT.jazzcash && !PAYMENT.easypaisa && (
                 <a className="btn wa" href={waLink(`Featured payment for my ad "${l.title}" (${amountText}). Ad ID: ${l.id.slice(0, 8)}`, SITE.whatsapp)} target="_blank" rel="noopener">
                   <WhatsAppIcon /> {t.pPayWa}

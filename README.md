@@ -16,9 +16,12 @@ With no Supabase keys the site runs in **demo mode**: 12 sample e-bike ads, kept
 ## Go live
 
 1. **Supabase**: create a project, open SQL Editor, paste `supabase/migrations/0001_init.sql`, Run.
-2. **Vercel**: import this repo and add the variables from `.env.example`:
+2. **Hostinger** (Business plan, Node.js web app): hPanel > Websites > Add website > Node.js app > import this GitHub repo.
+   Framework Next.js, Node 22, build `npm run build`, start `npm start`. Add the variables from `.env.example`:
    `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_PASSWORD`, `JAZZCASH_NUMBER`, `EASYPAISA_NUMBER`, `PAYMENT_ACCOUNT_TITLE`.
-3. **Domain**: in Vercel add `evmandi.com`, then in Hostinger DNS point the records Vercel shows (DNS stays on Hostinger).
+   Every push to `main` redeploys. (Vercel also works: import the repo and add the same variables.)
+
+The old Hostinger pages (blog posts, EV Softwares, EV car price calculator, Google verification file) are in `public/` and keep their exact URLs.
 
 ## What's here
 

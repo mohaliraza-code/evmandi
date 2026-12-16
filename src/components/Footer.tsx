@@ -10,6 +10,7 @@ export function Footer({ t }: { t: Dict }) {
           {CATEGORIES.map((c) => <a key={c.slug} href={`/${c.slug}`}>{c.singular}</a>)}
           <a href="/blog/electric-bike-price-pakistan-lithium-vs-lead-acid/">{t.guides}</a>
           <a href="/ev-softwares/">{t.softwares}</a>
+          <a href="/ev-car-price-calculator/">EV Car Price Calculator</a>
           <a href="/post-ad">{t.postAd}</a>
         </nav>
         <p>evmandi.com · © {new Date().getFullYear()} EV Mandi</p>

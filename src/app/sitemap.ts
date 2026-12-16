@@ -10,6 +10,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: u("/"), changeFrequency: "daily", priority: 1 },
     ...LIVE_CATEGORIES.map((c) => ({ url: u(`/${c.slug}`), changeFrequency: "hourly" as const, priority: 0.9 })),
     { url: u("/post-ad"), changeFrequency: "monthly", priority: 0.5 },
+    { url: u("/blog/electric-bike-price-pakistan-lithium-vs-lead-acid/"), changeFrequency: "monthly", priority: 0.7 },
+    { url: u("/blog/ev-software-manufacturers-showrooms-dealers-pakistan/"), changeFrequency: "monthly", priority: 0.6 },
+    { url: u("/ev-softwares/"), changeFrequency: "monthly", priority: 0.6 },
+    { url: u("/ev-car-price-calculator/"), changeFrequency: "monthly", priority: 0.7 },
   ];
   const ads = [];
   for (const c of LIVE_CATEGORIES) {
