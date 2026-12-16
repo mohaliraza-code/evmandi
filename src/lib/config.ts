@@ -57,7 +57,7 @@ export type BatteryType = (typeof BATTERY_TYPES)[number];
 export const PAYMENT = {
   jazzcash: process.env.JAZZCASH_NUMBER || "",
   easypaisa: process.env.EASYPAISA_NUMBER || "0300-4451116",
-  title: process.env.PAYMENT_ACCOUNT_TITLE || "",
+  title: process.env.PAYMENT_ACCOUNT_TITLE || "Muhammad Ali Raza",
 };
 
 export const waLink = (text: string, phone = SITE.whatsapp) =>
