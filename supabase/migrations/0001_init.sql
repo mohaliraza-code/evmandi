@@ -54,11 +54,10 @@ language sql security definer set search_path = public as $$
   update public.listings set views = views + 1 where id = listing_id and status = 'active';
 $$;
 
--- Row level security: the website server uses the service role key, so the
--- public (anon) key can only ever read live ads.
+-- Row level security on, with no policies: only the website server (service
+-- role key) can read or write. The public anon key gets nothing.
 alter table public.listings enable row level security;
-drop policy if exists "read live ads" on public.listings;
-create policy "read live ads" on public.listings for select to anon, authenticated using (status = 'active');
+revoke execute on function public.increment_views(uuid) from anon, authenticated;
 
 -- Storage: ad photos are public, payment screenshots are private.
 insert into storage.buckets (id, name, public) values ('listing-photos', 'listing-photos', true) on conflict (id) do nothing;
