@@ -26,6 +26,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const { category } = await params;
   const sp = await searchParams;
   const seo = SEO[category];
+  if (!seo) return {};
   const city = typeof sp.city === "string" ? sp.city : "";
   return {
     title: city ? seo.title.replace("in Pakistan", `in ${city}`) : seo.title,

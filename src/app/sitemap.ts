@@ -9,6 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = [
     { url: u("/"), changeFrequency: "daily", priority: 1 },
     ...LIVE_CATEGORIES.map((c) => ({ url: u(`/${c.slug}`), changeFrequency: "hourly" as const, priority: 0.9 })),
+    { url: u("/price-calculator"), changeFrequency: "monthly", priority: 0.8 },
     { url: u("/post-ad"), changeFrequency: "monthly", priority: 0.5 },
     { url: u("/blog/electric-bike-price-pakistan-lithium-vs-lead-acid/"), changeFrequency: "monthly", priority: 0.7 },
     { url: u("/blog/ev-software-manufacturers-showrooms-dealers-pakistan/"), changeFrequency: "monthly", priority: 0.6 },

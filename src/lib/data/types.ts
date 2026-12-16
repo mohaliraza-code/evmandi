@@ -17,6 +17,8 @@ export type Listing = {
   area: string;
   batteryType: BatteryType | null;
   batteryCapacity: string;
+  batteryHealth: number | null; // 1–100 %, as the seller says
+  batteryVerified: boolean; // EV Mandi checked the battery health (set from admin)
   rangeKm: number | null;
   topSpeed: number | null;
   motorWatts: number | null;
@@ -39,7 +41,7 @@ export type Listing = {
 
 export type NewListing = Omit<
   Listing,
-  "id" | "slug" | "status" | "featuredUntil" | "paymentStatus" | "paymentRef" | "paymentProof" | "views" | "createdAt" | "images"
+  "id" | "slug" | "status" | "batteryVerified" | "featuredUntil" | "paymentStatus" | "paymentRef" | "paymentProof" | "views" | "createdAt" | "images"
 >;
 
 export type Sort = "featured" | "newest" | "price-asc" | "price-desc";
@@ -74,6 +76,7 @@ export interface Store {
   adminList(status: ListingStatus | "payments"): Promise<Listing[]>;
   setStatus(id: string, status: ListingStatus): Promise<void>;
   verifyPayment(id: string): Promise<void>;
+  setBatteryVerified(id: string, verified: boolean): Promise<void>;
   bulkCreate(rows: NewListing[]): Promise<number>;
 }
 

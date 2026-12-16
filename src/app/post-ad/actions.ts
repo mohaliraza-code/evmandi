@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache";
 import { BATTERY_TYPES, CITIES, FEATURED_DAYS, getCategory, type BatteryType, type FeaturedDays } from "@/lib/config";
 import { getStore, type NewListing } from "@/lib/data";
 
+const health = (n: number | null) => (n && n >= 1 && n <= 100 ? n : null);
+
 export type PostState = { error?: string; field?: string } | null;
 
 const str = (f: FormData, k: string, max = 200) => String(f.get(k) ?? "").trim().slice(0, max);
@@ -47,6 +49,7 @@ export async function createAd(_prev: PostState, f: FormData): Promise<PostState
     area: str(f, "area", 60),
     batteryType: BATTERY_TYPES.includes(battery) ? battery : null,
     batteryCapacity: str(f, "batteryCapacity", 30),
+    batteryHealth: health(int(f, "batteryHealth")),
     rangeKm: int(f, "rangeKm"),
     topSpeed: int(f, "topSpeed"),
     motorWatts: int(f, "motorWatts"),

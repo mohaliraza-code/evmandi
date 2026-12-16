@@ -9,7 +9,7 @@ type Row = Record<string, any>; // eslint-disable-line @typescript-eslint/no-exp
 const toListing = (r: Row): Listing => ({
   id: r.id, slug: r.slug, category: r.category, title: r.title, brand: r.brand, model: r.model, year: r.year,
   condition: r.condition, price: r.price, city: r.city, area: r.area, batteryType: r.battery_type,
-  batteryCapacity: r.battery_capacity, rangeKm: r.range_km, topSpeed: r.top_speed, motorWatts: r.motor_watts,
+  batteryCapacity: r.battery_capacity, batteryHealth: r.battery_health ?? null, batteryVerified: !!r.battery_verified, rangeKm: r.range_km, topSpeed: r.top_speed, motorWatts: r.motor_watts,
   mileageKm: r.mileage_km, description: r.description, images: r.images || [], sellerName: r.seller_name,
   sellerPhone: r.seller_phone, sellerType: r.seller_type, status: r.status, featuredDays: r.featured_days,
   featuredUntil: r.featured_until, paymentStatus: r.payment_status, paymentRef: r.payment_ref,
@@ -18,7 +18,7 @@ const toListing = (r: Row): Listing => ({
 
 const toRow = (l: NewListing) => ({
   category: l.category, title: l.title, brand: l.brand, model: l.model, year: l.year, condition: l.condition,
-  price: l.price, city: l.city, area: l.area, battery_type: l.batteryType, battery_capacity: l.batteryCapacity,
+  price: l.price, city: l.city, area: l.area, battery_type: l.batteryType, battery_capacity: l.batteryCapacity, battery_health: l.batteryHealth,
   range_km: l.rangeKm, top_speed: l.topSpeed, motor_watts: l.motorWatts, mileage_km: l.mileageKm,
   description: l.description, seller_name: l.sellerName, seller_phone: l.sellerPhone, seller_type: l.sellerType,
   featured_days: l.featuredDays,
@@ -107,6 +107,9 @@ export function supabaseStore(url: string, key: string): Store {
         }
       }
       return out;
+    },
+    async setBatteryVerified(id, verified) {
+      ok(await sb.from("listings").update({ battery_verified: verified }).eq("id", id));
     },
     async setStatus(id, status) {
       ok(await sb.from("listings").update({ status }).eq("id", id));

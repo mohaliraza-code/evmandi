@@ -46,7 +46,7 @@ export default async function AdPage({ params }: Props) {
   const specs: [string, string | null][] = [
     [t.brand, l.brand], [t.model, l.model], [t.year, l.year ? String(l.year) : null],
     [t.condition, l.condition === "new" ? t.new : t.used], [t.battery, l.batteryType ? t[l.batteryType] : null],
-    [t.batteryCapacity, l.batteryCapacity || null], [t.range, l.rangeKm ? `${l.rangeKm} km` : null],
+    [t.batteryCapacity, l.batteryCapacity || null], [t.batteryHealth, l.batteryHealth ? `${l.batteryHealth}%${l.batteryVerified ? ` · ${t.batteryVerified}` : ""}` : null], [t.range, l.rangeKm ? `${l.rangeKm} km` : null],
     [t.topSpeed, l.topSpeed ? `${l.topSpeed} km/h` : null], [t.motor, l.motorWatts ? `${l.motorWatts} W` : null],
     [t.mileage, l.condition === "used" && l.mileageKm ? `${l.mileageKm.toLocaleString("en-PK")} km` : null],
     [t.location, [l.area, l.city].filter(Boolean).join(", ")],
@@ -72,6 +72,7 @@ export default async function AdPage({ params }: Props) {
                 {isFeatured(l) && <span className="badge gold"><Icon name="star" size={12} /> {t.featured}</span>}
                 {l.status === "sold" && <span className="badge gray">{t.sold}</span>}
                 {l.sample && <span className="badge gray">{t.sample}</span>}
+                {l.batteryHealth && l.batteryVerified ? <span className="badge" title={t.batteryVerifiedTip}><Icon name="shield" size={12} /> {t.batteryVerified} · {l.batteryHealth}%</span> : null}
               </div>
               <h1>{l.title}</h1>
               <div className="price">{priceFull(l.price)}</div>
@@ -87,6 +88,12 @@ export default async function AdPage({ params }: Props) {
                 {specs.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
               </dl>
             </div>
+            {l.condition === "used" && l.status !== "sold" && (
+              <div className="pricecheck">
+                <div><b>{t.pcTitle}</b><p>{t.pcText}</p></div>
+                <a className="btn sm dark" href={`/price-calculator?${new URLSearchParams({ price: String(l.price), ...(l.year ? { year: String(l.year) } : {}), ...(l.batteryType ? { battery: l.batteryType } : {}), ...(l.batteryHealth ? { health: String(l.batteryHealth) } : {}) })}`}>{t.pcBtn}</a>
+              </div>
+            )}
             {l.description && (
               <div className="panel stack">
                 <h2 style={{ fontSize: "1.2rem" }}>{t.description}</h2>

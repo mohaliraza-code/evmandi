@@ -2,6 +2,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import type { Dict } from "@/lib/i18n";
 import { createAd, type PostState } from "./actions";
+import { TYPICAL_NEW_PRICE, estimate, type Battery } from "@/lib/valuation";
 
 type Cat = { slug: string; name: string; featured: Record<number, number>; brands: string[] };
 type Photo = { file: File; url: string };
@@ -149,6 +150,13 @@ export function PostAdForm({ t, cats, cities }: { t: Dict; cats: Cat[]; cities: 
             <label htmlFor="batteryCapacity">{t.batteryCapacity}</label>
             <input id="batteryCapacity" name="batteryCapacity" className="input" maxLength={30} placeholder="72V 32Ah" />
           </div>
+          {condition === "used" && (
+            <div className="field">
+              <label htmlFor="batteryHealth">{t.batteryHealth}</label>
+              <input id="batteryHealth" name="batteryHealth" className="input" inputMode="numeric" pattern="[0-9]{1,3}" placeholder="85" />
+              <small className="hint">{t.batteryHealthHint}</small>
+            </div>
+          )}
           <div className="field">
             <label htmlFor="rangeKm">{t.range} (km)</label>
             <input id="rangeKm" name="rangeKm" className="input" inputMode="numeric" pattern="[0-9]{1,4}" placeholder="80" />
@@ -168,6 +176,7 @@ export function PostAdForm({ t, cats, cities }: { t: Dict; cats: Cat[]; cities: 
             </div>
           )}
         </div>
+        {condition === "used" && <FairPrice t={t} />}
         <div className="field">
           <label htmlFor="description">{t.pDesc}</label>
           <textarea id="description" name="description" className="input" maxLength={3000} placeholder={t.pDescHint} />
@@ -273,5 +282,49 @@ export function PostAdForm({ t, cats, cities }: { t: Dict; cats: Cat[]; cities: 
         </div>
       </fieldset>
     </form>
+  );
+}
+
+/** Suggests a fair asking price from the fields the seller already filled in. */
+function FairPrice({ t }: { t: Dict }) {
+  const [newPrice, setNewPrice] = useState("");
+  const [result, setResult] = useState<number | null>(null);
+  const val = (id: string) => (document.getElementById(id) as HTMLInputElement | null)?.value || "";
+  const num = (s: string) => Number(s.replace(/[^0-9]/g, "")) || 0;
+  const suggest = () => {
+    const battery = (val("batteryType") || "lithium") as Battery;
+    const v = estimate({
+      kind: "bike",
+      newPrice: num(newPrice) || TYPICAL_NEW_PRICE[battery],
+      year: num(val("year")) || new Date().getFullYear() - 1,
+      battery,
+      batteryHealth: num(val("batteryHealth")) || undefined,
+      condition: "good",
+      km: num(val("mileageKm")) || undefined,
+    });
+    setResult(v ? v.fair : null);
+  };
+  const use = () => {
+    const el = document.getElementById("price") as HTMLInputElement | null;
+    if (el && result) { el.value = String(result); el.focus(); }
+  };
+  return (
+    <div className="fairbox">
+      <b>{t.fpTitle}</b>
+      <div className="row">
+        <div className="field">
+          <label htmlFor="fp-new">{t.fpNew}</label>
+          <input id="fp-new" className="input" inputMode="numeric" value={newPrice} onChange={(e) => setNewPrice(e.target.value)} placeholder="285000" />
+        </div>
+        <button type="button" className="btn dark" onClick={suggest}>{t.fpBtn}</button>
+      </div>
+      {result !== null && (
+        <div className="row" style={{ alignItems: "center" }}>
+          <span>{t.fpResult}: <b>Rs {result.toLocaleString("en-PK")}</b></span>
+          <button type="button" className="btn sm" onClick={use}>{t.fpUse}</button>
+        </div>
+      )}
+      <small className="hint">{t.fpNote} <a href="/price-calculator" target="_blank">{t.priceCalc}</a></small>
+    </div>
   );
 }

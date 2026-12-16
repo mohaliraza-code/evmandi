@@ -28,6 +28,7 @@ export function ListingCard({ l, t, priority }: { l: Listing; t: Dict; priority?
           {l.year && <li>{l.year}</li>}
           <li>{l.condition === "new" ? t.new : t.used}</li>
           {l.batteryType && <li>{t[l.batteryType]}</li>}
+          {l.batteryHealth ? <li className={l.batteryVerified ? "ok" : ""} title={l.batteryVerified ? t.batteryVerifiedTip : undefined}>{l.batteryVerified && <Icon name="shield" size={12} />} {l.batteryHealth}%</li> : null}
           {l.rangeKm ? <li>{l.rangeKm} km</li> : null}
         </ul>
         <div className="meta">

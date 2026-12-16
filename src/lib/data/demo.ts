@@ -42,6 +42,8 @@ function seed(): Listing[] {
       area: "",
       batteryType,
       batteryCapacity: batteryType === "lead-acid" ? "72V 20Ah" : "72V 32Ah",
+      batteryHealth: condition === "used" ? 92 - (i % 4) * 6 : null,
+      batteryVerified: condition === "used" && i % 2 === 0,
       rangeKm,
       topSpeed: 50 + (i % 4) * 5,
       motorWatts: 1000 + (i % 3) * 500,
@@ -100,6 +102,7 @@ export const demoStore: Store = {
       slug: makeSlug(input.title, input.city, id),
       images: await Promise.all(photos.map(toDataUrl)),
       status: "pending",
+      batteryVerified: false,
       featuredUntil: null,
       paymentStatus: input.featuredDays ? "awaiting" : "none",
       paymentRef: "",
@@ -125,6 +128,10 @@ export const demoStore: Store = {
     if (status === "payments") return db().filter((l) => l.paymentStatus === "submitted" || l.paymentStatus === "awaiting");
     return db().filter((l) => l.status === status);
   },
+  async setBatteryVerified(id, verified) {
+    const l = db().find((x) => x.id === id);
+    if (l) l.batteryVerified = verified;
+  },
   async setStatus(id, status: ListingStatus) {
     const l = db().find((x) => x.id === id);
     if (l) l.status = status;
@@ -140,7 +147,7 @@ export const demoStore: Store = {
     for (const r of rows) {
       const id = randomUUID();
       db().unshift({
-        ...r, id, slug: makeSlug(r.title, r.city, id), images: [], status: "active", featuredUntil: null,
+        ...r, id, slug: makeSlug(r.title, r.city, id), images: [], status: "active", batteryVerified: false, featuredUntil: null,
         paymentStatus: "none", paymentRef: "", paymentProof: "", views: 0, createdAt: new Date().toISOString(),
       });
     }

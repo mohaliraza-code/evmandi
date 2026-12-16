@@ -32,9 +32,15 @@ export async function verifyPayment(f: FormData) {
   revalidatePath("/", "layout");
 }
 
+export async function setBatteryVerified(f: FormData) {
+  await requireAdmin();
+  await getStore().setBatteryVerified(String(f.get("id")), f.get("verified") === "1");
+  revalidatePath("/", "layout");
+}
+
 export type BulkResult = { ok?: number; errors?: string[] } | null;
 
-/** CSV columns: category,title,brand,model,year,condition,price,city,area,battery_type,battery_capacity,range_km,top_speed,motor_watts,description,seller_name,seller_phone,seller_type */
+/** CSV columns: category,title,brand,model,year,condition,price,city,area,battery_type,battery_capacity,battery_health,range_km,top_speed,motor_watts,description,seller_name,seller_phone,seller_type */
 export async function bulkUpload(_: BulkResult, f: FormData): Promise<BulkResult> {
   await requireAdmin();
   const file = f.get("file");
@@ -60,7 +66,7 @@ export async function bulkUpload(_: BulkResult, f: FormData): Promise<BulkResult
       category: cat.slug, title: r.title.slice(0, 90), brand: r.brand || "", model: r.model || "", year: n("year"),
       condition: r.condition === "new" ? "new" : "used", price, city: r.city, area: r.area || "",
       batteryType: BATTERY_TYPES.includes(r.battery_type as BatteryType) ? (r.battery_type as BatteryType) : null,
-      batteryCapacity: r.battery_capacity || "", rangeKm: n("range_km"), topSpeed: n("top_speed"), motorWatts: n("motor_watts"),
+      batteryCapacity: r.battery_capacity || "", batteryHealth: (() => { const h = n("battery_health"); return h && h <= 100 ? h : null; })(), rangeKm: n("range_km"), topSpeed: n("top_speed"), motorWatts: n("motor_watts"),
       mileageKm: n("mileage_km"), description: r.description || "", sellerName: r.seller_name || "Dealer", sellerPhone: phone,
       sellerType: r.seller_type === "individual" ? "individual" : "dealer", featuredDays: null,
     });

@@ -32,6 +32,7 @@ export function Header({ t, lang, q = "" }: { t: Dict; lang: Lang; q?: string })
                 {!c.live && <small>{t.comingSoon}</small>}
               </a>
             ))}
+            <a href="/price-calculator">{t.priceCalc}</a>
             <a href="/blog/electric-bike-price-pakistan-lithium-vs-lead-acid/">{t.guides}</a>
           </div>
         </nav>

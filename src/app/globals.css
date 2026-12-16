@@ -279,3 +279,26 @@ textarea.input{min-height:120px;resize:vertical}
 .seg a{text-decoration:none}
 .seg span.on{border-color:var(--btn);background:var(--tint);color:var(--tint-ink)}
 @media (max-width:700px){.toolbar .seg{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.toolbar .seg span{white-space:nowrap}}
+
+/* Used EV price calculator */
+.calc{display:grid;gap:18px;align-items:start}
+@media (min-width:900px){.calc{grid-template-columns:1.4fr 1fr}}
+.calc-form{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:14px}
+.calc .seg button{padding:9px 16px;border:1.5px solid var(--line);border-radius:999px;font:700 .92rem var(--body);background:var(--paper);color:var(--ink);cursor:pointer}
+.calc .seg button.on{border-color:var(--btn);background:var(--tint);color:var(--tint-ink)}
+.calc .hint{color:var(--muted);font-size:.8rem}
+.calc-result{background:var(--hero);color:#fff;border-radius:18px;padding:24px;display:grid;gap:10px;position:sticky;top:90px}
+.calc-result .lbl{font:600 .75rem var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;color:var(--hero-muted)}
+.calc-result .big{font:900 2.4rem var(--display,inherit);font-stretch:115%;color:#5CC78A;letter-spacing:-.02em}
+.calc-result p{margin:0}.calc-result .muted{color:var(--hero-muted);font-size:.88rem}
+.calc-result .note{color:var(--hero-muted);font-size:.78rem;border-top:1px solid var(--hero-line);padding-top:10px}
+.verdict{padding:10px 12px;border-radius:12px;font-weight:700;font-size:.92rem}
+.v-fair{background:#14532D;color:#D7F5E3}.v-low{background:#1E3A5F;color:#DCEBFF}.v-high{background:#5F1E1E;color:#FFE1E1}
+.fairbox{border:1.5px dashed var(--btn);background:var(--tint);border-radius:14px;padding:14px;display:grid;gap:10px}
+.fairbox b{color:var(--tint-ink)}
+.fairbox .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.fairbox .row .field{flex:1 1 140px}
+.pricecheck{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--paper)}
+.pricecheck p{margin:0;font-size:.9rem;color:var(--muted)}
+.chips li.ok{background:var(--tint);color:var(--tint-ink);display:inline-flex;align-items:center;gap:3px}
+.calc .formgrid{align-items:start}

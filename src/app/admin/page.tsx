@@ -2,7 +2,7 @@ import { getCategory } from "@/lib/config";
 import { getStore, isFeatured, type ListingStatus } from "@/lib/data";
 import { requireAdmin } from "@/lib/admin";
 import { priceFull, phonePretty } from "@/lib/format";
-import { adminLogout, setStatus, verifyPayment } from "./actions";
+import { adminLogout, setBatteryVerified, setStatus, verifyPayment } from "./actions";
 
 const TABS: [ListingStatus | "payments", string][] = [
   ["pending", "Waiting for review"], ["payments", "Featured payments"], ["active", "Live"], ["sold", "Sold"], ["rejected", "Rejected"],
@@ -54,6 +54,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
                     <b>{l.title}</b><br />
                     <span className="hint">{getCategory(l.category)?.singular} · {l.brand} {l.model} · {l.condition} · {l.city}</span><br />
                     <span className="price" style={{ fontSize: "1rem" }}>{priceFull(l.price)}</span>
+                    {l.batteryHealth ? <> · Battery {l.batteryHealth}%{l.batteryVerified ? " ✓ verified" : ""}</> : null}
                     {l.status === "active" && <> · <a href={`/ad/${l.slug}`} target="_blank">open</a></>}
                     {l.description && <details><summary className="hint">Description</summary><p className="desc">{l.description}</p></details>}
                   </td>
@@ -73,6 +74,13 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
                       {l.status !== "active" && <Act id={l.id} status="active" label="Approve" kind="" />}
                       {l.status !== "rejected" && <Act id={l.id} status="rejected" label="Reject" />}
                       {l.status === "active" && <Act id={l.id} status="sold" label="Mark sold" />}
+                      {l.batteryHealth ? (
+                        <form action={setBatteryVerified}>
+                          <input type="hidden" name="id" value={l.id} />
+                          <input type="hidden" name="verified" value={l.batteryVerified ? "0" : "1"} />
+                          <button className="btn sm ghost" title="Only after you or a dealer checked the battery">{l.batteryVerified ? "Remove battery badge" : "Verify battery"}</button>
+                        </form>
+                      ) : null}
                       {l.featuredDays && l.paymentStatus !== "verified" && (
                         <form action={verifyPayment}><input type="hidden" name="id" value={l.id} /><button className="btn sm dark">Payment received</button></form>
                       )}
