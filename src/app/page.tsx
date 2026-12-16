@@ -17,7 +17,7 @@ export default async function Home() {
       <section className="hero">
         <div className="wrap">
           <span className="eyebrow"><i></i>{t.tagline}</span>
-          <h1>{lang === "ur" ? <>Electric bike <em>khareedain</em> aur bechain</> : <>Buy &amp; sell <em>electric</em> bikes in Pakistan</>}</h1>
+          <h1>{lang === "ur" ? <>Electric bike aur scooty <em>khareedain</em> aur bechain</> : <>Buy &amp; sell <em>electric</em> bikes &amp; scooty in Pakistan</>}</h1>
           <p className="sub">{t.heroSub}</p>
           <form className="search" action="/search" role="search">
             <Icon name="search" size={22} />
@@ -34,7 +34,7 @@ export default async function Home() {
           </div>
           <div className="stats">
             <div><b>150<em>+</em></b><span>{t.dealers}</span></div>
-            <div><b>4</b><span>{t.categories}</span></div>
+            <div><b>{CATEGORIES.length}</b><span>{t.categories}</span></div>
             <div><b>{t.free}</b><span>{t.freeAds}</span></div>
           </div>
         </div>
@@ -60,7 +60,7 @@ export default async function Home() {
       <section className="sec" style={{ paddingTop: 0 }}>
         <div className="wrap">
           <div className="sec-h">
-            <div><span className="kicker">E-Bikes</span><h2>{t.featured} &amp; {t.latest.toLowerCase()}</h2></div>
+            <div><span className="kicker">E-Bike &amp; E-Scooty</span><h2>{t.featured} &amp; {t.latest.toLowerCase()}</h2></div>
             <a href="/e-bikes">{t.viewAll} <Icon name="arrow" size={16} /></a>
           </div>
           <div className="grid">

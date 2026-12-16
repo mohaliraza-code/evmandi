@@ -5,7 +5,7 @@ export const SITE = {
   launchDate: "2027-01-28",
 };
 
-export type CategorySlug = "e-bikes" | "e-scooty" | "e-cars" | "spare-parts";
+export type CategorySlug = "e-bikes" | "e-cars" | "spare-parts";
 
 export type Category = {
   slug: CategorySlug;
@@ -27,10 +27,10 @@ const CAR: Record<FeaturedDays, number> = { 7: 1529, 15: 2299, 30: 3099 };
 
 const img = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=640&h=440&q=75`;
 
+// In Pakistan bikes and scooty are one market, so they share one category (Ali, 16 Dec 2026).
 // Turn a category on by setting live: true. Order is the launch order.
 export const CATEGORIES: Category[] = [
-  { slug: "e-bikes", name: "Electric Bikes", nameUr: "Electric Bikes", singular: "E-Bike", live: true, opens: "", image: img("photo-1618987688327-dc0b28888fe4"), featured: SMALL },
-  { slug: "e-scooty", name: "Electric Scooty", nameUr: "Electric Scooty", singular: "E-Scooty", live: false, opens: "", image: img("photo-1586868224911-ee2d89558c54"), featured: SMALL },
+  { slug: "e-bikes", name: "E-Bike & E-Scooty", nameUr: "E-Bike aur E-Scooty", singular: "E-Bike / Scooty", live: true, opens: "", image: img("photo-1618987688327-dc0b28888fe4"), featured: SMALL },
   { slug: "e-cars", name: "EV Cars", nameUr: "EV Cars", singular: "EV Car", live: false, opens: "", image: img("photo-1593941707882-a5bba14938c7"), featured: CAR },
   { slug: "spare-parts", name: "Spare Parts", nameUr: "Spare Parts", singular: "Spare Part", live: false, opens: "", image: img("photo-1592318348310-f31b61a931c8"), featured: SMALL },
 ];
@@ -46,7 +46,6 @@ export const CITIES = [
 
 export const BRANDS: Record<CategorySlug, string[]> = {
   "e-bikes": ["Jolta", "Evee", "Metro", "Yadea", "Vlektra", "Okla", "MHIL", "Crown", "Emetro", "Road Prince", "United", "Other"],
-  "e-scooty": ["Evee", "Yadea", "Jolta", "Metro", "Okla", "Emetro", "Other"],
   "e-cars": ["BYD", "MG", "Honri", "Deepal", "Changan", "Hyundai", "Audi", "Other"],
   "spare-parts": ["Battery", "Charger", "Controller", "Motor", "Tyres", "Other"],
 };

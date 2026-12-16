@@ -14,6 +14,13 @@ const nextConfig: NextConfig = {
   experimental: { serverActions: { bodySizeLimit: "4mb" } },
   poweredByHeader: false,
   skipTrailingSlashRedirect: true,
+  // Scooty shares the E-Bike category, so old scooty links land there.
+  async redirects() {
+    return [
+      { source: "/e-scooty", destination: "/e-bikes", permanent: true },
+      { source: "/e-scooty/", destination: "/e-bikes", permanent: true },
+    ];
+  },
   async rewrites() {
     return {
       beforeFiles: STATIC_PAGES.flatMap((p) => [

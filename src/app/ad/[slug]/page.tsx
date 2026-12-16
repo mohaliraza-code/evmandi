@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${l.title} for sale in ${l.city}, ${priceShort(l.price)}`;
   return {
     title,
-    description: `${l.condition === "new" ? "New" : "Used"} ${l.brand} ${l.model} electric bike for sale in ${l.city} at ${priceFull(l.price)}. ${l.description.slice(0, 110)}`,
+    description: `${l.condition === "new" ? "New" : "Used"} ${l.brand} ${l.model} electric ${l.title.toLowerCase().includes("scoot") ? "scooty" : "bike"} for sale in ${l.city} at ${priceFull(l.price)}. ${l.description.slice(0, 110)}`,
     alternates: { canonical: `/ad/${l.slug}` },
     openGraph: { title, images: l.images[0]?.startsWith("http") ? [l.images[0]] : undefined },
     robots: l.sample ? { index: false } : undefined,

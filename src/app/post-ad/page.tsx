@@ -4,7 +4,7 @@ import { getDict } from "@/lib/i18n";
 import { Shell } from "@/components/Shell";
 import { PostAdForm } from "./PostAdForm";
 
-export const metadata: Metadata = { title: "Post a FREE Ad: Sell your electric bike", alternates: { canonical: "/post-ad" } };
+export const metadata: Metadata = { title: "Post a FREE Ad: Sell your electric bike or scooty", alternates: { canonical: "/post-ad" } };
 
 export default async function PostAdPage() {
   const { t, lang } = await getDict();

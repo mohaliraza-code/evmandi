@@ -13,10 +13,9 @@ export const generateStaticParams = () => CATEGORIES.map((c) => ({ category: c.s
 
 const SEO: Record<string, { title: string; description: string }> = {
   "e-bikes": {
-    title: "Electric Bikes for Sale in Pakistan: New & Used E-Bike Prices",
-    description: "Buy and sell electric bikes in Pakistan. Compare new and used e-bike prices from Jolta, Evee, Metro, Yadea, Vlektra and more in Lahore, Karachi, Islamabad and every city.",
+    title: "Electric Bikes & Scooty for Sale in Pakistan: New & Used Prices",
+    description: "Buy and sell electric bikes and electric scooty in Pakistan. Compare new and used e-bike and scooty prices from Jolta, Evee, Metro, Yadea, Vlektra and more in Lahore, Karachi, Islamabad and every city.",
   },
-  "e-scooty": { title: "Electric Scooty for Sale in Pakistan", description: "Electric scooty prices in Pakistan, new and used. Coming soon on EV Mandi." },
   "e-cars": { title: "EV Cars for Sale in Pakistan", description: "Electric car prices in Pakistan, new and used. Coming soon on EV Mandi." },
   "spare-parts": { title: "EV Spare Parts in Pakistan: Batteries, Chargers, Controllers", description: "Electric bike and EV spare parts in Pakistan. Coming soon on EV Mandi." },
 };
@@ -51,7 +50,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
             <h1>{name}</h1>
             <p>{t.soonText}</p>
             <div className="quick" style={{ gap: 10 }}>
-              <a className="btn" href="/e-bikes">E-Bikes</a>
+              <a className="btn" href="/e-bikes">E-Bike &amp; E-Scooty</a>
               <a className="btn wa" href={waLink(`Please tell me when ${cat.name} open on EV Mandi`)} target="_blank" rel="noopener"><WhatsAppIcon /> {t.getUpdates}</a>
             </div>
           </div>
