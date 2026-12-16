@@ -16,9 +16,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: u("/ev-car-price-calculator/"), changeFrequency: "monthly", priority: 0.7 },
   ];
   const ads = [];
-  for (const c of LIVE_CATEGORIES) {
-    const r = await getStore().search({ category: c.slug, sort: "newest", perPage: 5000 });
-    ads.push(...r.items.filter((l) => !l.sample));
+  try {
+    for (const c of LIVE_CATEGORIES) {
+      const r = await getStore().search({ category: c.slug, sort: "newest", perPage: 5000 });
+      ads.push(...r.items.filter((l) => !l.sample));
+    }
+  } catch (e) {
+    // A database outage must never break the build or the sitemap: list the fixed pages only.
+    console.error("sitemap: could not load ads", e);
   }
   return [...pages, ...ads.map((l) => ({ url: u(`/ad/${l.slug}`), lastModified: l.createdAt, changeFrequency: "weekly" as const, priority: 0.7 }))];
 }
