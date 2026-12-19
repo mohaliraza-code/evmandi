@@ -52,6 +52,16 @@
     });
   });
 
+  // ---------- Demo video: load YouTube only after a click ----------
+  document.querySelectorAll(".video-facade").forEach((btn) => btn.addEventListener("click", () => {
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(btn.dataset.yt)}?autoplay=1&rel=0`;
+    f.title = btn.getAttribute("aria-label") || "Demo video";
+    f.allow = "autoplay; encrypted-media; picture-in-picture";
+    f.allowFullscreen = true;
+    btn.replaceWith(f);
+  }));
+
   // ---------- Login (portal not live yet) ----------
   const form = document.querySelector(".login-form");
   if (form) {

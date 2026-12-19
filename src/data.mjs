@@ -267,3 +267,57 @@ export const software = [
     audience: ["Event organisers", "EV brands", "Associations & expos"],
   },
 ];
+
+// Sample data for the "screenshot" mockups on software pages (drawn in HTML/CSS, no image files).
+export const screens = {
+  ebike: {
+    kpis: [["Today's Sales", "Rs 1.84M"], ["Units Sold", "18"], ["Due This Week", "42"]],
+    cols: ["Customer", "Model", "Chassis No.", "Amount", "Status"],
+    rows: [["Ahmed Khan", "X2 Pro", "EVX2-10482", "Rs 245,000", "Paid"], ["Sana Riaz", "S1 City", "EVS1-20931", "Rs 18,500/mo", "Due"], ["Bilal Malik", "X2 Pro", "EVX2-10477", "Rs 245,000", "Paid"], ["Usman Ali", "Cargo L", "EVCL-30115", "Rs 21,000/mo", "Overdue"]],
+  },
+  car: {
+    kpis: [["Open Leads", "64"], ["Test Drives", "12"], ["Bookings", "7"]],
+    cols: ["Customer", "Vehicle", "Stage", "Value", "Status"],
+    rows: [["Hamza Qureshi", "EV Sedan", "Test drive", "Rs 9.2M", "Booked"], ["Ayesha Noor", "EV SUV", "Quotation", "Rs 12.5M", "Due"], ["Faisal Iqbal", "EV Hatch", "Delivered", "Rs 6.8M", "Paid"], ["Rabia Shah", "EV SUV", "Lease", "Rs 210k/mo", "Due"]],
+  },
+  solar: {
+    kpis: [["Pipeline", "Rs 12.4M"], ["Leads", "248"], ["Projects", "32"]],
+    cols: ["Client", "System", "City", "Value", "Status"],
+    rows: [["Green Textiles", "50 kW", "Faisalabad", "Rs 6.1M", "Installed"], ["Dr. Saima", "10 kW", "Lahore", "Rs 1.35M", "Survey"], ["City School", "25 kW", "Multan", "Rs 3.2M", "Due"], ["Hotel Grand", "80 kW", "Islamabad", "Rs 9.8M", "Paid"]],
+  },
+  service: {
+    kpis: [["Open Jobs", "23"], ["Parts Issued", "118"], ["Claims", "5"]],
+    cols: ["Job / Serial", "Vehicle", "Work", "Amount", "Status"],
+    rows: [["JC-2041", "X2 Pro", "Controller repair", "Rs 6,500", "Done"], ["BT-88012", "S1 City", "Battery claim", "Warranty", "Approved"], ["JC-2042", "Cargo L", "Brake service", "Rs 2,200", "Due"], ["JC-2043", "Rickshaw R3", "Motor check", "Rs 3,800", "Paid"]],
+  },
+  rickshaw: {
+    kpis: [["Fleet", "36"], ["On Road", "31"], ["Today", "Rs 86k"]],
+    cols: ["Rickshaw", "Driver", "Type", "Collection", "Status"],
+    rows: [["LHR-R-114", "Asif", "Passenger", "Rs 2,800", "Paid"], ["LHR-L-022", "Naveed", "Loader", "Rs 3,400", "Paid"], ["LHR-R-117", "Shahid", "Passenger", "Rs 2,800", "Due"], ["LHR-L-025", "Kamran", "Loader", "Charging", "Idle"]],
+  },
+  charging: {
+    kpis: [["Chargers Online", "12"], ["Sessions Today", "148"], ["Energy", "2.9 MWh"]],
+    cols: ["Station / Unit", "Driver", "kWh", "Amount", "Status"],
+    rows: [["DHA Phase 6 · C2", "LEB-4412", "18.4", "Rs 1,290", "Charging"], ["Gulberg · C1", "ICT-0921", "32.0", "Rs 2,240", "Paid"], ["Swap · Bay 4", "Rider 118", "Swap", "Rs 350", "Paid"], ["Motorway · C3", "LEC-7730", "41.6", "Rs 2,910", "Due"]],
+  },
+  events: {
+    kpis: [["Registrations", "1,240"], ["Exhibitors", "38"], ["Test Drives", "210"]],
+    cols: ["Attendee", "Ticket", "Slot", "Amount", "Status"],
+    rows: [["Imran Butt", "VIP", "Day 1 · 11:00", "Rs 5,000", "Paid"], ["Green Motors", "Stall B12", "Both days", "Rs 150,000", "Paid"], ["Maryam Ali", "Visitor", "Day 2 · 15:30", "Free", "Booked"], ["Zain Ahmed", "Test drive", "Day 1 · 14:00", "Free", "Due"]],
+  },
+};
+
+// Case studies. draft: true keeps the page out of Google until the text is final.
+export const caseStudies = [
+  {
+    slug: "okla-pakistan", client: "Okla Pakistan", draft: true,
+    software: "ebike-showroom-software-pakistan",
+    summary: "How Okla Pakistan runs its EV business on EVMandi software.",
+    // Ali will replace the text below with the real story.
+    challenge: "[To be written] What problems did Okla Pakistan face before using EVMandi? For example: stock, sales, installments or dealer tracking.",
+    solution: "[To be written] Which EVMandi software did they start using, and how was it set up for their team?",
+    results: [["[Result 1]", "e.g. hours saved per week"], ["[Result 2]", "e.g. faster installment recovery"], ["[Result 3]", "e.g. all branches in one dashboard"]],
+    quote: "[Client quote to be added]",
+    quoteBy: "[Name, title], Okla Pakistan",
+  },
+];

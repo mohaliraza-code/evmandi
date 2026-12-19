@@ -26,3 +26,11 @@ Static website, no framework and no dependencies. Every page is plain HTML, so t
 
 - Set the real WhatsApp number in `src/data.mjs` (`whatsapp`, currently a placeholder).
 - Check the email address `hello@evmandi.com` exists.
+
+## Demo videos
+
+Add `video: "<YouTube video id>"` to any software in `src/data.mjs` and rebuild. The page shows a thumbnail and only loads YouTube when the visitor clicks play, so pages stay light. Without a video, the page shows a "Request video demo" WhatsApp button.
+
+## Case studies
+
+Edit the Okla Pakistan text in `caseStudies` in `src/data.mjs`. While `draft: true`, the page is hidden from Google and left out of the sitemap; set it to `false` once the real text is in.

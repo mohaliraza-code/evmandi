@@ -3,7 +3,7 @@
 // public/assets/i18n.js and public/sitemap.xml.
 import { mkdirSync, writeFileSync, rmSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { site, categories, software, clients, news } from "./src/data.mjs";
+import { site, categories, software, clients, news, screens, caseStudies } from "./src/data.mjs";
 import { icon, whatsappSvg } from "./src/icons.mjs";
 import { strings, T, en } from "./src/i18n.mjs";
 
@@ -29,6 +29,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta property="og:t
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
+<meta property="og:site_name" content="EVMandi - Pakistan's No 1 EV Marketplace">
 <meta name="theme-color" content="#04110b">
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -152,7 +153,11 @@ function clientsStrip() {
   <div class="wrap">
     <p class="clients-title">${T("clients.title")}</p>
     <div class="clients-row">
-      ${clients.map((c) => `<div class="client"><span class="client-mark">${esc(initials(c.name))}</span><span class="client-name">${esc(c.name)}${c.note ? ` <small>(${esc(c.note)})</small>` : ""}</span></div>`).join("")}
+      ${clients.map((c) => {
+        const cs = caseStudies.find((x) => x.client === c.name);
+        const inner = `<span class="client-mark">${esc(initials(c.name))}</span><span class="client-name">${esc(c.name)}${c.note ? ` <small>(${esc(c.note)})</small>` : ""}${cs ? `<small class="cs-link">${T("cs.read")} ${icon("arrow", 12)}</small>` : ""}</span>`;
+        return cs ? `<a class="client" href="case-study/${cs.slug}/">${inner}</a>` : `<div class="client">${inner}</div>`;
+      }).join("")}
       <a class="client client-next" href="#demo"><span class="client-mark">${icon("sparkles", 18)}</span><span class="client-name">${T("clients.next")}<small>${T("clients.nextsub")} ${icon("arrow", 12)}</small></span></a>
     </div>
   </div>
@@ -209,7 +214,7 @@ function homePage() {
   };
 
   return `${head({
-    title: "EVMandi - Pakistan's First EV Software Marketplace | eBike, Rickshaw, Car, Solar",
+    title: "EVMandi - Pakistan's No 1 EV Software Marketplace | eBike, Rickshaw, Car, Solar",
     description: `EV business software for Pakistan: eBike showroom, installments, rental, EV car, e-rickshaw, solar CRM/ERP/POS, charging station, fleet and more. ${software.length} solutions in one place. White-label available. Free demo.`,
     path: "/",
     root,
@@ -346,11 +351,109 @@ ${clientsStrip()}
 ${footer(root)}`;
 }
 
+function screenshot(s) {
+  const d = screens[s.cat];
+  const pill = (v) => {
+    const k = /paid|done|approved|installed|booked/i.test(v) ? "ok" : /overdue/i.test(v) ? "bad" : /due|survey|charging/i.test(v) ? "warn" : "idle";
+    return `<span class="pill ${k}">${esc(v)}</span>`;
+  };
+  const nav = ["Dashboard", ...s.features.slice(0, 4).map((f) => f.split(/[:,(]| with | and /)[0].trim().slice(0, 26)), "Reports", "Settings"];
+  return `<div class="shot reveal" aria-label="${esc(s.name)} dashboard preview">
+    <div class="shot-bar"><span></span><span></span><span></span><em>app.evmandi.com/${esc(s.slug.split("-").slice(0, 2).join("-"))}</em></div>
+    <div class="shot-body">
+      <aside class="shot-side">
+        <div class="shot-brand"><span class="logo-mark sm">${icon(s.icon, 14)}</span><b>${esc(s.name.replace(/ Software$/, ""))}</b></div>
+        ${nav.map((n, i) => `<div class="shot-nav${i === 0 ? " on" : ""}">${esc(n)}</div>`).join("")}
+      </aside>
+      <div class="shot-main">
+        <div class="shot-head"><div><small>Welcome back</small><b>Overview</b></div><span class="shot-btn">+ New</span></div>
+        <div class="shot-kpis">${d.kpis.map(([k, v], i) => `<div><small>${esc(k)}</small><b>${esc(v)}</b><i style="--w:${55 + i * 15}%"></i></div>`).join("")}</div>
+        <div class="shot-grid">
+          <div class="shot-table">
+            <div class="tr th">${d.cols.map((c) => `<span>${esc(c)}</span>`).join("")}</div>
+            ${d.rows.map((r) => `<div class="tr">${r.map((c, i) => `<span>${i === r.length - 1 ? pill(c) : esc(c)}</span>`).join("")}</div>`).join("")}
+          </div>
+          <div class="shot-chart"><small>This month</small><div class="chart">${[42, 58, 50, 70, 64, 82, 76, 94].map((h, i) => `<span style="--h:${h}%;--d:${i * 60}ms"></span>`).join("")}</div></div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function videoBlock(s, demoMsg) {
+  if (s.video) {
+    return `<div class="video reveal">
+      <button class="video-facade" type="button" data-yt="${esc(s.video)}" aria-label="Play ${esc(s.name)} demo video">
+        <img src="https://i.ytimg.com/vi/${esc(s.video)}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+        <span class="video-play">${icon("play", 34)}</span>
+        <span class="video-label">${T("video.h")}</span>
+      </button>
+    </div>`;
+  }
+  return `<div class="video-soon reveal">
+    <span class="video-ico">${icon("play", 26)}</span>
+    <div><h3>${T("video.soon")}</h3><p>${T("video.soonp")}</p></div>
+    <a class="btn btn-primary" href="${wa(demoMsg.replace("a demo of", "a video demo of"))}" target="_blank" rel="noopener">${whatsappSvg(16)} ${T("video.req")}</a>
+  </div>`;
+}
+
+function caseStudyPage(cs) {
+  const root = "../../";
+  const sw = software.find((x) => x.slug === cs.software);
+  return `${head({ title: `${cs.client} Case Study | EVMandi`, description: cs.summary, path: `/case-study/${cs.slug}/`, root, noindex: cs.draft })}
+<body>
+${nav(root)}
+<main>
+<section class="hero hero-sm">
+  <div class="hero-bg"><div class="glow g1"></div><div class="glow g2"></div><div class="gridlines"></div></div>
+  <div class="wrap">
+    <div class="hero-copy cs-hero">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="${root}">${T("crumb.home")}</a><span>/</span><b>${T("cs.eyebrow")}</b></nav>
+      <span class="badge">${icon("sparkles", 14)} ${T("cs.eyebrow")}</span>
+      <h1>${esc(cs.client)}</h1>
+      <p class="lead">${esc(cs.summary)}</p>
+    </div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap two-col">
+    <div class="cs-body">
+      <span class="eyebrow">${T("cs.challenge")}</span>
+      <p class="big">${esc(cs.challenge)}</p>
+      <span class="eyebrow">${T("cs.solution")}</span>
+      <p class="big">${esc(cs.solution)}</p>
+      <blockquote class="cs-quote"><p>${esc(cs.quote)}</p><cite>${esc(cs.quoteBy)}</cite></blockquote>
+    </div>
+    <div class="who">
+      <h3>${T("cs.results")}</h3>
+      <div class="cs-results">${cs.results.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}</div>
+      ${sw ? `<h3 class="cs-used">${T("cs.used")}</h3>${card(sw, root)}` : ""}
+    </div>
+  </div>
+</section>
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="cta-band">
+      <div class="cta-copy">
+        <span class="eyebrow light">${T("cs.eyebrow")}</span>
+        <h2>${T("cs.cta")}</h2>
+        <div class="hero-actions">
+          <a class="btn btn-white btn-lg" href="${wa("Hello, I read the " + cs.client + " case study and want a demo.")}" target="_blank" rel="noopener">${whatsappSvg(18)} ${T("sw.demo")}</a>
+          <a class="btn btn-glass btn-lg" href="${root}#software">${T("sw.browse")}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+${footer(root)}`;
+}
+
 function softwarePage(s) {
   const root = "../";
   const c = catById[s.cat];
   const related = software.filter((x) => x.cat === s.cat && x.slug !== s.slug).concat(software.filter((x) => x.cat !== s.cat)).slice(0, 3);
-  const demoMsg = `Hello, I want a demo of ${s.name}.`;
+  const demoMsg = `Hello, I want a demo of ${s.name}.\n${site.url}/${s.slug}/`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -427,6 +530,18 @@ ${nav(root)}
       <ul>${s.audience.map((a) => `<li>${icon("check", 16)} ${esc(a)}</li>`).join("")}</ul>
       <a class="btn btn-primary" href="${wa(demoMsg)}" target="_blank" rel="noopener">${whatsappSvg(16)} ${T("sw.ask")}</a>
     </div>
+  </div>
+</section>
+
+<section class="section" id="screens">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">${T("shot.eyebrow")}</span>
+      <h2>${T("shot.h")}</h2>
+      <p>${T("shot.p")}</p>
+    </div>
+    ${screenshot(s)}
+    ${videoBlock(s, demoMsg)}
   </div>
 </section>
 
@@ -526,11 +641,15 @@ for (const s of software) {
   mkdirSync(join(OUT, s.slug), { recursive: true });
   writeFileSync(join(OUT, s.slug, "index.html"), softwarePage(s));
 }
+for (const cs of caseStudies) {
+  mkdirSync(join(OUT, "case-study", cs.slug), { recursive: true });
+  writeFileSync(join(OUT, "case-study", cs.slug, "index.html"), caseStudyPage(cs));
+}
 mkdirSync(join(OUT, "login"), { recursive: true });
 writeFileSync(join(OUT, "login", "index.html"), loginPage());
 const ur = Object.fromEntries(Object.entries(strings).map(([k, v]) => [k, v[1]]));
 writeFileSync(join(OUT, "assets", "i18n.js"), `// Generated by build.mjs from src/i18n.mjs. Do not edit by hand.\nwindow.EVM_UR = ${JSON.stringify(ur)};\n`);
-const urls = ["/", ...software.map((s) => `/${s.slug}/`)];
+const urls = ["/", ...software.map((s) => `/${s.slug}/`), ...caseStudies.filter((c) => !c.draft).map((c) => `/case-study/${c.slug}/`)];
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${site.url}${u}</loc></url>`).join("\n")}
