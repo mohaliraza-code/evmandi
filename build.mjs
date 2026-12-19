@@ -98,7 +98,7 @@ function footer(root) {
         <p class="muted">${T("foot.sub")}</p>
         <a class="btn btn-primary btn-sm" href="${wa("Hello, I want a demo of EVMandi software.")}" target="_blank" rel="noopener">${whatsappSvg(16)} ${T("foot.chat")}</a>
       </div>
-      <div class="footer-cols">${cols}<div><h4>${T("nav.blog")}</h4>${posts.slice(0, 5).map((p) => `<a href="${root}blog/${p.slug}/">${esc(p.title.split(":")[0])}</a>`).join("")}<a href="${root}blog/"><b>${T("blog.all")}</b></a></div></div>
+      <div class="footer-cols">${cols}<div><h4>EVMandi</h4><a href="${root}#software">${T("nav.software")}</a><a href="${root}blog/">${T("nav.blog")}</a><a href="${root}#news">${T("nav.news")}</a><a href="${root}#white-label">${T("nav.whitelabel")}</a><a href="${root}login/">${T("nav.login")}</a></div></div>
     </div>
     <div class="footer-bottom">
       <span>© ${year} EVMandi. ${T("foot.made")}</span>

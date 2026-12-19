@@ -6,7 +6,7 @@ export const site = {
   // Live domain (Hostinger). Used for canonical URLs + sitemap.
   url: "https://evmandi.com",
   // TODO: replace with the real WhatsApp business number (country code, no +, no spaces).
-  whatsapp: "923000000000",
+  whatsapp: "923288044440",
   email: "hello@evmandi.com",
 };
 

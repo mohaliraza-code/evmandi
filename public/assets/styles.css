@@ -818,3 +818,11 @@ html[dir="rtl"] .swipe-hint .ico { transform: scaleX(-1); animation: none; }
 @media (max-width: 960px) { .post-grid { grid-template-columns: repeat(2, 1fr); } .post-layout { grid-template-columns: 1fr; gap: 36px; } .post-side { position: static; } }
 @media (max-width: 620px) { .post-grid { grid-template-columns: 1fr; } .prose { font-size: 16.5px; } .prose h2 { font-size: 22px; } }
 html[dir="rtl"] .prose ul { padding-left: 0; padding-right: 22px; }
+
+/* Nav: 6 links need room; switch to the menu button earlier so labels never wrap */
+.nav-links a { white-space: nowrap; }
+@media (max-width: 1240px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+  .nav.open .nav-links { display: flex; flex-direction: column; position: absolute; top: 72px; left: 0; right: 0; padding: 12px 20px 20px; background: rgba(4, 17, 11, .97); }
+}
