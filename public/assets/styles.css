@@ -710,3 +710,4 @@ html[dir="rtl"] .swipe-hint .ico { transform: scaleX(-1); animation: none; }
   .nav-cta { gap: 6px; }
   .nav-in { gap: 10px; }
 }
+.hero-sub { font-size: 20px; font-weight: 700; color: var(--g-300); }
