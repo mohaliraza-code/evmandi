@@ -53,13 +53,13 @@ export const news = [
 ];
 
 export const categories = [
-  { id: "ebike", name: "eBike", long: "eBike Business Software", icon: "bike", blurb: "Showroom, installments, rental, dealership, PAVE and assembly." },
-  { id: "car", name: "EV Car", long: "EV Car Software", icon: "car", blurb: "Showroom and rental software for electric cars." },
-  { id: "solar", name: "Solar", long: "Solar Business Software", icon: "sun", blurb: "CRM, ERP, POS, installments and AMC for solar companies." },
-  { id: "service", name: "Service & Parts", long: "Service & Parts Software", icon: "wrench", blurb: "Workshops, battery warranty and spare parts." },
-  { id: "rickshaw", name: "Rickshaw", long: "E-Rickshaw Software", icon: "rickshaw", blurb: "Passenger and loader e-rickshaw operations." },
-  { id: "charging", name: "Charging & Fleet", long: "Charging, Fleet & Apps", icon: "zap", blurb: "Charging, swapping, fleets, taxis, GPS and driver apps." },
-  { id: "events", name: "Events", long: "EV Events Software", icon: "ticket", blurb: "Expos, test-drive days and EV event bookings." },
+  { id: "ebike", name: "eBike", long: "eBike Dealer Management System", icon: "bike", blurb: "Showroom, installments, rental, dealership, PAVE and assembly." },
+  { id: "car", name: "EV Car", long: "EV Car Showroom & Rental System", icon: "car", blurb: "Showroom and rental software for electric cars." },
+  { id: "solar", name: "Solar", long: "Solar CRM, ERP & POS", icon: "sun", blurb: "CRM, ERP, POS, installments and AMC for solar companies." },
+  { id: "service", name: "Service & Parts", long: "EV Workshop & Parts Management", icon: "wrench", blurb: "Workshops, battery warranty and spare parts." },
+  { id: "rickshaw", name: "Rickshaw", long: "E-Rickshaw ERP & Fleet Management", icon: "rickshaw", blurb: "Software for e-rickshaw manufacturers and rickshaw rental fleets." },
+  { id: "charging", name: "Charging & Fleet", long: "Charging, Fleet & GPS Apps", icon: "zap", blurb: "Charging, swapping, fleets, taxis, GPS and driver apps." },
+  { id: "events", name: "Events", long: "EV Event Booking System", icon: "ticket", blurb: "Expos, test-drive days and EV event bookings." },
 ];
 
 // Each item: slug is the page URL (keyword-rich), cat links to categories[].id.
@@ -83,7 +83,7 @@ export const software = [
   },
   {
     slug: "ebike-rental-software-pakistan", cat: "ebike", icon: "key", tag: "Rental",
-    name: "eBike Rental Software", seoTitle: "eBike Rental Software - Bike Rent / Lease + Fleet",
+    name: "eBike Rental Management System", seoTitle: "eBike Rental Software - Bike Rent / Lease + Fleet",
     short: "Daily, weekly and monthly e-bike rent or lease with rider deposits and fleet status.",
     problem: "Renting e-bikes to riders means tracking who has which bike, when rent is due, battery condition and deposits. Spreadsheets break as soon as the fleet crosses 20 bikes.",
     features: ["Daily, weekly and monthly rent or lease-to-own plans", "Rider KYC, security deposit and agreement record", "Live fleet board: available, rented, in workshop", "Rent due alerts and payment collection log", "Damage, fine and battery swap history per bike", "Fleet utilisation and earning per bike report"],
@@ -91,7 +91,7 @@ export const software = [
   },
   {
     slug: "ev-dealership-management-software", cat: "ebike", icon: "users", tag: "Dealers",
-    name: "EV Dealership Management Software", seoTitle: "EV Dealership Management Software in Pakistan",
+    name: "EV Dealer Management System (DMS)", seoTitle: "EV Dealership Management Software in Pakistan",
     short: "Dealer network, stock allocation, targets and dealer ledgers for EV brands and distributors.",
     problem: "EV brands selling through dealers across cities lose visibility the moment stock leaves the warehouse. Targets, credit limits and dealer payments end up scattered in calls and chats.",
     features: ["Dealer onboarding with territory and credit limit", "Stock dispatch and dealer-wise inventory", "Sales targets, achievements and incentives", "Dealer ledger, payments and outstanding", "Order requests from dealers in one portal", "City and region performance dashboard"],
@@ -107,7 +107,7 @@ export const software = [
   },
   {
     slug: "ev-manufacturing-software-pakistan", cat: "ebike", icon: "factory", tag: "Manufacturing",
-    name: "EV Manufacturing Software", seoTitle: "EV Manufacturing Software - CKD / Assembly",
+    name: "EV Manufacturing ERP", seoTitle: "EV Manufacturing Software - CKD / Assembly",
     short: "CKD kits, bill of materials, assembly line output and serial-level quality checks.",
     problem: "Local EV assembly runs on imported CKD kits with hundreds of parts. Without a BOM and serial tracking, shortages stop the line and quality issues can't be traced back.",
     features: ["Bill of materials per model and variant", "CKD / SKD kit receiving and part shortages", "Assembly work orders and daily output", "Chassis, motor and battery serial mapping", "QC checklist and rejection reasons", "Production cost per unit report"],
@@ -125,7 +125,7 @@ export const software = [
   },
   {
     slug: "ev-car-rental-software", cat: "car", icon: "key", tag: "Rental",
-    name: "EV Car Rental Software", seoTitle: "EV Car Rental Software in Pakistan",
+    name: "EV Car Rental System", seoTitle: "EV Car Rental Software in Pakistan",
     short: "Bookings, availability calendar, charge level, contracts and damage records for EV car rentals.",
     problem: "EV car rentals add a new layer: battery charge, range and charging costs. Running bookings and handovers on WhatsApp leads to double bookings and unpaid damages.",
     features: ["Online booking with availability calendar", "Self-drive and with-driver rentals", "Handover checklist with charge % and photos", "Digital rental agreement and deposits", "Damage, fines and charging cost billing", "Vehicle utilisation and revenue report"],
@@ -160,7 +160,7 @@ export const software = [
   },
   {
     slug: "solar-pos-software", cat: "solar", icon: "cart", tag: "POS",
-    name: "Solar POS Software", seoTitle: "Solar POS Software - Solar Shop Software",
+    name: "Solar Shop POS System", seoTitle: "Solar POS Software - Solar Shop Software",
     short: "Fast billing, barcode stock and daily closing for solar shops and retail counters.",
     problem: "Solar shops sell hundreds of SKUs, from panels to cables. Manual billing is slow, stock counts never match and daily closing takes hours.",
     features: ["Quick counter billing with barcode support", "Item-wise stock with min-level alerts", "Customer credit accounts and payments", "Supplier purchases and returns", "Daily closing and cash report", "Best-selling items and margin report"],
@@ -176,7 +176,7 @@ export const software = [
   },
   {
     slug: "solar-amc-software", cat: "solar", icon: "clipboard", tag: "AMC",
-    name: "Solar AMC Software", seoTitle: "Solar AMC Software - Annual Maintenance Contract",
+    name: "Solar AMC Management System", seoTitle: "Solar AMC Software - Annual Maintenance Contract",
     short: "Annual maintenance contracts, scheduled cleaning visits, complaints and renewals.",
     problem: "AMC is recurring revenue for solar companies, but visits get missed and renewals are forgotten when everything lives in a diary.",
     features: ["AMC contracts with plan, visits and price", "Auto-scheduled cleaning and service visits", "Technician assignment and visit report", "Complaint tickets with status", "Renewal reminders before expiry", "AMC revenue and pending visits report"],
@@ -186,7 +186,7 @@ export const software = [
   // D - Service / Parts
   {
     slug: "ev-workshop-software", cat: "service", icon: "wrench", tag: "Workshop",
-    name: "EV Workshop Software", seoTitle: "EV Workshop Software - EV Service Center Software",
+    name: "EV Workshop Management System", seoTitle: "EV Workshop Software - EV Service Center Software",
     short: "Job cards, service history, parts used and mechanic performance for EV service centres.",
     problem: "EV repairs need motor, controller and battery history that normal workshops don't record. Without job cards, parts leak and repeat customers get inconsistent service.",
     features: ["Digital job cards with photos and complaints", "Vehicle service history by chassis number", "Parts issued against every job", "Mechanic assignment and job timing", "Service invoice and payment", "Service reminders to customers"],
@@ -194,7 +194,7 @@ export const software = [
   },
   {
     slug: "battery-warranty-software", cat: "service", icon: "battery", tag: "Warranty",
-    name: "Battery Warranty Software", seoTitle: "Battery Warranty Software - Battery Health Software",
+    name: "Battery Warranty Tracker", seoTitle: "Battery Warranty Software - Battery Health Software",
     short: "Battery serials, warranty periods, health checks, claims and replacements.",
     problem: "Battery is the most expensive part of an EV. Without serial-level warranty records, false claims and disputes eat into dealer and brand margins.",
     features: ["Battery serial registration at sale", "Warranty period and terms per model", "Health check log: voltage, cycles, capacity", "Claim intake, approval and replacement", "Supplier back-claim tracking", "Claim ratio and failure reports"],
@@ -202,7 +202,7 @@ export const software = [
   },
   {
     slug: "ev-spare-parts-software", cat: "service", icon: "package", tag: "Inventory",
-    name: "EV Spare Parts Software", seoTitle: "EV Spare Parts Software in Pakistan",
+    name: "EV Spare Parts Inventory System", seoTitle: "EV Spare Parts Software in Pakistan",
     short: "Part numbers, compatibility, stock alerts and counter sales for EV parts stores.",
     problem: "EV parts vary by model and supplier. Finding the right part, knowing what is in stock and reordering on time is hard without a proper parts catalogue.",
     features: ["Part catalogue with model compatibility", "Barcode stock in, stock out", "Low-stock and reorder alerts", "Counter sale and workshop issue", "Supplier purchase and returns", "Fast and slow moving parts report"],
@@ -211,12 +211,20 @@ export const software = [
 
   // E - Rickshaw
   {
-    slug: "e-rickshaw-software", cat: "rickshaw", icon: "rickshaw", tag: "Rickshaw",
-    name: "E-Rickshaw Software", seoTitle: "E-Rickshaw Software - Loader Rickshaw Software",
-    short: "Sales, installments, fleet and driver management for passenger and loader e-rickshaws.",
-    problem: "E-rickshaw businesses sell, finance and often run fleets of passenger and loader rickshaws. Daily driver collections and battery swaps are hard to track on paper.",
-    features: ["Passenger and loader rickshaw stock", "Sale on cash or installments", "Driver onboarding and daily collection", "Battery and charging log per rickshaw", "Maintenance schedule and costs", "Earning per rickshaw dashboard"],
-    audience: ["E-rickshaw dealers", "Rickshaw fleet owners", "Loader operators"],
+    slug: "e-rickshaw-manufacturing-software", cat: "rickshaw", icon: "rickshaw", tag: "Manufacturing",
+    name: "E-Rickshaw Manufacturing ERP", seoTitle: "E-Rickshaw Manufacturing Software - Loader Rickshaw Assembly",
+    short: "Production, parts, chassis numbers, dealers and warranty for e-rickshaw and loader manufacturers.",
+    problem: "E-rickshaw makers assemble passenger and loader rickshaws from many imported and local parts. Without a system, parts run short, chassis and motor numbers get mixed up and dealer orders are hard to track.",
+    features: ["Bill of materials per rickshaw model", "Parts stock and purchase orders", "Production line and batch tracking", "Chassis, motor and battery number registry", "Dealer orders, dispatch and invoicing", "Warranty claims by chassis number"],
+    audience: ["E-rickshaw manufacturers", "Loader rickshaw assemblers", "CKD / SKD assembly plants"],
+  },
+  {
+    slug: "e-rickshaw-rental-software", cat: "rickshaw", icon: "rickshaw", tag: "Rental",
+    name: "Rickshaw Rental Management System", seoTitle: "E-Rickshaw Rental Software - Rickshaw Fleet & Driver Management",
+    short: "Daily rent, drivers, battery swaps and earnings for e-rickshaw rental and fleet owners.",
+    problem: "Rickshaw rental owners hand out passenger and loader rickshaws to drivers on daily rent. Collections, missed payments, battery swaps and repairs are hard to track on paper or WhatsApp.",
+    features: ["Driver onboarding with CNIC and guarantor", "Daily or weekly rent collection", "Missed payment and dues alerts", "Battery swap and charging log", "Maintenance schedule and repair costs", "Earning per rickshaw dashboard"],
+    audience: ["Rickshaw rental owners", "E-rickshaw fleet operators", "Loader rickshaw fleets"],
   },
 
   // F - Charging / Fleet / App
@@ -230,7 +238,7 @@ export const software = [
   },
   {
     slug: "battery-swap-station-software", cat: "charging", icon: "swap", tag: "Swapping",
-    name: "Battery Swap Station Software", seoTitle: "Battery Swap Station Software",
+    name: "Battery Swap Station Management", seoTitle: "Battery Swap Station Software",
     short: "Battery pool, swap transactions, rider subscriptions and charge status per station.",
     problem: "Swap stations live or die on battery availability. Without tracking every battery's location, charge and cycle count, riders wait and batteries go missing.",
     features: ["Battery pool with serial and charge status", "Swap transaction in seconds", "Rider plans: per-swap or monthly", "Station-wise stock of charged batteries", "Battery cycles and health tracking", "Swaps per hour and revenue report"],
@@ -238,7 +246,7 @@ export const software = [
   },
   {
     slug: "ev-delivery-fleet-software", cat: "charging", icon: "truck", tag: "Fleet",
-    name: "EV Delivery Fleet Software", seoTitle: "EV Delivery Fleet Software",
+    name: "EV Fleet Management System", seoTitle: "EV Delivery Fleet Software",
     short: "Riders, vehicles, routes, charging and delivery performance for EV fleets.",
     problem: "Delivery companies switching to EVs must plan around range and charging. Rider performance, vehicle health and costs need one clear view.",
     features: ["Vehicle and rider assignment", "Daily routes and delivery count", "Charge level and charging stops", "Maintenance alerts per vehicle", "Rider attendance and payouts", "Cost per delivery dashboard"],
@@ -246,7 +254,7 @@ export const software = [
   },
   {
     slug: "ev-taxi-software", cat: "charging", icon: "navigation", tag: "Ride App",
-    name: "EV Taxi Software", seoTitle: "EV Taxi Software - Bike Taxi / Ride Software",
+    name: "EV Ride-Hailing App", seoTitle: "EV Taxi Software - Bike Taxi / Ride Software",
     short: "Rider app, driver app and admin panel for EV bike-taxi and ride-hailing services.",
     problem: "Launching an EV ride service needs a rider app, driver app and an admin panel that work together. Building from scratch takes months.",
     features: ["Rider app: book, track and pay", "Driver app: accept rides and earnings", "Fare rules by distance and time", "Live map and ride tracking", "Driver verification and ratings", "Admin dashboard with commissions"],
@@ -262,7 +270,7 @@ export const software = [
   },
   {
     slug: "ev-gps-tracking-software", cat: "charging", icon: "crosshair", tag: "Telematics",
-    name: "EV GPS Tracking Software", seoTitle: "EV GPS Tracking Software - EV Telematics Software",
+    name: "EV GPS Tracker & Telematics", seoTitle: "EV GPS Tracking Software - EV Telematics Software",
     short: "Live location, geo-fences, trip history, battery data and theft alerts for EVs.",
     problem: "Rental, installment and fleet EVs are valuable assets on the road. Owners need live location, trip history and alerts when something goes wrong.",
     features: ["Live vehicle location on map", "Trip history and playback", "Geo-fence and over-speed alerts", "Battery and range data (supported devices)", "Remote immobilise (supported devices)", "Fleet reports and alerts log"],
@@ -272,7 +280,7 @@ export const software = [
   // G - Events
   {
     slug: "ev-events-booking-software", cat: "events", icon: "ticket", tag: "Events",
-    name: "EV Events Booking Software", seoTitle: "EV Events Booking Software",
+    name: "EV Event Booking System", seoTitle: "EV Events Booking Software",
     short: "Registrations, tickets, exhibitor stalls and test-drive slots for EV expos and events.",
     problem: "EV expos and test-drive days need registrations, stall bookings and check-ins. Google Forms and spreadsheets fall apart on event day.",
     features: ["Event page with online registration", "Paid and free tickets with QR codes", "Exhibitor stall booking", "Test-drive slot scheduling", "QR check-in on event day", "Attendee and lead export for exhibitors"],

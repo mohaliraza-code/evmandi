@@ -198,7 +198,13 @@ function homePage() {
     </div>`).join("");
 
   const catTiles = categories.map((c) => `<a class="cat-tile has-photo reveal" href="#${c.id}" data-jump="${c.id}">
-      <span class="cat-photo"><img src="assets/img/${c.id}-sm.webp" alt="${esc(photos[c.id].alt)}" loading="lazy" decoding="async" width="560" height="373"></span>
+      <span class="cat-photo"><img src="assets/img/${c.id}-sm.webp" alt="" loading="lazy" decoding="async" width="560" height="373">
+        <span class="mini-dash" aria-hidden="true">
+          <span class="md-bar"><i></i><i></i><i></i><em>${esc(c.long)}</em></span>
+          <span class="md-kpis">${screens[c.id].kpis.slice(0, 2).map(([k, v]) => `<span><small>${esc(k)}</small><b>${esc(v)}</b></span>`).join("")}</span>
+          <span class="md-chart">${[42, 64, 50, 78, 60, 88, 72].map((h) => `<i style="height:${h}%"></i>`).join("")}</span>
+        </span>
+      </span>
       <span class="cat-ico">${icon(c.icon, 26)}</span>
       <h3>${T("catl." + c.id)}</h3>
       <p>${T("catb." + c.id)}</p>
