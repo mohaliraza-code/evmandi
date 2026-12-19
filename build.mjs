@@ -38,15 +38,22 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta property="og:t
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${root}assets/styles.css">
 <script>try{if(localStorage.getItem("evm-lang")==="ur"){document.documentElement.lang="ur";document.documentElement.dir="rtl";}}catch(e){}</script>
 </head>`;
 }
 
-const logo = (root) => `<a class="logo" href="${root}" aria-label="EVMandi home">
-  <span class="logo-mark">${icon("zap", 18)}</span>
-  <span class="logo-text"><b>EV</b>Mandi<small>${T("logo.sub")}</small></span>
+// Brand mark from Ali's logo: price tag ("Mandi") with a lightning bolt ("EV").
+let markN = 0;
+const brandMark = (size = 40) => {
+  const id = `evm-m${++markN}`;
+  return `<svg class="brand-mark" width="${size}" height="${size}" viewBox="3 6 35 28" aria-hidden="true"><defs><mask id="${id}"><rect x="0" y="0" width="40" height="40" fill="#fff"/><circle cx="12.5" cy="20" r="2.6" fill="#000"/><path d="M27 10.5 18.8 21.8h5.6l-1.8 8.2L31 18.2h-5.8l1.8-7.7Z" fill="#000"/></mask></defs><path d="M5 20 15.5 8h17.5a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H15.5Z" fill="#22A45D" stroke="#22A45D" stroke-width="3" stroke-linejoin="round" mask="url(#${id})"/></svg>`;
+};
+
+const logo = (root) => `<a class="logo" href="${root}" aria-label="EV Mandi home">
+  ${brandMark(40)}
+  <span class="logo-text"><span class="wm"><b>EV</b> Mandi</span><small>${T("logo.sub")}</small></span>
 </a>`;
 
 const langSwitch = `<div class="lang" role="group" aria-label="Language">

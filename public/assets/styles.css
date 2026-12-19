@@ -10,7 +10,7 @@
   --night-2: #0a1f15;
   --g-300: #6ee7a8;
   --g-400: #34d27f;
-  --g-500: #16b364;
+  --g-500: #22a45d;
   --g-600: #0e9f55;
   --g-700: #0a7d43;
   --lime: #b6f36a;
@@ -686,3 +686,8 @@ html[dir="rtl"] .pulse-label { box-shadow: -12px 0 24px -6px rgba(0, 0, 0, .5); 
   .pulse-label.light { max-width: 110px; font-size: 10.5px; }
   .pulse-news .mq-set a { font-size: 13.5px; padding: 0 20px; }
 }
+
+/* ---------- Brand logo (Ali's tag + bolt mark) ---------- */
+.brand-mark { flex: none; display: block; filter: drop-shadow(0 6px 14px rgba(34, 164, 93, .35)); }
+.logo-text .wm { font-family: "Archivo", "Arial Black", sans-serif; font-weight: 900; font-size: 24px; letter-spacing: -.02em; white-space: nowrap; }
+.logo-text .wm b { color: #22A45D; display: inline; font-weight: 900; }
