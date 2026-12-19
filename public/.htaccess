@@ -1,0 +1,33 @@
+# Hostinger (Apache/LiteSpeed) settings for evmandi.com
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+
+# One address for Google: www.evmandi.com and http:// go to https://evmandi.com (301)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.evmandi\.com$ [NC]
+  RewriteRule ^(.*)$ https://evmandi.com/$1 [R=301,L]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^(.*)$ https://evmandi.com/$1 [R=301,L]
+</IfModule>
+
+# Old page already indexed by Google: send visitors and ranking to the new home page (301 = permanent).
+# The old blog post keeps its URL: /blog/ev-software-manufacturers-showrooms-dealers-pakistan/
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/ev-softwares/?$ /
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript image/svg+xml application/xml text/plain
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
