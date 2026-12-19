@@ -280,6 +280,7 @@ ${pulseStrip()}
       <h2>${T("mk.h")}</h2>
       <p>${T("mk.p")}</p>
     </div>
+    <div class="tabs-meta"><span><b>${categories.length}</b> ${T("mk.cats")} · <b>${software.length}</b> ${T("mk.count")}</span><span class="swipe-hint">${T("mk.swipe")} ${icon("arrow", 14)}</span></div>
     <div class="toolbar">
       <div class="tabs" role="tablist" aria-label="Software categories">${tabs}</div>
       <label class="search">${icon("search", 18)}<input type="search" placeholder="${esc(en("mk.search"))}" data-i18n-placeholder="mk.search" aria-label="Search software"></label>

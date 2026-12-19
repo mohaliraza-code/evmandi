@@ -691,3 +691,22 @@ html[dir="rtl"] .pulse-label { box-shadow: -12px 0 24px -6px rgba(0, 0, 0, .5); 
 .brand-mark { flex: none; display: block; filter: drop-shadow(0 6px 14px rgba(34, 164, 93, .35)); }
 .logo-text .wm { font-family: "Archivo", "Arial Black", sans-serif; font-weight: 900; font-size: 24px; letter-spacing: -.02em; white-space: nowrap; }
 .logo-text .wm b { color: #22A45D; display: inline; font-weight: 900; }
+
+/* ---------- Round 6: category count + moving tabs on mobile ---------- */
+.tabs-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); margin-bottom: 4px; }
+.tabs-meta b { color: var(--g-700); font-size: 16px; }
+.swipe-hint { display: none; align-items: center; gap: 6px; font-weight: 700; color: var(--g-600); font-size: 13px; }
+.swipe-hint .ico { animation: nudge 1.4s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateX(5px); } }
+html[dir="rtl"] .swipe-hint .ico { transform: scaleX(-1); animation: none; }
+@media (max-width: 720px) {
+  .swipe-hint { display: inline-flex; }
+  .tabs { mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 36px), transparent); scroll-behavior: auto; }
+}
+@media (max-width: 520px) {
+  .logo { gap: 8px; }
+  .logo .brand-mark { width: 32px; height: 32px; }
+  .logo-text .wm { font-size: 19px; }
+  .nav-cta { gap: 6px; }
+  .nav-in { gap: 10px; }
+}

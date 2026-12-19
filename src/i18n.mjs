@@ -43,6 +43,8 @@ export const strings = {
   "mk.search": ["Search software, e.g. installment, solar, rental", "سافٹ ویئر تلاش کریں"],
   "mk.empty": ["No software matches your search.", "کوئی سافٹ ویئر نہیں ملا۔"],
   "mk.ask": ["Ask us to build it", "ہم سے بنوائیں"],
+  "mk.cats": ["categories", "کیٹیگریز"],
+  "mk.swipe": ["Swipe to see all", "سب دیکھنے کے لیے سوائپ کریں"],
   "mk.count": ["software", "سافٹ ویئر"],
   "card.view": ["View details", "تفصیل دیکھیں"],
 
