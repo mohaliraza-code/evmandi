@@ -7,6 +7,10 @@ import { site, categories, software, clients, news, screens, caseStudies, photos
 import { icon, whatsappSvg } from "./src/icons.mjs";
 import { strings, T, en } from "./src/i18n.mjs";
 import { posts } from "./src/blog.mjs";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+// Cache-busting: browsers keep CSS/JS for a week (.htaccess), so every change gets a new ?v=.
+const VER = createHash("md5").update(readFileSync("public/assets/styles.css")).update(readFileSync("public/assets/main.js")).update(JSON.stringify(strings)).digest("hex").slice(0, 8);
 
 const OUT = "public";
 const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
@@ -40,7 +44,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta property="og:t
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${root}assets/styles.css">
+<link rel="stylesheet" href="${root}assets/styles.css?v=${VER}">
 <script>try{if(localStorage.getItem("evm-lang")==="ur"){document.documentElement.lang="ur";document.documentElement.dir="rtl";}}catch(e){}</script>
 </head>`;
 }
@@ -107,8 +111,8 @@ function footer(root) {
   </div>
 </footer>
 <a class="wa-float" href="${wa("Hello, I need EV software.")}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${whatsappSvg(26)}</a>
-<script src="${root}assets/i18n.js" defer></script>
-<script src="${root}assets/main.js" defer></script>
+<script src="${root}assets/i18n.js?v=${VER}" defer></script>
+<script src="${root}assets/main.js?v=${VER}" defer></script>
 </body>
 </html>`;
 }
@@ -781,8 +785,8 @@ function loginPage() {
     </form>
   </section>
 </main>
-<script src="${root}assets/i18n.js" defer></script>
-<script src="${root}assets/main.js" defer></script>
+<script src="${root}assets/i18n.js?v=${VER}" defer></script>
+<script src="${root}assets/main.js?v=${VER}" defer></script>
 </body>
 </html>`;
 }
