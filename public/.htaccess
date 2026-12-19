@@ -2,6 +2,16 @@
 ErrorDocument 404 /404.html
 DirectoryIndex index.html
 
+# One address for Google: www.evmandi.com and http:// go to https://evmandi.com (301)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.evmandi\.com$ [NC]
+  RewriteRule ^(.*)$ https://evmandi.com/$1 [R=301,L]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^(.*)$ https://evmandi.com/$1 [R=301,L]
+</IfModule>
+
 # Old page already indexed by Google: send visitors and ranking to the new home page (301 = permanent).
 # The old blog post keeps its URL: /blog/ev-software-manufacturers-showrooms-dealers-pakistan/
 <IfModule mod_alias.c>
