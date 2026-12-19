@@ -4,7 +4,7 @@ DirectoryIndex index.html
 
 # Old pages already indexed by Google: send visitors and ranking to the new site (301 = permanent)
 <IfModule mod_alias.c>
-  RedirectMatch 301 ^/ev-softwares/?$ /#software
+  RedirectMatch 301 ^/ev-softwares/?$ /
   RedirectMatch 301 ^/blog/ev-software-manufacturers-showrooms-dealers-pakistan/?$ /
   RedirectMatch 301 ^/blog/?$ /
 </IfModule>
