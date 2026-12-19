@@ -268,6 +268,17 @@ export const software = [
   },
 ];
 
+// Category photos (free licence from Pexels, compressed WebP in public/assets/img/<id>.webp and <id>-sm.webp).
+export const photos = {
+  ebike: { pos: "25% center", alt: "Electric scooter with delivery box", credit: "https://www.pexels.com/photo/10595957/" },
+  car: { pos: "45% center", alt: "White electric car on the road", credit: "https://www.pexels.com/photo/11099563/" },
+  solar: { pos: "80% center", alt: "Solar panels on a house roof", credit: "https://www.pexels.com/photo/17762230/" },
+  service: { pos: "40% center", alt: "Mechanic repairing a motorbike in a workshop", credit: "https://www.pexels.com/photo/3822836/" },
+  rickshaw: { pos: "62% center", alt: "Green and yellow auto rickshaw on the road", credit: "https://www.pexels.com/photo/67183/" },
+  charging: { pos: "85% center", alt: "Electric car plugged into a charger", credit: "https://www.pexels.com/photo/3846205/" },
+  events: { pos: "50% center", alt: "Visitors at a trade show exhibition", credit: "https://www.pexels.com/photo/35138560/" },
+};
+
 // Sample data for the "screenshot" mockups on software pages (drawn in HTML/CSS, no image files).
 export const screens = {
   ebike: {

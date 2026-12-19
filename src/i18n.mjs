@@ -160,6 +160,12 @@ export const strings = {
   "cs.read": ["Read case study", "کیس اسٹڈی پڑھیں"],
   "cs.used": ["Software used", "استعمال شدہ سافٹ ویئر"],
   "cs.cta": ["Want results like this?", "ایسے نتائج چاہییں؟"],
+  "faq.eyebrow": ["FAQ", "عام سوالات"],
+  "faq.h": ["Questions buyers ask", "اکثر پوچھے جانے والے سوالات"],
+  "sticky.q": ["Interested in this software?", "یہ سافٹ ویئر چاہیے؟"],
+  "nf.h": ["Page not found", "صفحہ نہیں ملا"],
+  "nf.p": ["The page you are looking for has moved or does not exist.", "یہ صفحہ موجود نہیں یا منتقل ہو گیا ہے۔"],
+  "nf.home": ["Go to home page", "ہوم پیج پر جائیں"],
   "crumb.home": ["Home", "ہوم"],
 
   "login.title": ["Welcome back", "خوش آمدید"],

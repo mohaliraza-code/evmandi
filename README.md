@@ -34,3 +34,11 @@ Add `video: "<YouTube video id>"` to any software in `src/data.mjs` and rebuild.
 ## Case studies
 
 Edit the Okla Pakistan text in `caseStudies` in `src/data.mjs`. While `draft: true`, the page is hidden from Google and left out of the sitemap; set it to `false` once the real text is in.
+
+## Photos
+
+Category photos are free-licence images from Pexels (links in `photos` in `src/data.mjs`), compressed to WebP in `public/assets/img/`. Replace a file with the same name to change it. `public/assets/og.jpg` is the preview card shown when the link is shared on WhatsApp or Facebook.
+
+## Hosting
+
+`public/.htaccess` sets the 404 page, compression and browser caching on Hostinger.

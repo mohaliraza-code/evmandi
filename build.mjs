@@ -1,9 +1,9 @@
 // Static site generator for EV Mandi. No dependencies: `node build.mjs`
 // Writes public/index.html, one page per software (public/<slug>/index.html), public/login/,
 // public/assets/i18n.js and public/sitemap.xml.
-import { mkdirSync, writeFileSync, rmSync, readdirSync } from "node:fs";
+import { mkdirSync, writeFileSync, rmSync, readdirSync, copyFileSync } from "node:fs";
 import { join } from "node:path";
-import { site, categories, software, clients, news, screens, caseStudies } from "./src/data.mjs";
+import { site, categories, software, clients, news, screens, caseStudies, photos } from "./src/data.mjs";
 import { icon, whatsappSvg } from "./src/icons.mjs";
 import { strings, T, en } from "./src/i18n.mjs";
 
@@ -30,6 +30,10 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta property="og:t
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:site_name" content="EVMandi - Pakistan's No 1 EV Marketplace">
+<meta property="og:image" content="${site.url}/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#04110b">
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -179,7 +183,8 @@ function homePage() {
       <div class="grid">${software.filter((s) => s.cat === c.id).map((s) => card(s, root)).join("")}</div>
     </div>`).join("");
 
-  const catTiles = categories.map((c) => `<a class="cat-tile reveal" href="#${c.id}" data-jump="${c.id}">
+  const catTiles = categories.map((c) => `<a class="cat-tile has-photo reveal" href="#${c.id}" data-jump="${c.id}">
+      <span class="cat-photo"><img src="assets/img/${c.id}-sm.webp" alt="${esc(photos[c.id].alt)}" loading="lazy" decoding="async" width="560" height="373"></span>
       <span class="cat-ico">${icon(c.icon, 26)}</span>
       <h3>${T("catl." + c.id)}</h3>
       <p>${T("catb." + c.id)}</p>
@@ -454,6 +459,14 @@ function softwarePage(s) {
   const c = catById[s.cat];
   const related = software.filter((x) => x.cat === s.cat && x.slug !== s.slug).concat(software.filter((x) => x.cat !== s.cat)).slice(0, 3);
   const demoMsg = `Hello, I want a demo of ${s.name}.\n${site.url}/${s.slug}/`;
+  const faqs = [
+    [`How much does ${s.name} cost?`, "Pricing depends on the number of users, branches and features you need. Plans are in PKR, as a monthly subscription or a one-time licence. Book a free demo and we will share an exact quote."],
+    ["Can I see it before I buy?", `Yes. We give a free live demo of ${s.name} using your own products, prices and workflow, on WhatsApp video or in person.`],
+    ["Does it work on mobile phones?", "Yes. It runs in the cloud, so you and your staff can use it on any phone, tablet or laptop with internet."],
+    ["Can I get it with my own company name and logo?", "Yes. With our white-label option the software carries your brand, your web address and your own app name."],
+    ["Is my data safe, and can I download it?", "Your data is kept secure with role-based access for owners, managers and staff, and you can download your records at any time."],
+    ["Do you give training and support in Urdu?", "Yes. Setup and staff training are included, and our support team helps you on WhatsApp and phone in Urdu and English."],
+  ];
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -540,7 +553,10 @@ ${nav(root)}
       <h2>${T("shot.h")}</h2>
       <p>${T("shot.p")}</p>
     </div>
-    ${screenshot(s)}
+    <div class="shot-stage">
+      <img class="shot-photo" style="object-position:${photos[s.cat].pos}" src="${root}assets/img/${s.cat}.webp" alt="${esc(photos[s.cat].alt)}" loading="lazy" decoding="async" width="1200" height="800">
+      ${screenshot(s)}
+    </div>
     ${videoBlock(s, demoMsg)}
   </div>
 </section>
@@ -574,6 +590,18 @@ ${nav(root)}
   </div>
 </section>
 
+<section class="section" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="sec-head"><span class="eyebrow">${T("faq.eyebrow")}</span><h2>${T("faq.h")}</h2></div>
+    <div class="faq">${faqs.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${esc(q)}<span class="faq-x"></span></summary><p>${esc(a)}</p></details>`).join("")}</div>
+  </div>
+</section>
+
+<div class="sticky-cta" aria-label="Book a demo">
+  <span>${T("sticky.q")}</span>
+  <a class="btn btn-primary btn-sm" href="${wa(demoMsg)}" target="_blank" rel="noopener">${whatsappSvg(16)} ${T("sw.demo")}</a>
+</div>
+
 <section class="section section-alt">
   <div class="wrap">
     <div class="sec-head"><span class="eyebrow">${T("sw.related")}</span><h2>${T("sw.relatedh")}</h2></div>
@@ -583,6 +611,7 @@ ${nav(root)}
 </main>
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 <script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) })}</script>
 ${footer(root)}`;
 }
 
@@ -630,12 +659,32 @@ function loginPage() {
 </html>`;
 }
 
+function notFoundPage() {
+  const root = "/";
+  return `${head({ title: "Page not found | EVMandi", description: "Page not found.", path: "/404.html", root, noindex: true })}
+<body>
+${nav(root)}
+<main>
+<section class="hero nf">
+  <div class="hero-bg"><div class="glow g1"></div><div class="glow g2"></div><div class="gridlines"></div></div>
+  <div class="wrap nf-in">
+    <span class="nf-code">404</span>
+    <h1>${T("nf.h")}</h1>
+    <p class="lead">${T("nf.p")}</p>
+    <div class="hero-actions"><a class="btn btn-primary btn-lg" href="${root}">${T("nf.home")} ${icon("arrow", 18)}</a><a class="btn btn-glass btn-lg" href="${root}#software">${T("sw.browse")}</a></div>
+  </div>
+</section>
+</main>
+${footer(root)}`;
+}
+
 // ---- write output ----
 mkdirSync(OUT, { recursive: true });
 for (const d of readdirSync(OUT, { withFileTypes: true })) {
   if (d.isDirectory() && d.name !== "assets") rmSync(join(OUT, d.name), { recursive: true, force: true });
 }
 writeFileSync(join(OUT, "index.html"), homePage());
+writeFileSync(join(OUT, "404.html"), notFoundPage());
 for (const s of software) {
   if (!catById[s.cat]) throw new Error(`Unknown category ${s.cat} on ${s.slug}`);
   mkdirSync(join(OUT, s.slug), { recursive: true });

@@ -595,7 +595,10 @@ html[dir="rtl"] .search input { text-align: right; }
 .cs-used { margin: 8px 0 12px; }
 
 @media (max-width: 960px) {
-  .shot-body { grid-template-columns: 1fr; }
+  .shot-stage { padding: 240px 0 0 24px; }
+  .shot-photo { width: 100%; height: 300px; bottom: auto; }
+  .shot-stage::before { background: linear-gradient(180deg, rgba(4, 17, 11, 0) 40%, rgba(4, 17, 11, .7)); }
+  .shot-body, .shot-stage .shot-body { grid-template-columns: 1fr; }
   .shot-side { display: none; }
   .shot-grid { grid-template-columns: 1fr; }
   .shot-chart { display: none; }
@@ -606,3 +609,46 @@ html[dir="rtl"] .search input { text-align: right; }
   .video-soon { flex-direction: column; align-items: flex-start; }
   .video-soon .btn { margin-inline-start: 0; width: 100%; }
 }
+
+/* ---------- Round 4: category photos, FAQ, sticky CTA, 404 ---------- */
+.shot-stage { position: relative; padding: 64px 0 0 30%; border-radius: 28px; overflow: hidden; isolation: isolate; background: var(--night); }
+.shot-photo { position: absolute; top: 0; bottom: 0; left: 0; width: 46%; height: 100%; object-fit: cover; z-index: -2; }
+.shot-stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(4, 17, 11, 0) 0%, rgba(4, 17, 11, 0) 22%, rgba(4, 17, 11, .85) 46%, var(--night) 60%); }
+.shot-stage .shot-body { grid-template-columns: 170px 1fr; }
+.shot-stage .shot { border-radius: 18px 0 0 0; border-bottom: 0; border-right: 0; box-shadow: 0 -20px 60px -10px rgba(0, 0, 0, .55); }
+
+.cat-tile.has-photo { padding-top: 0; }
+.cat-photo { display: block; margin: 0 -26px 0; height: 150px; overflow: hidden; position: relative; }
+.cat-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+.cat-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(4, 17, 11, .35)); }
+.cat-tile:hover .cat-photo img { transform: scale(1.07); }
+.has-photo .cat-ico { position: relative; z-index: 1; margin-top: -28px; box-shadow: 0 0 0 5px #fff, 0 10px 20px -8px rgba(4, 17, 11, .5); }
+.has-photo h3 { margin-top: 14px; }
+
+.faq-wrap { max-width: 860px; }
+.faq { display: grid; gap: 12px; }
+.faq details { border: 1px solid var(--line); border-radius: 16px; background: #fff; transition: box-shadow .3s, border-color .3s; }
+.faq details[open] { border-color: rgba(22, 179, 100, .45); box-shadow: var(--shadow-sm); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 22px; font-weight: 700; font-size: 16.5px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq-x { flex: none; position: relative; width: 28px; height: 28px; border-radius: 50%; background: #ecf8f1; }
+.faq-x::before, .faq-x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; background: var(--g-700); transform: translate(-50%, -50%); transition: transform .3s var(--ease); }
+.faq-x::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq details[open] .faq-x::after { transform: translate(-50%, -50%) rotate(0); }
+.faq details p { padding: 0 22px 20px; color: var(--muted); }
+
+.sticky-cta { display: none; }
+@media (max-width: 720px) {
+  .sticky-cta { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 55; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 10px 10px 16px; border-radius: 16px; background: rgba(4, 17, 11, .94); color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 16px 40px -10px rgba(0, 0, 0, .6); backdrop-filter: blur(10px); }
+  body:has(.sticky-cta) .wa-float { display: none; }
+  body:has(.sticky-cta) .footer { padding-bottom: 96px; }
+  .shot-stage { padding: 190px 0 0 14px; border-radius: 20px; }
+  .shot-photo { height: 240px; }
+  .shot-stage::before { background: linear-gradient(180deg, rgba(4, 17, 11, 0) 40%, rgba(4, 17, 11, .7)); }
+  .cat-photo { height: 130px; }
+}
+
+.nf { min-height: 72vh; display: grid; align-items: center; }
+.nf-in { position: relative; text-align: center; display: grid; justify-items: center; }
+.nf-code { font-size: clamp(90px, 16vw, 180px); font-weight: 800; letter-spacing: -.06em; line-height: 1; background: linear-gradient(100deg, var(--lime), var(--g-400), #2ee6c3); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nf h1 { margin: 8px 0 12px; }
