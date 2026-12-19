@@ -151,19 +151,25 @@ function heroVisual() {
 </div>`;
 }
 
-function clientsStrip() {
+function pulseStrip() {
   const initials = (n) => n.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-  return `<section class="clients">
-  <div class="wrap">
-    <p class="clients-title">${T("clients.title")}</p>
-    <div class="clients-row">
-      ${clients.map((c) => {
-        const cs = caseStudies.find((x) => x.client === c.name);
-        const inner = `<span class="client-mark">${esc(initials(c.name))}</span><span class="client-name">${esc(c.name)}${c.note ? ` <small>(${esc(c.note)})</small>` : ""}${cs ? `<small class="cs-link">${T("cs.read")} ${icon("arrow", 12)}</small>` : ""}</span>`;
-        return cs ? `<a class="client" href="case-study/${cs.slug}/">${inner}</a>` : `<div class="client">${inner}</div>`;
-      }).join("")}
-      <a class="client client-next" href="#demo"><span class="client-mark">${icon("sparkles", 18)}</span><span class="client-name">${T("clients.next")}<small>${T("clients.nextsub")} ${icon("arrow", 12)}</small></span></a>
-    </div>
+  const sorted = [...news].sort((x, y) => y.date.localeCompare(x.date));
+  const newsItems = sorted.map((n) => `<a href="${esc(n.url)}" target="_blank" rel="noopener"><time datetime="${n.date}">${fmtDate(n.date)}</time>${esc(n.title)}<em>${esc(n.source)}</em></a>`).join("");
+  const clientItems = clients.map((c) => {
+    const cs = caseStudies.find((x) => x.client === c.name);
+    const inner = `<span class="client-mark">${esc(initials(c.name))}</span><span>${esc(c.name)}${c.note ? ` <small>(${esc(c.note)})</small>` : ""}</span>${cs ? `<small class="cs-link">${T("cs.read")} ${icon("arrow", 12)}</small>` : ""}`;
+    return cs ? `<a class="chipc" href="case-study/${cs.slug}/">${inner}</a>` : `<span class="chipc">${inner}</span>`;
+  }).join("") + `<a class="chipc chipc-next" href="#demo"><span class="client-mark">${icon("sparkles", 16)}</span><span>${T("clients.next")}</span></a>`;
+  // Content is doubled so the loop is seamless; the copy is hidden from screen readers.
+  const loop = (html) => `<div class="mq-track"><div class="mq-set">${html}</div><div class="mq-set" aria-hidden="true">${html.replace(/<a /g, '<a tabindex="-1" ')}</div></div>`;
+  return `<section class="pulse" aria-label="EV news and clients">
+  <div class="pulse-row pulse-news">
+    <span class="pulse-label"><i class="dot"></i>${T("nav.news")}</span>
+    <div class="mq mq-slow">${loop(newsItems)}</div>
+  </div>
+  <div class="pulse-row pulse-clients">
+    <span class="pulse-label light">${T("clients.title")}</span>
+    <div class="mq mq-rev">${loop(clientItems)}</div>
   </div>
 </section>`;
 }
@@ -204,7 +210,7 @@ function homePage() {
   const whyIcons = ["wallet", "headset", "cloud", "download", "shield", "grid"];
   const why = whyIcons.map((ic, i) => `<div class="why-i reveal">${icon(ic, 24)}<h3>${T("why." + (i + 1))}</h3><p>${T("why." + (i + 1) + "p")}</p></div>`).join("");
 
-  const newsCards = news.map((n) => `<a class="news-card reveal" href="${esc(n.url)}" target="_blank" rel="noopener">
+  const newsCards = [...news].sort((x, y) => y.date.localeCompare(x.date)).slice(0, 3).map((n) => `<a class="news-card reveal" href="${esc(n.url)}" target="_blank" rel="noopener">
       <div class="news-meta"><span class="chip">${esc(n.tag)}</span><time datetime="${n.date}">${fmtDate(n.date)}</time></div>
       <h3>${esc(n.title)}</h3>
       <p>${esc(n.text)}</p>
@@ -258,7 +264,7 @@ ${nav(root)}
   </div>
 </section>
 
-${clientsStrip()}
+${pulseStrip()}
 
 <section class="section" id="software">
   <div class="wrap">

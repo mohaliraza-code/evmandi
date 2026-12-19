@@ -18,8 +18,20 @@ export const clients = [
   { name: "E Crown Mobility", note: "" },
 ];
 
-// EV news cards on the home page. Keep every item linked to its original report.
+// EV news: all items run in the news ticker; the 3 newest also show as cards. Keep every item linked to its original report.
 export const news = [
+  {
+    date: "2026-05-06", tag: "PAVE Scheme",
+    title: "Rs 9 billion approved for PAVE Phase 2: 116,000 e-bikes and 3,170 rickshaws",
+    text: "The federal government approved a Rs 9 billion package for Phase 2 of the PAVE scheme, targeting 119,170 electric vehicles this fiscal year.",
+    source: "TechJuice", url: "https://www.techjuice.pk/govt-approves-rs-9-billion-subsidy-for-e-bikes-under-pave-phase-2/",
+  },
+  {
+    date: "2026-01-22", tag: "Policy",
+    title: "Rs 100 billion EV subsidy planned till 2030 under PAVE",
+    text: "The PAVE scheme provides Rs 100.36 billion over five years for electric bikes, rickshaws, loaders, cars, buses and trucks.",
+    source: "ProPakistani", url: "https://propakistani.pk/2026/01/22/govt-to-give-rs-100-billion-subsidy-on-electric-vehicles-till-2030/",
+  },
   {
     date: "2026-12-12", tag: "Industry",
     title: "125 companies now licensed to make EVs in Pakistan",
