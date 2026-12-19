@@ -1,27 +1,31 @@
 // Static site generator for EV Mandi. No dependencies: `node build.mjs`
-// Writes public/index.html, one page per software (public/<slug>/index.html) and public/sitemap.xml.
-import { mkdirSync, writeFileSync, rmSync, readdirSync, existsSync } from "node:fs";
+// Writes public/index.html, one page per software (public/<slug>/index.html), public/login/,
+// public/assets/i18n.js and public/sitemap.xml.
+import { mkdirSync, writeFileSync, rmSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { site, categories, software } from "./src/data.mjs";
+import { site, categories, software, clients, news } from "./src/data.mjs";
 import { icon, whatsappSvg } from "./src/icons.mjs";
+import { strings, T, en } from "./src/i18n.mjs";
 
 const OUT = "public";
 const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const wa = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 const year = new Date().getFullYear();
+const countIn = (id) => software.filter((s) => s.cat === id).length;
+const fmtDate = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
-function head({ title, description, path, root }) {
+function head({ title, description, path, root, noindex = false }) {
   const url = site.url + path;
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
-<meta property="og:type" content="website">
+${noindex ? '<meta name="robots" content="noindex">\n' : ""}<meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
@@ -29,30 +33,37 @@ function head({ title, description, path, root }) {
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${root}assets/styles.css">
+<script>try{if(localStorage.getItem("evm-lang")==="ur"){document.documentElement.lang="ur";document.documentElement.dir="rtl";}}catch(e){}</script>
 </head>`;
 }
 
 const logo = (root) => `<a class="logo" href="${root}" aria-label="EVMandi home">
   <span class="logo-mark">${icon("zap", 18)}</span>
-  <span class="logo-text"><b>EV</b>Mandi<small>Pakistan's EV Software Marketplace</small></span>
+  <span class="logo-text"><b>EV</b>Mandi<small>${T("logo.sub")}</small></span>
 </a>`;
 
-function nav(root, dark = true) {
-  return `<header class="nav ${dark ? "nav-dark" : ""}" id="top">
+const langSwitch = `<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-lang="en" aria-pressed="true">EN</button>
+  <button type="button" data-lang="ur" aria-pressed="false" lang="ur">اردو</button>
+</div>`;
+
+function nav(root) {
+  return `<header class="nav nav-dark" id="top">
   <div class="wrap nav-in">
     ${logo(root)}
     <nav class="nav-links" aria-label="Main">
-      <a href="${root}#software">Software</a>
-      <a href="${root}#categories">Categories</a>
-      <a href="${root}#how">How it works</a>
-      <a href="${root}#why">Why EVMandi</a>
-      <a href="${root}#custom">Custom Software</a>
+      <a href="${root}#software">${T("nav.software")}</a>
+      <a href="${root}#categories">${T("nav.categories")}</a>
+      <a href="${root}#how">${T("nav.how")}</a>
+      <a href="${root}#white-label">${T("nav.whitelabel")}</a>
+      <a href="${root}#news">${T("nav.news")}</a>
     </nav>
     <div class="nav-cta">
-      <a class="btn btn-ghost btn-sm hide-sm" href="${wa("Assalam o Alaikum, I want to know more about EVMandi software.")}" target="_blank" rel="noopener">${whatsappSvg(16)} WhatsApp</a>
-      <a class="btn btn-primary btn-sm" href="${root}#demo">Get Demo ${icon("arrow", 16)}</a>
+      ${langSwitch}
+      <a class="btn btn-ghost btn-sm" href="${root}login/">${T("nav.login")}</a>
+      <a class="btn btn-primary btn-sm hide-sm" href="${root}#demo">${T("nav.demo")} ${icon("arrow", 16)}</a>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">${icon("menu", 22)}</button>
     </div>
   </div>
@@ -61,35 +72,35 @@ function nav(root, dark = true) {
 
 function footer(root) {
   const cols = categories.map((c) => {
-    const items = software.filter((s) => s.cat === c.id).slice(0, 6);
-    return `<div><h4>${esc(c.name)}</h4>${items.map((s) => `<a href="${root}${s.slug}/">${esc(s.name.replace(/ Software$/, ""))}</a>`).join("")}</div>`;
+    const items = software.filter((s) => s.cat === c.id);
+    return `<div><h4>${T("cat." + c.id)}</h4>${items.map((s) => `<a href="${root}${s.slug}/">${esc(s.name.replace(/ Software$/, ""))}</a>`).join("")}</div>`;
   }).join("");
   return `<footer class="footer">
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
         ${logo(root)}
-        <p class="footer-tag">${esc(site.footerTagline)}</p>
-        <p class="muted">Home par, Google par, WhatsApp par.</p>
-        <a class="btn btn-primary btn-sm" href="${wa("Assalam o Alaikum, I want a demo of EVMandi software.")}" target="_blank" rel="noopener">${whatsappSvg(16)} Chat on WhatsApp</a>
+        <p class="footer-tag">${T("foot.tag")}</p>
+        <p class="muted">${T("foot.sub")}</p>
+        <a class="btn btn-primary btn-sm" href="${wa("Hello, I want a demo of EVMandi software.")}" target="_blank" rel="noopener">${whatsappSvg(16)} ${T("foot.chat")}</a>
       </div>
       <div class="footer-cols">${cols}</div>
     </div>
     <div class="footer-bottom">
-      <span>© ${year} EVMandi. Made in Pakistan for a greener future.</span>
-      <span class="pay">Pay in PKR: JazzCash · Easypaisa · Bank Transfer</span>
+      <span>© ${year} EVMandi. ${T("foot.made")}</span>
+      <span class="pay">${T("foot.pay")}</span>
     </div>
   </div>
 </footer>
-<a class="wa-float" href="${wa("Assalam o Alaikum, I need EV software.")}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${whatsappSvg(26)}</a>
+<a class="wa-float" href="${wa("Hello, I need EV software.")}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">${whatsappSvg(26)}</a>
+<script src="${root}assets/i18n.js" defer></script>
 <script src="${root}assets/main.js" defer></script>
 </body>
 </html>`;
 }
 
 function card(s, root) {
-  const c = catById[s.cat];
-  return `<a class="card reveal" href="${root}${s.slug}/" data-cat="${s.cat}" data-search="${esc((s.name + " " + s.short + " " + s.tag + " " + c.name).toLowerCase())}">
+  return `<a class="card" href="${root}${s.slug}/" data-cat="${s.cat}" data-search="${esc((s.name + " " + s.short + " " + s.tag + " " + catById[s.cat].name).toLowerCase())}">
   <div class="card-top">
     <span class="card-ico">${icon(s.icon, 22)}</span>
     <span class="chip">${esc(s.tag)}</span>
@@ -97,8 +108,7 @@ function card(s, root) {
   <h3>${esc(s.name)}</h3>
   <p>${esc(s.short)}</p>
   <div class="card-foot">
-    <span class="card-cat">${icon(c.icon, 14)} ${esc(c.name)}</span>
-    <span class="card-link">View details ${icon("arrow", 16)}</span>
+    <span class="card-link">${T("card.view")} ${icon("arrow", 16)}</span>
   </div>
 </a>`;
 }
@@ -118,12 +128,12 @@ function heroVisual() {
         <div class="kpis">
           <div><small>Today's Sales</small><b>Rs 1.84M</b><em class="up">+12.4%</em></div>
           <div><small>Units Sold</small><b>18</b><em class="up">+3</em></div>
-          <div><small>Qist Due</small><b>42</b><em>this week</em></div>
+          <div><small>Installments Due</small><b>42</b><em>this week</em></div>
         </div>
         <div class="chart">${bars.map((h, i) => `<span style="--h:${h}%;--d:${i * 60}ms"></span>`).join("")}</div>
         <div class="rows">
           <div><span class="av">AK</span><b>Ahmed K.</b><em>Model X2 · Cash</em><span class="pill ok">Paid</span></div>
-          <div><span class="av">SR</span><b>Sana R.</b><em>Model S1 · Qist 12m</em><span class="pill warn">Qist</span></div>
+          <div><span class="av">SR</span><b>Sana R.</b><em>Model S1 · 12 months</em><span class="pill warn">Installment</span></div>
           <div><span class="av">BM</span><b>Bilal M.</b><em>Model X2 · Cash</em><span class="pill ok">Paid</span></div>
         </div>
       </div>
@@ -136,26 +146,60 @@ function heroVisual() {
 </div>`;
 }
 
+function clientsStrip() {
+  const initials = (n) => n.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  return `<section class="clients">
+  <div class="wrap">
+    <p class="clients-title">${T("clients.title")}</p>
+    <div class="clients-row">
+      ${clients.map((c) => `<div class="client"><span class="client-mark">${esc(initials(c.name))}</span><span class="client-name">${esc(c.name)}${c.note ? ` <small>(${esc(c.note)})</small>` : ""}</span></div>`).join("")}
+      <a class="client client-next" href="#demo"><span class="client-mark">${icon("sparkles", 18)}</span><span class="client-name">${T("clients.next")}<small>${T("clients.nextsub")} ${icon("arrow", 12)}</small></span></a>
+    </div>
+  </div>
+</section>`;
+}
+
 function homePage() {
   const root = "";
-  const tabs = [`<button class="tab active" data-filter="all" role="tab" aria-selected="true">${icon("grid", 16)} All <span>${software.length}</span></button>`]
-    .concat(categories.map((c) => `<button class="tab" data-filter="${c.id}" role="tab" aria-selected="false">${icon(c.icon, 16)} ${esc(c.name)} <span>${software.filter((s) => s.cat === c.id).length}</span></button>`))
+  const tabs = [`<button class="tab active" data-filter="all" role="tab" aria-selected="true">${icon("grid", 16)} ${T("mk.all")} <span class="n">${software.length}</span></button>`]
+    .concat(categories.map((c) => `<button class="tab" data-filter="${c.id}" role="tab" aria-selected="false">${icon(c.icon, 16)} ${T("cat." + c.id)} <span class="n">${countIn(c.id)}</span></button>`))
     .join("");
 
-  const catTiles = categories.map((c) => {
-    const n = software.filter((s) => s.cat === c.id).length;
-    return `<a class="cat-tile reveal" href="#${c.id}" data-jump="${c.id}">
+  const groups = categories.map((c) => `<div class="group" data-group="${c.id}" id="cat-${c.id}">
+      <div class="group-head">
+        <span class="group-ico">${icon(c.icon, 22)}</span>
+        <div><h3>${T("catl." + c.id)}</h3><p>${T("catb." + c.id)}</p></div>
+        <span class="group-n">${countIn(c.id)} ${T("mk.count")}</span>
+      </div>
+      <div class="grid">${software.filter((s) => s.cat === c.id).map((s) => card(s, root)).join("")}</div>
+    </div>`).join("");
+
+  const catTiles = categories.map((c) => `<a class="cat-tile reveal" href="#${c.id}" data-jump="${c.id}">
       <span class="cat-ico">${icon(c.icon, 26)}</span>
-      <h3>${esc(c.long)}</h3>
-      <p>${esc(c.blurb)}</p>
-      <span class="cat-n">${n} software ${icon("arrow", 14)}</span>
-    </a>`;
-  }).join("") + `<a class="cat-tile cat-custom reveal" href="#custom">
+      <h3>${T("catl." + c.id)}</h3>
+      <p>${T("catb." + c.id)}</p>
+      <span class="cat-n">${countIn(c.id)} ${T("mk.count")} ${icon("arrow", 14)}</span>
+    </a>`).join("") + `<a class="cat-tile cat-custom reveal" href="#white-label">
       <span class="cat-ico">${icon("sparkles", 26)}</span>
-      <h3>Apni Marzi Ka Software</h3>
-      <p>Don't see your business here? We build it for you.</p>
-      <span class="cat-n">Talk to us ${icon("arrow", 14)}</span>
+      <h3>${T("cats.custom")}</h3>
+      <p>${T("cats.customp")}</p>
+      <span class="cat-n">${T("cats.talk")} ${icon("arrow", 14)}</span>
     </a>`;
+
+  const steps = [["search", 1], ["play", 2], ["sliders", 3], ["zap", 4]].map(([ic, n]) => `<li class="step reveal">
+      <span class="step-dot">${String(n).padStart(2, "0")}</span>
+      <div class="step-body">${icon(ic, 24)}<h3>${T("how." + n)}</h3><p>${T("how." + n + "p")}</p></div>
+    </li>`).join("");
+
+  const whyIcons = ["wallet", "headset", "cloud", "download", "shield", "grid"];
+  const why = whyIcons.map((ic, i) => `<div class="why-i reveal">${icon(ic, 24)}<h3>${T("why." + (i + 1))}</h3><p>${T("why." + (i + 1) + "p")}</p></div>`).join("");
+
+  const newsCards = news.map((n) => `<a class="news-card reveal" href="${esc(n.url)}" target="_blank" rel="noopener">
+      <div class="news-meta"><span class="chip">${esc(n.tag)}</span><time datetime="${n.date}">${fmtDate(n.date)}</time></div>
+      <h3>${esc(n.title)}</h3>
+      <p>${esc(n.text)}</p>
+      <span class="news-src"><span>${T("news.read")}</span><span>· ${esc(n.source)}</span>${icon("arrow", 14)}</span>
+    </a>`).join("");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -166,75 +210,68 @@ function homePage() {
 
   return `${head({
     title: "EVMandi - Pakistan's First EV Software Marketplace | eBike, Rickshaw, Car, Solar",
-    description: `EV software for Pakistan: eBike showroom, qist, rental, EV car, e-rickshaw, solar CRM/ERP/POS, charging station, fleet and more. ${software.length} solutions, one place. Free demo.`,
+    description: `EV business software for Pakistan: eBike showroom, installments, rental, EV car, e-rickshaw, solar CRM/ERP/POS, charging station, fleet and more. ${software.length} solutions in one place. White-label available. Free demo.`,
     path: "/",
     root,
   })}
 <body>
-<div class="topline"><div class="wrap">${icon("sparkles", 14)} <span>${esc(site.topline)}</span> <a href="#custom">Banwayen ${icon("arrow", 14)}</a></div></div>
+<div class="topline"><div class="wrap">${icon("sparkles", 14)} ${T("top.line")} <a href="#white-label">${T("top.cta")} ${icon("arrow", 14)}</a></div></div>
 ${nav(root)}
 <main>
 <section class="hero">
   <div class="hero-bg"><div class="glow g1"></div><div class="glow g2"></div><div class="gridlines"></div></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <span class="badge">${icon("zap", 14)} Made for Pakistan · EV + Solar + Energy</span>
-      <h1>${esc(site.h1a)}<br><span class="grad">${esc(site.h1b)}</span></h1>
-      <h2 class="hero-h2">${esc(site.h2)}<br><span>${esc(site.h2sub)}</span></h2>
+      <span class="badge">${icon("zap", 14)} ${T("hero.badge")}</span>
+      <h1>${T("hero.h1a")}<br><span class="grad">${T("hero.h1b")}</span></h1>
+      <h2 class="hero-h2">${T("hero.h2")}</h2>
+      <p class="hero-sub">${T("hero.h2sub")}</p>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="#software">Explore Software ${icon("arrow", 18)}</a>
-        <a class="btn btn-glass btn-lg" href="#demo">${icon("play", 18)} Free Demo Len</a>
+        <a class="btn btn-primary btn-lg" href="#software">${T("hero.explore")} ${icon("arrow", 18)}</a>
+        <a class="btn btn-glass btn-lg" href="#demo">${icon("play", 18)} ${T("hero.demo")}</a>
       </div>
       <ul class="hero-trust">
-        <li>${icon("check", 14)} Cloud based</li>
-        <li>${icon("check", 14)} Pricing in PKR</li>
-        <li>${icon("check", 14)} Urdu & English support</li>
+        <li>${icon("check", 14)} ${T("hero.t1")}</li>
+        <li>${icon("check", 14)} ${T("hero.t2")}</li>
+        <li>${icon("check", 14)} ${T("hero.t3")}</li>
       </ul>
     </div>
     ${heroVisual()}
   </div>
   <div class="wrap">
     <div class="vehicles">
-      <div><span>${icon("bike", 22)}</span><b>2-Wheel</b><small>eBike · Scooter</small></div>
-      <div><span>${icon("rickshaw", 22)}</span><b>3-Wheel</b><small>Rickshaw · Loader</small></div>
-      <div><span>${icon("car", 22)}</span><b>4-Wheel</b><small>EV Car · Fleet</small></div>
-      <div><span>${icon("sun", 22)}</span><b>Solar</b><small>CRM · ERP · POS</small></div>
+      <a href="#ebike" data-jump="ebike"><span>${icon("bike", 22)}</span><b>${T("veh.2")}</b><small>${T("veh.2s")}</small></a>
+      <a href="#rickshaw" data-jump="rickshaw"><span>${icon("rickshaw", 22)}</span><b>${T("veh.3")}</b><small>${T("veh.3s")}</small></a>
+      <a href="#car" data-jump="car"><span>${icon("car", 22)}</span><b>${T("veh.4")}</b><small>${T("veh.4s")}</small></a>
+      <a href="#solar" data-jump="solar"><span>${icon("sun", 22)}</span><b>${T("veh.s")}</b><small>${T("veh.ss")}</small></a>
     </div>
   </div>
 </section>
 
-<section class="stats">
-  <div class="wrap stats-in">
-    <div><b data-count="${software.length}">${software.length}</b><span>Software solutions</span></div>
-    <div><b data-count="${categories.length}">${categories.length}</b><span>Business categories</span></div>
-    <div><b>3</b><span>Vehicle types: 2W, 3W, 4W</span></div>
-    <div><b>1</b><span>Marketplace for all</span></div>
-  </div>
-</section>
+${clientsStrip()}
 
 <section class="section" id="software">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Software Marketplace</span>
-      <h2>${esc(site.h3)}</h2>
-      <p>Pick your business category and open any software to see features, who it's for and book a free demo.</p>
+      <span class="eyebrow">${T("mk.eyebrow")}</span>
+      <h2>${T("mk.h")}</h2>
+      <p>${T("mk.p")}</p>
     </div>
     <div class="toolbar">
       <div class="tabs" role="tablist" aria-label="Software categories">${tabs}</div>
-      <label class="search">${icon("search", 18)}<input type="search" placeholder="Search software, e.g. qist, solar, rental" aria-label="Search software"></label>
+      <label class="search">${icon("search", 18)}<input type="search" placeholder="${esc(en("mk.search"))}" data-i18n-placeholder="mk.search" aria-label="Search software"></label>
     </div>
-    <div class="cat-intro" aria-live="polite"></div>
-    <div class="grid" id="grid">${software.map((s) => card(s, root)).join("")}</div>
-    <p class="empty" hidden>No software matches your search. <a href="#custom">Ask us to build it</a>.</p>
+    <div class="groups" id="grid">${groups}</div>
+    <p class="empty" hidden>${T("mk.empty")} <a href="#white-label">${T("mk.ask")}</a></p>
   </div>
 </section>
 
 <section class="section section-alt" id="categories">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Browse by Category</span>
-      <h2>Har EV business ke liye alag category</h2>
-      <p>From a single eBike showroom to a national charging network, every category is built around how Pakistani EV businesses actually work.</p>
+      <span class="eyebrow">${T("cats.eyebrow")}</span>
+      <h2>${T("cats.h")}</h2>
+      <p>${T("cats.p")}</p>
     </div>
     <div class="cat-grid">${catTiles}</div>
   </div>
@@ -243,15 +280,10 @@ ${nav(root)}
 <section class="section" id="how">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">How it works</span>
-      <h2>Software chunein, demo len, aaj hi shuru karein</h2>
+      <span class="eyebrow">${T("how.eyebrow")}</span>
+      <h2>${T("how.h")}</h2>
     </div>
-    <div class="steps">
-      <div class="step reveal"><span class="step-n">01</span>${icon("search", 26)}<h3>Choose your software</h3><p>Browse by category and open the software that fits your business.</p></div>
-      <div class="step reveal"><span class="step-n">02</span>${icon("play", 26)}<h3>Free live demo</h3><p>We show it running with your own products, prices and workflow.</p></div>
-      <div class="step reveal"><span class="step-n">03</span>${icon("sliders", 26)}<h3>Setup & training</h3><p>We load your data, set up branches and train your team in Urdu or English.</p></div>
-      <div class="step reveal"><span class="step-n">04</span>${icon("zap", 26)}<h3>Go live</h3><p>Start selling and tracking from day one, on mobile and desktop.</p></div>
-    </div>
+    <ol class="steps">${steps}</ol>
   </div>
 </section>
 
@@ -259,38 +291,53 @@ ${nav(root)}
   <div class="hero-bg"><div class="glow g3"></div><div class="gridlines"></div></div>
   <div class="wrap">
     <div class="sec-head light">
-      <span class="eyebrow">Why EVMandi</span>
-      <h2>Built for Pakistan's EV market, not copied from abroad</h2>
+      <span class="eyebrow">${T("why.eyebrow")}</span>
+      <h2>${T("why.h")}</h2>
     </div>
-    <div class="why">
-      <div class="why-i reveal">${icon("wallet", 24)}<h3>PKR pricing & qist</h3><p>Installments, udhaar and PKR billing are built in, not bolted on.</p></div>
-      <div class="why-i reveal">${icon("headset", 24)}<h3>Local support</h3><p>Real people on WhatsApp and phone, in Urdu and English.</p></div>
-      <div class="why-i reveal">${icon("cloud", 24)}<h3>Cloud + mobile</h3><p>Run your showroom, workshop or station from any phone or laptop.</p></div>
-      <div class="why-i reveal">${icon("download", 24)}<h3>Your data, your control</h3><p>Export your records any time. Your business data stays yours.</p></div>
-      <div class="why-i reveal">${icon("shield", 24)}<h3>Secure by default</h3><p>Role-based access for owners, managers and staff.</p></div>
-      <div class="why-i reveal">${icon("sliders", 24)}<h3>Apni marzi ka software</h3><p>Need something different? We customise or build it for you.</p></div>
-    </div>
+    <div class="why">${why}</div>
   </div>
 </section>
 
-<section class="section" id="custom">
+<section class="section section-alt" id="news">
   <div class="wrap">
-    <div class="cta-band reveal" id="demo">
+    <div class="sec-head">
+      <span class="eyebrow">${T("news.eyebrow")}</span>
+      <h2>${T("news.h")}</h2>
+      <p>${T("news.p")}</p>
+    </div>
+    <div class="news-grid">${newsCards}</div>
+  </div>
+</section>
+
+<section class="section" id="white-label">
+  <div class="wrap">
+    <div class="cta-band wl reveal" id="demo">
       <div class="cta-copy">
-        <span class="eyebrow light">Custom Software</span>
-        <h2>Apna EV Business Software Banwayen</h2>
-        <p>${esc(site.topline)}. Free demo and consultation, then a plan that fits your budget.</p>
+        <span class="eyebrow light">${T("wl.eyebrow")}</span>
+        <h2>${T("wl.h")}</h2>
+        <p>${T("wl.p")}</p>
+        <ul class="wl-list">
+          ${[1, 2, 3, 4, 5].map((i) => `<li>${icon("check", 16)} ${T("wl." + i)}</li>`).join("")}
+        </ul>
         <div class="hero-actions">
-          <a class="btn btn-white btn-lg" href="${wa("Assalam o Alaikum, I want a free demo of EVMandi software.")}" target="_blank" rel="noopener">${whatsappSvg(18)} Demo on WhatsApp</a>
-          <a class="btn btn-glass btn-lg" href="mailto:${site.email}">Email us</a>
+          <a class="btn btn-white btn-lg" href="${wa("Hello, I want my own white-label software from EVMandi.")}" target="_blank" rel="noopener">${whatsappSvg(18)} ${T("wl.cta")}</a>
+          <a class="btn btn-glass btn-lg" href="mailto:${site.email}">${T("wl.email")}</a>
         </div>
       </div>
-      <ul class="cta-list">
-        <li>${icon("check", 16)} Free demo, no commitment</li>
-        <li>${icon("check", 16)} Your logo, your workflow</li>
-        <li>${icon("check", 16)} Setup and staff training included</li>
-        <li>${icon("check", 16)} Pay in PKR: JazzCash, Easypaisa, bank</li>
-      </ul>
+      <div class="wl-visual" aria-hidden="true">
+        <div class="wl-card wl-from">
+          <div class="wl-top"><span class="wl-logo evm">${icon("zap", 14)}</span><b>EVMandi</b></div>
+          <div class="wl-lines"><i></i><i></i><i></i></div>
+          <small>${T("wl.before")}</small>
+        </div>
+        <span class="wl-arrow">${icon("arrow", 22)}</span>
+        <div class="wl-card wl-to">
+          <div class="wl-top"><span class="wl-logo yb">YB</span><b>Your Brand</b></div>
+          <div class="wl-lines"><i></i><i></i><i></i></div>
+          <small>${T("wl.after")}</small>
+          <em>app.yourbrand.com</em>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -303,7 +350,7 @@ function softwarePage(s) {
   const root = "../";
   const c = catById[s.cat];
   const related = software.filter((x) => x.cat === s.cat && x.slug !== s.slug).concat(software.filter((x) => x.cat !== s.cat)).slice(0, 3);
-  const demoMsg = `Assalam o Alaikum, I want a demo of ${s.name}.`;
+  const demoMsg = `Hello, I want a demo of ${s.name}.`;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -324,7 +371,6 @@ function softwarePage(s) {
       { "@type": "ListItem", position: 3, name: s.name, item: `${site.url}/${s.slug}/` },
     ],
   };
-  const mockRows = s.features.slice(0, 4);
 
   return `${head({
     title: `${s.seoTitle} | EVMandi`,
@@ -339,18 +385,18 @@ ${nav(root)}
   <div class="hero-bg"><div class="glow g1"></div><div class="glow g2"></div><div class="gridlines"></div></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="${root}">Home</a><span>/</span><a href="${root}#${c.id}">${esc(c.long)}</a><span>/</span><b>${esc(s.name)}</b></nav>
-      <span class="badge">${icon(s.icon, 14)} ${esc(c.name)} · ${esc(s.tag)}</span>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="${root}">${T("crumb.home")}</a><span>/</span><a href="${root}#${c.id}">${T("catl." + c.id)}</a><span>/</span><b>${esc(s.name)}</b></nav>
+      <span class="badge">${icon(s.icon, 14)} ${T("cat." + c.id)} · ${esc(s.tag)}</span>
       <h1>${esc(s.seoTitle)}</h1>
       <p class="lead">${esc(s.short)}</p>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="${wa(demoMsg)}" target="_blank" rel="noopener">${whatsappSvg(18)} Demo Len</a>
-        <a class="btn btn-glass btn-lg" href="#features">See features ${icon("arrow", 18)}</a>
+        <a class="btn btn-primary btn-lg" href="${wa(demoMsg)}" target="_blank" rel="noopener">${whatsappSvg(18)} ${T("sw.demo")}</a>
+        <a class="btn btn-glass btn-lg" href="#features">${T("sw.see")} ${icon("arrow", 18)}</a>
       </div>
       <ul class="hero-trust">
-        <li>${icon("check", 14)} Free live demo</li>
-        <li>${icon("check", 14)} PKR pricing</li>
-        <li>${icon("check", 14)} Setup & training</li>
+        <li>${icon("check", 14)} ${T("sw.t1")}</li>
+        <li>${icon("check", 14)} ${T("sw.t2")}</li>
+        <li>${icon("check", 14)} ${T("sw.t3")}</li>
       </ul>
     </div>
     <div class="hero-visual small" aria-hidden="true">
@@ -360,7 +406,7 @@ ${nav(root)}
           <aside class="dash-side"><i class="on">${icon(s.icon, 16)}</i><i>${icon("grid", 16)}</i><i>${icon("users", 16)}</i><i>${icon("wallet", 16)}</i></aside>
           <div class="dash-main">
             <div class="dash-head"><b>${esc(s.name)}</b><span class="live"><i></i> Live</span></div>
-            <div class="checks">${mockRows.map((f) => `<div>${icon("check", 14)}<span>${esc(f)}</span></div>`).join("")}</div>
+            <div class="checks">${s.features.slice(0, 4).map((f) => `<div>${icon("check", 14)}<span>${esc(f)}</span></div>`).join("")}</div>
             <div class="chart short">${[40, 62, 50, 78, 66, 90, 84].map((h, i) => `<span style="--h:${h}%;--d:${i * 60}ms"></span>`).join("")}</div>
           </div>
         </div>
@@ -372,14 +418,14 @@ ${nav(root)}
 <section class="section">
   <div class="wrap two-col">
     <div class="reveal">
-      <span class="eyebrow">The problem</span>
-      <h2>Why you need ${esc(s.name)}</h2>
+      <span class="eyebrow">${T("sw.problem")}</span>
+      <h2>${T("sw.why")}</h2>
       <p class="big">${esc(s.problem)}</p>
     </div>
     <div class="who reveal">
-      <h3>Who is it for?</h3>
+      <h3>${T("sw.who")}</h3>
       <ul>${s.audience.map((a) => `<li>${icon("check", 16)} ${esc(a)}</li>`).join("")}</ul>
-      <a class="btn btn-primary" href="${wa(demoMsg)}" target="_blank" rel="noopener">${whatsappSvg(16)} Ask on WhatsApp</a>
+      <a class="btn btn-primary" href="${wa(demoMsg)}" target="_blank" rel="noopener">${whatsappSvg(16)} ${T("sw.ask")}</a>
     </div>
   </div>
 </section>
@@ -387,8 +433,8 @@ ${nav(root)}
 <section class="section section-alt" id="features">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Features</span>
-      <h2>Everything you need, in one place</h2>
+      <span class="eyebrow">${T("sw.features")}</span>
+      <h2>${T("sw.featuresh")}</h2>
     </div>
     <div class="feat-grid">${s.features.map((f, i) => `<div class="feat reveal"><span class="feat-n">${String(i + 1).padStart(2, "0")}</span>${icon("check", 18)}<p>${esc(f)}</p></div>`).join("")}</div>
   </div>
@@ -398,19 +444,16 @@ ${nav(root)}
   <div class="wrap">
     <div class="cta-band reveal">
       <div class="cta-copy">
-        <span class="eyebrow light">Free demo</span>
-        <h2>See ${esc(s.name)} with your own data</h2>
-        <p>Send us a message and we will set up a live demo for your business. Pricing in PKR, plans for every size.</p>
+        <span class="eyebrow light">${T("sw.ctaeyebrow")}</span>
+        <h2>${esc(s.name)}</h2>
+        <p>${T("sw.ctap")}</p>
         <div class="hero-actions">
-          <a class="btn btn-white btn-lg" href="${wa(demoMsg)}" target="_blank" rel="noopener">${whatsappSvg(18)} Demo Len</a>
-          <a class="btn btn-glass btn-lg" href="${root}#software">Browse all software</a>
+          <a class="btn btn-white btn-lg" href="${wa(demoMsg)}" target="_blank" rel="noopener">${whatsappSvg(18)} ${T("sw.demo")}</a>
+          <a class="btn btn-glass btn-lg" href="${root}#software">${T("sw.browse")}</a>
         </div>
       </div>
       <ul class="cta-list">
-        <li>${icon("check", 16)} Cloud + mobile access</li>
-        <li>${icon("check", 16)} Urdu & English support</li>
-        <li>${icon("check", 16)} Export your data any time</li>
-        <li>${icon("check", 16)} Customise to your workflow</li>
+        ${[1, 2, 3, 4].map((i) => `<li>${icon("check", 16)} ${T("sw.c" + i)}</li>`).join("")}
       </ul>
     </div>
   </div>
@@ -418,7 +461,7 @@ ${nav(root)}
 
 <section class="section section-alt">
   <div class="wrap">
-    <div class="sec-head"><span class="eyebrow">Related</span><h2>You may also need</h2></div>
+    <div class="sec-head"><span class="eyebrow">${T("sw.related")}</span><h2>${T("sw.relatedh")}</h2></div>
     <div class="grid grid-3">${related.map((r) => card(r, root)).join("")}</div>
   </div>
 </section>
@@ -428,9 +471,52 @@ ${nav(root)}
 ${footer(root)}`;
 }
 
+function loginPage() {
+  const root = "../";
+  return `${head({ title: "Login | EVMandi", description: "Log in to your EVMandi business dashboard.", path: "/login/", root, noindex: true })}
+<body class="login-body">
+<main class="login">
+  <aside class="login-side">
+    <div class="hero-bg"><div class="glow g1"></div><div class="gridlines"></div></div>
+    <div class="login-side-in">
+      ${logo(root)}
+      <div>
+        <h2>${T("login.side")}</h2>
+        <ul class="hero-trust">
+          <li>${icon("check", 14)} ${T("hero.t1")}</li>
+          <li>${icon("check", 14)} ${T("sw.c3")}</li>
+          <li>${icon("check", 14)} ${T("why.5")}</li>
+        </ul>
+      </div>
+      <small class="muted">© ${year} EVMandi</small>
+    </div>
+  </aside>
+  <section class="login-main">
+    <div class="login-top">${langSwitch}<a class="btn btn-ghost-dark btn-sm" href="${root}">${T("crumb.home")}</a></div>
+    <form class="login-form" novalidate>
+      <h1>${T("login.title")}</h1>
+      <p class="muted">${T("login.sub")}</p>
+      <div class="seg" role="tablist">
+        <button type="button" class="on" role="tab" aria-selected="true">${T("login.business")}</button>
+        <button type="button" role="tab" aria-selected="false">${T("login.admin")}</button>
+      </div>
+      <label>${T("login.email")}<input type="text" name="user" autocomplete="username" required></label>
+      <label>${T("login.password")}<input type="password" name="password" autocomplete="current-password" required></label>
+      <div class="login-row"><a href="${wa("Hello, I forgot my EVMandi password.")}" target="_blank" rel="noopener">${T("login.forgot")}</a></div>
+      <button class="btn btn-primary btn-lg login-btn" type="submit">${T("login.btn")} ${icon("arrow", 18)}</button>
+      <p class="login-note" hidden>${icon("headset", 16)} <span>${T("login.soon")}</span></p>
+      <p class="login-new">${T("login.new")} <a href="${root}#demo">${T("login.demo")}</a></p>
+    </form>
+  </section>
+</main>
+<script src="${root}assets/i18n.js" defer></script>
+<script src="${root}assets/main.js" defer></script>
+</body>
+</html>`;
+}
+
 // ---- write output ----
 mkdirSync(OUT, { recursive: true });
-// Remove old generated software folders (keep assets).
 for (const d of readdirSync(OUT, { withFileTypes: true })) {
   if (d.isDirectory() && d.name !== "assets") rmSync(join(OUT, d.name), { recursive: true, force: true });
 }
@@ -440,12 +526,15 @@ for (const s of software) {
   mkdirSync(join(OUT, s.slug), { recursive: true });
   writeFileSync(join(OUT, s.slug, "index.html"), softwarePage(s));
 }
+mkdirSync(join(OUT, "login"), { recursive: true });
+writeFileSync(join(OUT, "login", "index.html"), loginPage());
+const ur = Object.fromEntries(Object.entries(strings).map(([k, v]) => [k, v[1]]));
+writeFileSync(join(OUT, "assets", "i18n.js"), `// Generated by build.mjs from src/i18n.mjs. Do not edit by hand.\nwindow.EVM_UR = ${JSON.stringify(ur)};\n`);
 const urls = ["/", ...software.map((s) => `/${s.slug}/`)];
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${site.url}${u}</loc></url>`).join("\n")}
 </urlset>
 `);
-writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
-if (!existsSync(join(OUT, "assets", "styles.css"))) console.warn("warning: public/assets/styles.css missing");
-console.log(`Built ${software.length} software pages + home page into ${OUT}/`);
+writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /login/\nSitemap: ${site.url}/sitemap.xml\n`);
+console.log(`Built home, login and ${software.length} software pages into ${OUT}/`);

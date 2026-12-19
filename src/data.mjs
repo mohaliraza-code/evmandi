@@ -8,19 +8,42 @@ export const site = {
   // TODO: replace with the real WhatsApp business number (country code, no +, no spaces).
   whatsapp: "923000000000",
   email: "hello@evmandi.com",
-  h1a: "Pakistan's First",
-  h1b: "EV Software Marketplace",
-  h2: "2-Wheel, 3-Wheel Aur 4-Wheel Vehicle Software",
-  h2sub: "eBike, Rickshaw, Car, Solar - Ek Hi Jagah",
-  h3: "Har EV Business Ka Software, Ek Hi Jagah",
-  topline: "Get Your Company Software Apni Marzi Ka - Jo Chahiye Wohi Banwayen",
-  footerTagline: "EV Ka Business, Ab EVMandi Se",
 };
 
+// First clients, shown under the hero. Add a logo file later by setting logo: "assets/clients/x.png".
+export const clients = [
+  { name: "Millat Xado", note: "DMS" },
+  { name: "Margalla Heavy Industry", note: "" },
+  { name: "Okla Pakistan", note: "" },
+  { name: "E Crown Mobility", note: "" },
+];
+
+// EV news cards on the home page. Keep every item linked to its original report.
+export const news = [
+  {
+    date: "2026-12-12", tag: "Industry",
+    title: "125 companies now licensed to make EVs in Pakistan",
+    text: "113 licences are for electric two-wheelers, 10 for three-wheelers and 2 for four-wheelers, the Ministry of Industries told the National Assembly.",
+    source: "Minute Mirror", url: "https://minutemirror.com.pk/electric-vehicle-licences-go-125-673075/",
+  },
+  {
+    date: "2026-02-13", tag: "PAVE Scheme",
+    title: "PAVE scheme subsidy of up to Rs 80,000 on electric bikes",
+    text: "The government has started disbursing subsidies for e-bikes and e-rickshaws under the Pakistan Accelerated Vehicle Electrification scheme.",
+    source: "Profit", url: "https://profit.pakistantoday.com.pk/2026/02/13/govt-begins-rs80000-subsidy-disbursement-for-e-bikes-rickshaws",
+  },
+  {
+    date: "2025-04-16", tag: "Charging",
+    title: "EV charging tariff cut to about Rs 39.70 per unit",
+    text: "NEPRA cut the base charging-station tariff by 45%, bringing the effective rate down from Rs 71.10 to about Rs 39.70 per unit including taxes.",
+    source: "The News", url: "https://thenews.com.pk/print/1301881-nepra-cuts-ev-charging-tariff-by-45pc-backs-cross-subsidy-plan",
+  },
+];
+
 export const categories = [
-  { id: "ebike", name: "eBike", long: "eBike Business Software", icon: "bike", blurb: "Showroom, qist, rental, dealership, PAVE and assembly." },
+  { id: "ebike", name: "eBike", long: "eBike Business Software", icon: "bike", blurb: "Showroom, installments, rental, dealership, PAVE and assembly." },
   { id: "car", name: "EV Car", long: "EV Car Software", icon: "car", blurb: "Showroom and rental software for electric cars." },
-  { id: "solar", name: "Solar", long: "Solar Business Software", icon: "sun", blurb: "CRM, ERP, POS, qist and AMC for solar companies." },
+  { id: "solar", name: "Solar", long: "Solar Business Software", icon: "sun", blurb: "CRM, ERP, POS, installments and AMC for solar companies." },
   { id: "service", name: "Service & Parts", long: "Service & Parts Software", icon: "wrench", blurb: "Workshops, battery warranty and spare parts." },
   { id: "rickshaw", name: "Rickshaw", long: "E-Rickshaw Software", icon: "rickshaw", blurb: "Passenger and loader e-rickshaw operations." },
   { id: "charging", name: "Charging & Fleet", long: "Charging, Fleet & Apps", icon: "zap", blurb: "Charging, swapping, fleets, taxis, GPS and driver apps." },
@@ -39,11 +62,11 @@ export const software = [
     audience: ["eBike showrooms", "Multi-brand outlets", "Brand flagship stores"],
   },
   {
-    slug: "ev-bike-installment-software", cat: "ebike", icon: "wallet", tag: "Qist",
+    slug: "ev-bike-installment-software", cat: "ebike", icon: "wallet", tag: "Installments",
     name: "EV Bike Installment Software", seoTitle: "EV Bike on Installments Software - Qist Software",
-    short: "Qist plans, guarantor records, due-date reminders and recovery tracking for e-bikes.",
+    short: "Installment plans, guarantor records, due-date reminders and recovery tracking for e-bikes.",
     problem: "Installment sales grow fast but recovery is where money is lost. Missed due dates, untracked guarantors and manual ledgers make it hard to know who owes what.",
-    features: ["Flexible qist plans: advance, tenure and markup", "Customer + guarantor KYC with CNIC copies", "Automatic due-date and overdue lists", "Receipt printing and payment ledger per customer", "Recovery officer assignment and visit notes", "Default, aging and collection reports"],
+    features: ["Flexible installment plans: advance, tenure and markup", "Customer + guarantor KYC with CNIC copies", "Automatic due-date and overdue lists", "Receipt printing and payment ledger per customer", "Recovery officer assignment and visit notes", "Default, aging and collection reports"],
     audience: ["Installment dealers", "eBike showrooms", "Micro-finance partners"],
   },
   {
@@ -128,15 +151,15 @@ export const software = [
     name: "Solar POS Software", seoTitle: "Solar POS Software - Solar Shop Software",
     short: "Fast billing, barcode stock and daily closing for solar shops and retail counters.",
     problem: "Solar shops sell hundreds of SKUs, from panels to cables. Manual billing is slow, stock counts never match and daily closing takes hours.",
-    features: ["Quick counter billing with barcode support", "Item-wise stock with min-level alerts", "Customer credit (udhaar) and payments", "Supplier purchases and returns", "Daily closing and cash report", "Best-selling items and margin report"],
+    features: ["Quick counter billing with barcode support", "Item-wise stock with min-level alerts", "Customer credit accounts and payments", "Supplier purchases and returns", "Daily closing and cash report", "Best-selling items and margin report"],
     audience: ["Solar shops", "Electrical stores", "Inverter & battery retailers"],
   },
   {
-    slug: "solar-installment-software", cat: "solar", icon: "wallet", tag: "Qist",
+    slug: "solar-installment-software", cat: "solar", icon: "wallet", tag: "Installments",
     name: "Solar Installment Software", seoTitle: "Solar Installment Software - Solar Qist Software",
-    short: "Solar systems on qist: plans, guarantors, due dates and recovery in one place.",
+    short: "Solar systems on installments: plans, guarantors, due dates and recovery in one place.",
     problem: "Selling solar on installments opens a huge market, but tracking monthly payments, guarantors and defaults by hand is risky and slow.",
-    features: ["Qist plans with advance, tenure and markup", "Customer and guarantor KYC", "Due-date lists and overdue alerts", "Payment receipts and customer ledger", "Recovery follow-up notes", "Aging and default reports"],
+    features: ["Installment plans with advance, tenure and markup", "Customer and guarantor KYC", "Due-date lists and overdue alerts", "Payment receipts and customer ledger", "Recovery follow-up notes", "Aging and default reports"],
     audience: ["Solar installment sellers", "Solar installers", "Finance partners"],
   },
   {
@@ -178,9 +201,9 @@ export const software = [
   {
     slug: "e-rickshaw-software", cat: "rickshaw", icon: "rickshaw", tag: "Rickshaw",
     name: "E-Rickshaw Software", seoTitle: "E-Rickshaw Software - Loader Rickshaw Software",
-    short: "Sales, qist, fleet and driver management for passenger and loader e-rickshaws.",
+    short: "Sales, installments, fleet and driver management for passenger and loader e-rickshaws.",
     problem: "E-rickshaw businesses sell, finance and often run fleets of passenger and loader rickshaws. Daily driver collections and battery swaps are hard to track on paper.",
-    features: ["Passenger and loader rickshaw stock", "Sale on cash or qist", "Driver onboarding and daily collection", "Battery and charging log per rickshaw", "Maintenance schedule and costs", "Earning per rickshaw dashboard"],
+    features: ["Passenger and loader rickshaw stock", "Sale on cash or installments", "Driver onboarding and daily collection", "Battery and charging log per rickshaw", "Maintenance schedule and costs", "Earning per rickshaw dashboard"],
     audience: ["E-rickshaw dealers", "Rickshaw fleet owners", "Loader operators"],
   },
 
@@ -229,9 +252,9 @@ export const software = [
     slug: "ev-gps-tracking-software", cat: "charging", icon: "crosshair", tag: "Telematics",
     name: "EV GPS Tracking Software", seoTitle: "EV GPS Tracking Software - EV Telematics Software",
     short: "Live location, geo-fences, trip history, battery data and theft alerts for EVs.",
-    problem: "Rental, qist and fleet EVs are valuable assets on the road. Owners need live location, trip history and alerts when something goes wrong.",
+    problem: "Rental, installment and fleet EVs are valuable assets on the road. Owners need live location, trip history and alerts when something goes wrong.",
     features: ["Live vehicle location on map", "Trip history and playback", "Geo-fence and over-speed alerts", "Battery and range data (supported devices)", "Remote immobilise (supported devices)", "Fleet reports and alerts log"],
-    audience: ["Rental & qist companies", "Fleet owners", "EV brands"],
+    audience: ["Rental & installment companies", "Fleet owners", "EV brands"],
   },
 
   // G - Events

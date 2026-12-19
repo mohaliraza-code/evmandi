@@ -1,13 +1,35 @@
 (() => {
-  document.documentElement.classList.add("js");
+  const html = document.documentElement;
+  html.classList.add("js");
 
-  // Sticky nav shadow + mobile menu
+  // ---------- Language (English / Urdu) ----------
+  const UR = window.EVM_UR || {};
+  const i18nEls = [...document.querySelectorAll("[data-i18n]")];
+  i18nEls.forEach((el) => (el.dataset.en = el.textContent));
+  const phEls = [...document.querySelectorAll("[data-i18n-placeholder]")];
+  phEls.forEach((el) => (el.dataset.en = el.placeholder));
+
+  function setLang(lang) {
+    const ur = lang === "ur";
+    html.lang = ur ? "ur" : "en";
+    html.dir = ur ? "rtl" : "ltr";
+    i18nEls.forEach((el) => (el.textContent = ur && UR[el.dataset.i18n] ? UR[el.dataset.i18n] : el.dataset.en));
+    phEls.forEach((el) => (el.placeholder = ur && UR[el.dataset.i18nPlaceholder] ? UR[el.dataset.i18nPlaceholder] : el.dataset.en));
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem("evm-lang", lang); } catch (e) {}
+  }
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  let saved = "en";
+  try { saved = localStorage.getItem("evm-lang") || "en"; } catch (e) {}
+  setLang(saved);
+
+  // ---------- Nav ----------
   const nav = document.querySelector(".nav");
-  const onScroll = () => nav && nav.classList.toggle("scrolled", window.scrollY > 10);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-  const toggle = document.querySelector(".nav-toggle");
-  if (toggle) {
+  if (nav) {
+    const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 10);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    const toggle = nav.querySelector(".nav-toggle");
     toggle.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
@@ -15,13 +37,13 @@
     nav.querySelectorAll(".nav-links a").forEach((a) => a.addEventListener("click", () => nav.classList.remove("open")));
   }
 
-  // Reveal on scroll
+  // ---------- Reveal on scroll ----------
   const io = "IntersectionObserver" in window
     ? new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -40px 0px" })
     : null;
   document.querySelectorAll(".reveal").forEach((el) => (io ? io.observe(el) : el.classList.add("in")));
 
-  // Card hover spotlight
+  // ---------- Card hover spotlight ----------
   document.querySelectorAll(".card").forEach((card) => {
     card.addEventListener("pointermove", (e) => {
       const r = card.getBoundingClientRect();
@@ -30,32 +52,43 @@
     });
   });
 
-  // Category tabs + search (home page only)
-  const grid = document.getElementById("grid");
-  if (!grid) return;
-  const cards = [...grid.querySelectorAll(".card")];
+  // ---------- Login (portal not live yet) ----------
+  const form = document.querySelector(".login-form");
+  if (form) {
+    form.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => {
+      form.querySelectorAll(".seg button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", String(x === b)); });
+    }));
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      form.querySelector(".login-note").hidden = false;
+    });
+  }
+
+  // ---------- Marketplace: category tabs + search ----------
+  const groupsEl = document.getElementById("grid");
+  if (!groupsEl) return;
+  const groups = [...groupsEl.querySelectorAll(".group")];
   const tabs = [...document.querySelectorAll(".tab")];
   const input = document.querySelector(".search input");
   const empty = document.querySelector(".empty");
-  const intro = document.querySelector(".cat-intro");
   const ids = new Set(tabs.map((t) => t.dataset.filter));
   let current = "all";
 
   function apply() {
     const q = (input.value || "").trim().toLowerCase();
-    let shown = 0;
-    cards.forEach((c) => {
-      const ok = (current === "all" || c.dataset.cat === current) && (!q || c.dataset.search.includes(q));
-      c.classList.toggle("hide", !ok);
-      if (ok) { shown++; c.classList.add("in"); }
+    let total = 0;
+    groups.forEach((g) => {
+      const inCat = current === "all" || g.dataset.group === current;
+      let shown = 0;
+      g.querySelectorAll(".card").forEach((c) => {
+        const ok = inCat && (!q || c.dataset.search.includes(q));
+        c.classList.toggle("hide", !ok);
+        if (ok) shown++;
+      });
+      g.hidden = shown === 0;
+      total += shown;
     });
-    empty.hidden = shown !== 0;
-    const tab = tabs.find((t) => t.dataset.filter === current);
-    const label = tab ? tab.textContent.replace(/\d+\s*$/, "").trim() : "";
-    intro.innerHTML = "";
-    const b = document.createElement("b");
-    b.textContent = current === "all" ? "All software" : label;
-    intro.append(b, ` · ${shown} result${shown === 1 ? "" : "s"}`);
+    empty.hidden = total !== 0;
   }
 
   function select(id, push) {
@@ -70,23 +103,19 @@
     apply();
   }
 
+  const goToGrid = () => document.getElementById("software").scrollIntoView({ behavior: "smooth" });
   tabs.forEach((t) => t.addEventListener("click", () => select(t.dataset.filter, true)));
   input.addEventListener("input", apply);
-
-  // Category tiles and #hash links jump to the filtered grid
-  function fromHash(scroll) {
-    const id = location.hash.slice(1);
-    if (ids.has(id) && id !== "all") {
-      select(id, false);
-      if (scroll) document.getElementById("software").scrollIntoView({ behavior: "smooth" });
-    }
-  }
   document.querySelectorAll("[data-jump]").forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault();
     select(a.dataset.jump, true);
-    document.getElementById("software").scrollIntoView({ behavior: "smooth" });
+    goToGrid();
   }));
-  window.addEventListener("hashchange", () => fromHash(true));
-  fromHash(true);
-  if (current === "all") apply();
+  function fromHash() {
+    const id = location.hash.slice(1);
+    if (ids.has(id) && id !== "all") { select(id, false); goToGrid(); }
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+  apply();
 })();
