@@ -183,9 +183,10 @@ function pulseStrip() {
 
 function homePage() {
   const root = "";
-  const tabs = [`<button class="tab active" data-filter="all" role="tab" aria-selected="true">${icon("grid", 16)} ${T("mk.all")} <span class="n">${software.length}</span></button>`]
-    .concat(categories.map((c) => `<button class="tab" data-filter="${c.id}" role="tab" aria-selected="false">${icon(c.icon, 16)} ${T("cat." + c.id)} <span class="n">${countIn(c.id)}</span></button>`))
-    .join("");
+  const allTab = `<button class="tab active" data-filter="all" role="tab" aria-selected="true">${icon("grid", 16)} ${T("mk.all")} <span class="n">${software.length}</span></button>`;
+  const catTabs = (hidden) => categories.map((c) => `<button class="tab" data-filter="${c.id}" ${hidden ? 'tabindex="-1" aria-hidden="true"' : 'role="tab" aria-selected="false"'}>${icon(c.icon, 16)} ${T("cat." + c.id)} <span class="n">${countIn(c.id)}</span></button>`).join("");
+  // Category buttons run like a breaking-news ticker (3 copies for a seamless loop); "All" stays fixed on the left.
+  const tabs = `${allTab}<div class="mq tabs-mq"><div class="mq-track"><div class="mq-set">${catTabs(false)}</div><div class="mq-set" aria-hidden="true">${catTabs(true)}</div><div class="mq-set" aria-hidden="true">${catTabs(true)}</div></div></div>`;
 
   const groups = categories.map((c) => `<div class="group" data-group="${c.id}" id="cat-${c.id}">
       <div class="group-head">
@@ -280,7 +281,7 @@ ${pulseStrip()}
       <h2>${T("mk.h")}</h2>
       <p>${T("mk.p")}</p>
     </div>
-    <div class="tabs-meta"><span><b>${categories.length}</b> ${T("mk.cats")} · <b>${software.length}</b> ${T("mk.count")}</span><span class="swipe-hint">${T("mk.swipe")} ${icon("arrow", 14)}</span></div>
+    <div class="tabs-meta"><span><b>${categories.length}</b> ${T("mk.cats")} · <b>${software.length}</b> ${T("mk.count")}</span></div>
     <div class="toolbar">
       <div class="tabs" role="tablist" aria-label="Software categories">${tabs}</div>
       <label class="search">${icon("search", 18)}<input type="search" placeholder="${esc(en("mk.search"))}" data-i18n-placeholder="mk.search" aria-label="Search software"></label>

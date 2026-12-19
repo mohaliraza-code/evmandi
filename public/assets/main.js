@@ -113,34 +113,6 @@
     apply();
   }
 
-  // Auto-scroll the category tabs when they don't all fit (mobile), so visitors see every category.
-  const tabsEl = document.querySelector(".tabs");
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (tabsEl && !reduce) {
-    let dir = 1, pausedUntil = 0, stopped = false, last = 0, pos = tabsEl.scrollLeft;
-    const pause = (ms) => { pausedUntil = performance.now() + ms; };
-    ["pointerdown", "touchstart", "wheel", "mouseenter"].forEach((ev) => tabsEl.addEventListener(ev, () => { pause(5000); pos = tabsEl.scrollLeft; }, { passive: true }));
-    tabsEl.addEventListener("scroll", () => { if (performance.now() < pausedUntil) pos = tabsEl.scrollLeft; }, { passive: true });
-    const step = (t) => {
-      if (stopped) return;
-      const dt = last ? Math.min(t - last, 50) : 0; last = t;
-      const max = tabsEl.scrollWidth - tabsEl.clientWidth;
-      if (max > 4 && t > pausedUntil) {
-        pos += dir * dt * 0.035;
-        if (pos >= max) { pos = max; dir = -1; pause(1200); }
-        if (pos <= 0) { pos = 0; dir = 1; pause(1200); }
-        tabsEl.scrollLeft = html.dir === "rtl" ? -pos : pos;
-      }
-      requestAnimationFrame(step);
-    };
-    pause(1500);
-    requestAnimationFrame(step);
-    tabs.forEach((t) => t.addEventListener("click", () => {
-      stopped = true;
-      t.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
-    }));
-  }
-
   const goToGrid = () => document.getElementById("software").scrollIntoView({ behavior: "smooth" });
   tabs.forEach((t) => t.addEventListener("click", () => select(t.dataset.filter, true)));
   input.addEventListener("input", apply);
