@@ -2,11 +2,10 @@
 ErrorDocument 404 /404.html
 DirectoryIndex index.html
 
-# Old pages already indexed by Google: send visitors and ranking to the new site (301 = permanent)
+# Old page already indexed by Google: send visitors and ranking to the new home page (301 = permanent).
+# The old blog post keeps its URL: /blog/ev-software-manufacturers-showrooms-dealers-pakistan/
 <IfModule mod_alias.c>
   RedirectMatch 301 ^/ev-softwares/?$ /
-  RedirectMatch 301 ^/blog/ev-software-manufacturers-showrooms-dealers-pakistan/?$ /
-  RedirectMatch 301 ^/blog/?$ /
 </IfModule>
 
 <IfModule mod_deflate.c>

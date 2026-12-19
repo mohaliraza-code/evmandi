@@ -42,3 +42,11 @@ Category photos are free-licence images from Pexels (links in `photos` in `src/d
 ## Hosting
 
 `public/.htaccess` sets the 404 page, compression and browser caching on Hostinger.
+
+## Blog
+
+Posts live in `src/blog.mjs` and build to `/blog/<slug>/` (index at `/blog/`, all posts in the sitemap).
+Add a new post by copying one entry: `slug`, `title`, `description`, `date`, `tag`, `cat` (photo), `read` (minutes),
+`related` (software slugs shown in the sidebar) and `body` blocks (`h2`, `p`, `ul`, `tip`; links as `[text](url)`).
+Never change the slug of a published post. `/blog/ev-software-manufacturers-showrooms-dealers-pakistan/` is the
+old site's URL that Google already indexes, so it must stay.

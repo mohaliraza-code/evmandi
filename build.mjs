@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { site, categories, software, clients, news, screens, caseStudies, photos } from "./src/data.mjs";
 import { icon, whatsappSvg } from "./src/icons.mjs";
 import { strings, T, en } from "./src/i18n.mjs";
+import { posts } from "./src/blog.mjs";
 
 const OUT = "public";
 const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
@@ -71,6 +72,7 @@ function nav(root) {
       <a href="${root}#how">${T("nav.how")}</a>
       <a href="${root}#white-label">${T("nav.whitelabel")}</a>
       <a href="${root}#news">${T("nav.news")}</a>
+      <a href="${root}blog/">${T("nav.blog")}</a>
     </nav>
     <div class="nav-cta">
       ${langSwitch}
@@ -96,7 +98,7 @@ function footer(root) {
         <p class="muted">${T("foot.sub")}</p>
         <a class="btn btn-primary btn-sm" href="${wa("Hello, I want a demo of EVMandi software.")}" target="_blank" rel="noopener">${whatsappSvg(16)} ${T("foot.chat")}</a>
       </div>
-      <div class="footer-cols">${cols}</div>
+      <div class="footer-cols">${cols}<div><h4>${T("nav.blog")}</h4>${posts.slice(0, 5).map((p) => `<a href="${root}blog/${p.slug}/">${esc(p.title.split(":")[0])}</a>`).join("")}<a href="${root}blog/"><b>${T("blog.all")}</b></a></div></div>
     </div>
     <div class="footer-bottom">
       <span>© ${year} EVMandi. ${T("foot.made")}</span>
@@ -336,6 +338,10 @@ ${pulseStrip()}
       <p>${T("news.p")}</p>
     </div>
     <div class="news-grid">${newsCards}</div>
+    <div class="blog-home">
+      <div class="blog-home-head"><h3>${T("blog.home")}</h3><a class="btn btn-ghost-dark btn-sm" href="blog/">${T("blog.all")} ${icon("arrow", 16)}</a></div>
+      <div class="post-grid">${posts.slice(0, 3).map((p) => postCard(p, "")).join("")}</div>
+    </div>
   </div>
 </section>
 
@@ -420,6 +426,108 @@ function videoBlock(s, demoMsg) {
     <div><h3>${T("video.soon")}</h3><p>${T("video.soonp")}</p></div>
     <a class="btn btn-primary" href="${wa(demoMsg.replace("a demo of", "a video demo of"))}" target="_blank" rel="noopener">${whatsappSvg(16)} ${T("video.req")}</a>
   </div>`;
+}
+
+// Inline [label](url) links; everything else escaped.
+function inline(t) {
+  let out = "", last = 0;
+  for (const m of t.matchAll(/\[([^\]]+)\]\(([^)\s]+)\)/g)) {
+    out += esc(t.slice(last, m.index));
+    const ext = /^https?:/.test(m[2]);
+    out += `<a href="${esc(m[2])}"${ext ? ' target="_blank" rel="noopener"' : ""}>${esc(m[1])}</a>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(t.slice(last));
+}
+function postCard(p, root) {
+  return `<a class="post-card" href="${root}blog/${p.slug}/">
+  <span class="post-img"><img src="${root}assets/img/${p.cat}-sm.webp" alt="" loading="lazy" decoding="async" width="560" height="373"><span class="chip">${esc(p.tag)}</span></span>
+  <span class="post-meta"><time datetime="${p.date}">${fmtDate(p.date)}</time> · ${p.read} ${T("blog.min")}</span>
+  <h3>${esc(p.title)}</h3>
+  <p>${esc(p.description)}</p>
+  <span class="card-link">${T("blog.read")} ${icon("arrow", 16)}</span>
+</a>`;
+}
+function blogIndexPage() {
+  const root = "../";
+  return `${head({ title: "EV Industry Blog Pakistan | EVMandi", description: "Guides and news on Pakistan's EV industry: PAVE scheme, EV business ideas, eBike and e-rickshaw business, solar and charging.", path: "/blog/", root })}
+<body>
+${nav(root)}
+<main>
+<section class="hero hero-sm">
+  <div class="hero-bg"><div class="glow g1"></div><div class="glow g2"></div><div class="gridlines"></div></div>
+  <div class="wrap"><div class="hero-copy cs-hero">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="${root}">${T("crumb.home")}</a><span>/</span><b>${T("nav.blog")}</b></nav>
+    <span class="badge">${icon("sparkles", 14)} ${T("blog.eyebrow")}</span>
+    <h1>${T("blog.h")}</h1>
+    <p class="lead">${T("blog.p")}</p>
+  </div></div>
+</section>
+<section class="section">
+  <div class="wrap"><div class="post-grid">${posts.map((p) => postCard(p, root)).join("")}</div></div>
+</section>
+</main>
+${footer(root)}`;
+}
+function blogPostPage(p) {
+  const root = "../../";
+  const url = `${site.url}/blog/${p.slug}/`;
+  const body = p.body.map(([k, v]) => {
+    if (k === "h2") return `<h2>${esc(v)}</h2>`;
+    if (k === "ul") return `<ul>${v.map((li) => `<li>${inline(li)}</li>`).join("")}</ul>`;
+    if (k === "tip") return `<p class="tip">${icon("sparkles", 16)} <span>${inline(v)}</span></p>`;
+    return `<p>${inline(v)}</p>`;
+  }).join("\n");
+  const tools = p.related.map((sl) => software.find((x) => x.slug === sl)).filter(Boolean);
+  const more = posts.filter((x) => x.slug !== p.slug).slice(0, 3);
+  const ld = {
+    "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.description,
+    datePublished: p.date, dateModified: p.date, mainEntityOfPage: url, image: `${site.url}/assets/img/${p.cat}.webp`,
+    author: { "@type": "Organization", name: "EVMandi" }, publisher: { "@type": "Organization", name: "EVMandi", logo: { "@type": "ImageObject", url: `${site.url}/assets/favicon.svg` } },
+  };
+  return `${head({ title: `${p.title} | EVMandi Blog`, description: p.description, path: `/blog/${p.slug}/`, root })}
+<body>
+${nav(root)}
+<main>
+<section class="hero hero-sm post-hero">
+  <div class="hero-bg"><img class="post-hero-img" src="${root}assets/img/${p.cat}.webp" alt=""><div class="glow g1"></div><div class="gridlines"></div></div>
+  <div class="wrap"><div class="hero-copy cs-hero">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="${root}">${T("crumb.home")}</a><span>/</span><a href="${root}blog/">${T("nav.blog")}</a><span>/</span><b>${esc(p.tag)}</b></nav>
+    <span class="badge">${esc(p.tag)} · ${p.read} ${T("blog.min")}</span>
+    <h1>${esc(p.title)}</h1>
+    <p class="lead">${esc(p.description)}</p>
+    <p class="post-by">EVMandi · <time datetime="${p.date}">${fmtDate(p.date)}</time></p>
+  </div></div>
+</section>
+<section class="section">
+  <div class="wrap post-layout">
+    <article class="prose">${body}</article>
+    <aside class="post-side">
+      <h3>${T("blog.tools")}</h3>
+      ${tools.map((s) => card(s, root)).join("")}
+    </aside>
+  </div>
+</section>
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="cta-band">
+      <div class="cta-copy">
+        <span class="eyebrow light">${T("sw.ctaeyebrow")}</span>
+        <h2>${T("blog.cta")}</h2>
+        <p>${T("blog.ctap")}</p>
+        <div class="hero-actions">
+          <a class="btn btn-white btn-lg" href="${wa("Hello, I read \"" + p.title + "\" on your blog and want a demo.\n" + url)}" target="_blank" rel="noopener">${whatsappSvg(18)} ${T("sw.demo")}</a>
+          <a class="btn btn-glass btn-lg" href="${root}#software">${T("sw.browse")}</a>
+        </div>
+      </div>
+    </div>
+    <div class="sec-head" style="margin-top:64px"><span class="eyebrow">${T("blog.more")}</span></div>
+    <div class="post-grid">${more.map((x) => postCard(x, root)).join("")}</div>
+  </div>
+</section>
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+</main>
+${footer(root)}`;
 }
 
 function caseStudyPage(cs) {
@@ -714,11 +822,17 @@ for (const cs of caseStudies) {
   mkdirSync(join(OUT, "case-study", cs.slug), { recursive: true });
   writeFileSync(join(OUT, "case-study", cs.slug, "index.html"), caseStudyPage(cs));
 }
+mkdirSync(join(OUT, "blog"), { recursive: true });
+writeFileSync(join(OUT, "blog", "index.html"), blogIndexPage());
+for (const p of posts) {
+  mkdirSync(join(OUT, "blog", p.slug), { recursive: true });
+  writeFileSync(join(OUT, "blog", p.slug, "index.html"), blogPostPage(p));
+}
 mkdirSync(join(OUT, "login"), { recursive: true });
 writeFileSync(join(OUT, "login", "index.html"), loginPage());
 const ur = Object.fromEntries(Object.entries(strings).map(([k, v]) => [k, v[1]]));
 writeFileSync(join(OUT, "assets", "i18n.js"), `// Generated by build.mjs from src/i18n.mjs. Do not edit by hand.\nwindow.EVM_UR = ${JSON.stringify(ur)};\n`);
-const urls = ["/", ...software.map((s) => `/${s.slug}/`), ...caseStudies.filter((c) => !c.draft).map((c) => `/case-study/${c.slug}/`)];
+const urls = ["/", ...software.map((s) => `/${s.slug}/`), "/blog/", ...posts.map((p) => `/blog/${p.slug}/`), ...caseStudies.filter((c) => !c.draft).map((c) => `/case-study/${c.slug}/`)];
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${site.url}${u}</loc></url>`).join("\n")}
