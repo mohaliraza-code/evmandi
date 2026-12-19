@@ -312,10 +312,9 @@ ${pulseStrip()}
   </div>
 </section>
 
-<section class="section section-dark" id="why">
-  <div class="hero-bg"><div class="glow g3"></div><div class="gridlines"></div></div>
+<section class="section section-soft" id="why">
   <div class="wrap">
-    <div class="sec-head light">
+    <div class="sec-head">
       <span class="eyebrow">${T("why.eyebrow")}</span>
       <h2>${T("why.h")}</h2>
     </div>
