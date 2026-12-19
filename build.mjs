@@ -51,7 +51,7 @@ const brandMark = (size = 40) => {
   return `<svg class="brand-mark" width="${size}" height="${size}" viewBox="3 6 35 28" aria-hidden="true"><defs><mask id="${id}"><rect x="0" y="0" width="40" height="40" fill="#fff"/><circle cx="12.5" cy="20" r="2.6" fill="#000"/><path d="M27 10.5 18.8 21.8h5.6l-1.8 8.2L31 18.2h-5.8l1.8-7.7Z" fill="#000"/></mask></defs><path d="M5 20 15.5 8h17.5a3 3 0 0 1 3 3v18a3 3 0 0 1-3 3H15.5Z" fill="#22A45D" stroke="#22A45D" stroke-width="3" stroke-linejoin="round" mask="url(#${id})"/></svg>`;
 };
 
-const logo = (root) => `<a class="logo" href="${root}" aria-label="EV Mandi home">
+const logo = (root) => `<a class="logo" href="${root || "./"}" aria-label="EV Mandi home">
   ${brandMark(40)}
   <span class="logo-text"><span class="wm"><b>EV</b> Mandi</span><small>${T("logo.sub")}</small></span>
 </a>`;
@@ -112,7 +112,7 @@ function footer(root) {
 }
 
 function card(s, root) {
-  return `<a class="card" href="${root}${s.slug}/" data-cat="${s.cat}" data-search="${esc((s.name + " " + s.short + " " + s.tag + " " + catById[s.cat].name).toLowerCase())}">
+  return `<a class="card" href="${root}${s.slug}/" data-cat="${s.cat}" data-search="${esc([s.name, s.seoTitle, s.short, s.tag, catById[s.cat].name, s.problem, ...(s.audience || [])].join(" ").toLowerCase())}">
   <div class="card-top">
     <span class="card-ico">${icon(s.icon, 22)}</span>
     <span class="chip">${esc(s.tag)}</span>
@@ -427,7 +427,7 @@ ${nav(root)}
   <div class="hero-bg"><div class="glow g1"></div><div class="glow g2"></div><div class="gridlines"></div></div>
   <div class="wrap">
     <div class="hero-copy cs-hero">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="${root}">${T("crumb.home")}</a><span>/</span><b>${T("cs.eyebrow")}</b></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="${root || "./"}">${T("crumb.home")}</a><span>/</span><b>${T("cs.eyebrow")}</b></nav>
       <span class="badge">${icon("sparkles", 14)} ${T("cs.eyebrow")}</span>
       <h1>${esc(cs.client)}</h1>
       <p class="lead">${esc(cs.summary)}</p>
@@ -515,7 +515,7 @@ ${nav(root)}
   <div class="hero-bg"><div class="glow g1"></div><div class="glow g2"></div><div class="gridlines"></div></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="${root}">${T("crumb.home")}</a><span>/</span><a href="${root}#${c.id}">${T("catl." + c.id)}</a><span>/</span><b>${esc(s.name)}</b></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="${root || "./"}">${T("crumb.home")}</a><span>/</span><a href="${root}#${c.id}">${T("catl." + c.id)}</a><span>/</span><b>${esc(s.name)}</b></nav>
       <span class="badge">${icon(s.icon, 14)} ${T("cat." + c.id)} · ${esc(s.tag)}</span>
       <h1>${esc(s.seoTitle)}</h1>
       <p class="lead">${esc(s.short)}</p>
@@ -650,7 +650,7 @@ function loginPage() {
     </div>
   </aside>
   <section class="login-main">
-    <div class="login-top">${langSwitch}<a class="btn btn-ghost-dark btn-sm" href="${root}">${T("crumb.home")}</a></div>
+    <div class="login-top">${langSwitch}<a class="btn btn-ghost-dark btn-sm" href="${root || "./"}">${T("crumb.home")}</a></div>
     <form class="login-form" novalidate>
       <h1>${T("login.title")}</h1>
       <p class="muted">${T("login.sub")}</p>
@@ -685,7 +685,7 @@ ${nav(root)}
     <span class="nf-code">404</span>
     <h1>${T("nf.h")}</h1>
     <p class="lead">${T("nf.p")}</p>
-    <div class="hero-actions"><a class="btn btn-primary btn-lg" href="${root}">${T("nf.home")} ${icon("arrow", 18)}</a><a class="btn btn-glass btn-lg" href="${root}#software">${T("sw.browse")}</a></div>
+    <div class="hero-actions"><a class="btn btn-primary btn-lg" href="${root || "./"}">${T("nf.home")} ${icon("arrow", 18)}</a><a class="btn btn-glass btn-lg" href="${root}#software">${T("sw.browse")}</a></div>
   </div>
 </section>
 </main>
