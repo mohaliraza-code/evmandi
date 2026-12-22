@@ -192,6 +192,7 @@ export const software = [
       ["Can I try the Solar CRM myself?", "Yes. Open the live demo on this page. It has sample customers, so you can click everything without signing up."],
     ],
     demo: "solar-crm",
+    video: { file: "solar-crm-software-demo", w: 720, h: 1280, sec: 132, date: "2026-12-22", points: ["Leads from every source with AI score", "WhatsApp AI Agent and follow-up reminders", "Site survey and load calculator", "Quotation signed on the phone", "Installation and net billing tracker", "Payments posted to Double Entry"] },
     audience: ["Solar installers", "Solar sales teams", "EPC companies", "Solar dealers with installation teams"],
   },
   {
