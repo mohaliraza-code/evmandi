@@ -860,3 +860,19 @@ html[dir="rtl"] .prose ul { padding-left: 0; padding-right: 22px; }
 }
 @media (max-width: 520px) { .cat-grid { grid-template-columns: 1fr; } .cat-custom { grid-column: auto; } }
 .footer-cols a + h4 { margin-top: 26px; }
+
+/* ---------- Clickable software demos ---------- */
+.demo-shot { position: relative; display: block; }
+.demo-desk { display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.demo-phone { position: absolute; right: -14px; bottom: 0; background: #f4f7f5; width: 19%; height: auto; border-radius: 22px; border: 6px solid #0b1711; box-shadow: 0 24px 50px rgba(8, 20, 14, .35); }
+.demo-band { margin-top: 44px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px 32px; border-radius: 22px; background: var(--bg-alt); border: 1px solid var(--line); }
+.demo-band h3 { font-size: 22px; }
+.demo-band p { color: var(--muted); margin-top: 4px; }
+.demo-band .btn { flex: none; }
+.feat h3 { font-size: 18px; margin-top: 10px; }
+.feat .feat-d { color: var(--muted); font-weight: 400; font-size: 15px; line-height: 1.55; margin-top: 6px; }
+@media (max-width: 700px) {
+  .demo-phone { width: 27%; right: -4px; border-width: 4px; border-radius: 14px; }
+  .demo-band { flex-direction: column; align-items: stretch; padding: 22px; }
+  .demo-band .btn { white-space: normal; }
+}

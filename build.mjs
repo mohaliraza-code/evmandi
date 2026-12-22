@@ -390,6 +390,21 @@ ${pulseStrip()}
 ${footer(root)}`;
 }
 
+function demoShot(s) {
+  const src = `../assets/img/demo-${s.demo}`;
+  return `<a class="demo-shot reveal" href="../demo/${s.demo}/" target="_blank" rel="noopener" aria-label="Open the ${esc(s.name)} live demo">
+    <img class="demo-desk" src="${src}.webp" alt="${esc(s.name)} dashboard with sample data" loading="lazy" decoding="async" width="1440" height="900">
+    <img class="demo-phone" src="${src}-phone.webp" alt="${esc(s.name)} on a phone" loading="lazy" decoding="async" width="390" height="800">
+  </a>`;
+}
+
+function demoBand(s) {
+  return `<div class="demo-band reveal">
+    <div><h3>${T("demo.h")}</h3><p>${T("demo.p")}</p></div>
+    <a class="btn btn-primary btn-lg" href="../demo/${s.demo}/" target="_blank" rel="noopener">${T("demo.btn")} ${icon("arrow", 18)}</a>
+  </div>`;
+}
+
 function screenshot(s) {
   const d = screens[s.cat];
   const pill = (v) => {
@@ -608,6 +623,7 @@ function softwarePage(s) {
   const related = software.filter((x) => x.cat === s.cat && x.slug !== s.slug).concat(software.filter((x) => x.cat !== s.cat)).slice(0, 3);
   const demoMsg = `Hello, I want a demo of ${s.name}.\n${site.url}/${s.slug}/`;
   const faqs = [
+    ...(s.faqs || []),
     [`How much does ${s.name} cost?`, "Pricing depends on the number of users, branches and features you need. Plans are in PKR, as a monthly subscription or a one-time licence. Book a free demo and we will share an exact quote."],
     ["Can I see it before I buy?", `Yes. We give a free live demo of ${s.name} using your own products, prices and workflow, on WhatsApp video or in person.`],
     ["Does it work on mobile phones?", "Yes. It runs in the cloud, so you and your staff can use it on any phone, tablet or laptop with internet."],
@@ -665,7 +681,9 @@ ${nav(root)}
       <p class="lead">${esc(s.short)}</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="${wa(demoMsg)}" target="_blank" rel="noopener">${whatsappSvg(18)} ${T("sw.demo")}</a>
-        <a class="btn btn-glass btn-lg" href="#features">${T("sw.see")} ${icon("arrow", 18)}</a>
+        ${s.demo
+          ? `<a class="btn btn-glass btn-lg" href="${root}demo/${s.demo}/" target="_blank" rel="noopener">${T("demo.btn")} ${icon("arrow", 18)}</a>`
+          : `<a class="btn btn-glass btn-lg" href="#features">${T("sw.see")} ${icon("arrow", 18)}</a>`}
       </div>
       <ul class="hero-trust">
         <li>${icon("check", 14)} ${T("sw.t1")}</li>
@@ -713,8 +731,9 @@ ${nav(root)}
     </div>
     <div class="shot-stage">
       <img class="shot-photo" style="object-position:${photos[s.cat].pos}" src="${root}assets/img/${s.cat}.webp" alt="${esc(photos[s.cat].alt)}" loading="lazy" decoding="async" width="1200" height="800">
-      ${screenshot(s)}
+      ${s.demo ? demoShot(s) : screenshot(s)}
     </div>
+    ${s.demo ? demoBand(s) : ""}
     ${videoBlock(s, demoMsg)}
   </div>
 </section>
@@ -725,7 +744,7 @@ ${nav(root)}
       <span class="eyebrow">${T("sw.features")}</span>
       <h2>${T("sw.featuresh")}</h2>
     </div>
-    <div class="feat-grid">${s.features.map((f, i) => `<div class="feat reveal"><span class="feat-n">${String(i + 1).padStart(2, "0")}</span>${icon("check", 18)}<p>${esc(f)}</p></div>`).join("")}</div>
+    <div class="feat-grid">${s.features.map((f, i) => `<div class="feat reveal"><span class="feat-n">${String(i + 1).padStart(2, "0")}</span>${icon("check", 18)}${s.modules ? `<h3>${esc(f)}</h3><p class="feat-d">${esc(s.modules[i])}</p>` : `<p>${esc(f)}</p>`}</div>`).join("")}</div>
   </div>
 </section>
 
@@ -869,5 +888,11 @@ writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map((u) => `  <url><loc>${site.url}${u}</loc></url>`).join("\n")}
 </urlset>
 `);
+// Clickable software demos: demos/<name>/index.html -> /demo/<name>/
+for (const s of software.filter((x) => x.demo)) {
+  const dir = join(OUT, "demo", s.demo);
+  mkdirSync(dir, { recursive: true });
+  copyFileSync(join("demos", s.demo, "index.html"), join(dir, "index.html"));
+}
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /login/\nSitemap: ${site.url}/sitemap.xml\n`);
 console.log(`Built home, login and ${software.length} software pages into ${OUT}/`);
