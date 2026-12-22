@@ -54,6 +54,7 @@ export const news = [
 
 export const categories = [
   { id: "ebike", name: "eBike", long: "eBike Dealer Management System", icon: "bike", blurb: "Showroom, installments, rental, dealership, PAVE and assembly." },
+  { id: "crm", name: "CRM & AI Agent", long: "CRM & AI Agent for EV Business", icon: "bot", blurb: "Lead CRM and an AI agent that replies to customers on WhatsApp." },
   { id: "car", name: "EV Car", long: "EV Car Showroom & Rental System", icon: "car", blurb: "Showroom and rental software for electric cars." },
   { id: "solar", name: "Solar", long: "Solar CRM, ERP & POS", icon: "sun", blurb: "CRM, ERP, POS, installments and AMC for solar companies." },
   { id: "service", name: "Service & Parts", long: "EV Workshop & Parts Management", icon: "wrench", blurb: "Workshops, battery warranty and spare parts." },
@@ -63,6 +64,7 @@ export const categories = [
 ];
 
 // Each item: slug is the page URL (keyword-rich), cat links to categories[].id.
+// video (optional): file = public/assets/video/<file>.mp4 + .webp poster; points = what the video shows.
 export const software = [
   // A - eBike
   {
@@ -71,6 +73,7 @@ export const software = [
     short: "Stock, chassis & battery numbers, sales invoices and customer records for e-bike showrooms.",
     problem: "Most e-bike showrooms still track chassis numbers, battery serials and sales on registers or WhatsApp. Stock goes missing, warranty claims get disputed and the owner never sees the true daily profit.",
     features: ["Model-wise stock with chassis, motor & battery serials", "Fast sales invoice with PKR pricing and discounts", "Customer profiles with CNIC and purchase history", "Daily cash book, expenses and profit report", "Warranty start date auto-linked to every sale", "Multi-branch stock transfer and branch reports"],
+    video: { file: "ebike-showroom-software-demo", w: 720, h: 1280, sec: 37, date: "2026-12-22", points: ["Customer booking", "Chassis number search", "Installment plan with monthly amount", "Receivables ledger", "Balanced double-entry accounts"] },
     audience: ["eBike showrooms", "Multi-brand outlets", "Brand flagship stores"],
   },
   {
@@ -87,6 +90,7 @@ export const software = [
     short: "Daily, weekly and monthly e-bike rent or lease with rider deposits and fleet status.",
     problem: "Renting e-bikes to riders means tracking who has which bike, when rent is due, battery condition and deposits. Spreadsheets break as soon as the fleet crosses 20 bikes.",
     features: ["Daily, weekly and monthly rent or lease-to-own plans", "Rider KYC, security deposit and agreement record", "Live fleet board: available, rented, in workshop", "Rent due alerts and payment collection log", "Damage, fine and battery swap history per bike", "Fleet utilisation and earning per bike report"],
+    video: { file: "ebike-rental-battery-swap-demo", w: 1280, h: 720, sec: 82, date: "2026-12-22", points: ["Control room with live fleet map", "Bike tracking and battery swap", "Rentals and subscriptions", "Stations, maintenance and parts", "Daily accounts, HR shifts and alerts"] },
     audience: ["eBike rental shops", "Delivery rider fleets", "Lease-to-own operators"],
   },
   {
@@ -111,7 +115,26 @@ export const software = [
     short: "CKD kits, bill of materials, assembly line output and serial-level quality checks.",
     problem: "Local EV assembly runs on imported CKD kits with hundreds of parts. Without a BOM and serial tracking, shortages stop the line and quality issues can't be traced back.",
     features: ["Bill of materials per model and variant", "CKD / SKD kit receiving and part shortages", "Assembly work orders and daily output", "Chassis, motor and battery serial mapping", "QC checklist and rejection reasons", "Production cost per unit report"],
+    video: { file: "ev-manufacturing-erp-demo", w: 720, h: 1280, sec: 143, date: "2026-12-22", points: ["Bill of materials and work orders", "Material shortage with AI workflow reminder", "Production units and camera QR scan", "QC / PDI checklist with 17 check points", "Battery and motor serial tracking", "Actual cost per bike"] },
     audience: ["EV assemblers", "CKD importers", "Battery pack makers"],
+  },
+
+  // CRM & AI
+  {
+    slug: "ev-crm-software-pakistan", cat: "crm", icon: "target", tag: "CRM",
+    name: "EV Sales CRM", seoTitle: "EV CRM Software in Pakistan",
+    short: "Every lead from WhatsApp, Facebook, website and walk-ins in one pipeline, with follow-up reminders for your team.",
+    problem: "Buyers ask for a price on WhatsApp, Facebook or at the counter, then nobody calls them back. Without a CRM, the owner cannot see how many leads came in, who is following up and why sales were lost.",
+    features: ["Leads from WhatsApp, Facebook, website and walk-ins", "Sales pipeline: new, contacted, test ride, quotation, won", "Follow-up reminders for every salesperson", "Quotation in PKR, ready to share on WhatsApp", "Customer history: calls, notes, purchases and service", "Lead source, conversion and salesperson reports"],
+    audience: ["eBike and EV car showrooms", "EV brands and distributors", "Solar and rental companies"],
+  },
+  {
+    slug: "ai-agent-for-business-pakistan", cat: "crm", icon: "bot", tag: "AI Agent",
+    name: "AI Agent for EV Business", seoTitle: "AI Agent for Business in Pakistan - WhatsApp AI Agent",
+    short: "An AI assistant that answers customers on WhatsApp in Urdu and English, collects lead details and reminds your team.",
+    problem: "Customers message at night, on Sundays and during rush hours. When the reply comes the next day, they have already bought from someone else. Your staff also spend hours answering the same price and installment questions.",
+    features: ["Replies on WhatsApp and website chat, day and night", "Understands Urdu, Roman Urdu and English", "Answers price, model and installment questions from your own data", "Saves name, phone and requirement as a lead in the CRM", "Reminders for low stock, due installments and follow-ups", "Hands the chat to your staff whenever a person is needed"],
+    audience: ["Showrooms and dealers", "Rental and swap operators", "Solar and service companies"],
   },
 
   // B - Car
@@ -242,6 +265,7 @@ export const software = [
     short: "Battery pool, swap transactions, rider subscriptions and charge status per station.",
     problem: "Swap stations live or die on battery availability. Without tracking every battery's location, charge and cycle count, riders wait and batteries go missing.",
     features: ["Battery pool with serial and charge status", "Swap transaction in seconds", "Rider plans: per-swap or monthly", "Station-wise stock of charged batteries", "Battery cycles and health tracking", "Swaps per hour and revenue report"],
+    video: { file: "ebike-rental-battery-swap-demo", w: 1280, h: 720, sec: 82, date: "2026-12-22", points: ["Control room with live fleet map", "Bike tracking and battery swap", "Rentals and subscriptions", "Stations, maintenance and parts", "Daily accounts, HR shifts and alerts"] },
     audience: ["Swap station networks", "Delivery fleet operators", "EV brands"],
   },
   {
@@ -291,6 +315,7 @@ export const software = [
 // Category photos (free licence from Pexels, compressed WebP in public/assets/img/<id>.webp and <id>-sm.webp).
 export const photos = {
   ebike: { pos: "25% center", alt: "Electric scooter with delivery box", credit: "https://www.pexels.com/photo/10595957/" },
+  crm: { pos: "40% center", alt: "Sales team with headsets and laptops at a desk", credit: "https://www.pexels.com/photo/7682087/" },
   car: { pos: "45% center", alt: "White electric car on the road", credit: "https://www.pexels.com/photo/11099563/" },
   solar: { pos: "80% center", alt: "Solar panels on a house roof", credit: "https://www.pexels.com/photo/17762230/" },
   service: { pos: "40% center", alt: "Mechanic repairing a motorbike in a workshop", credit: "https://www.pexels.com/photo/3822836/" },
@@ -305,6 +330,11 @@ export const screens = {
     kpis: [["Today's Sales", "Rs 1.84M"], ["Units Sold", "18"], ["Due This Week", "42"]],
     cols: ["Customer", "Model", "Chassis No.", "Amount", "Status"],
     rows: [["Ahmed Khan", "X2 Pro", "EVX2-10482", "Rs 245,000", "Paid"], ["Sana Riaz", "S1 City", "EVS1-20931", "Rs 18,500/mo", "Due"], ["Bilal Malik", "X2 Pro", "EVX2-10477", "Rs 245,000", "Paid"], ["Usman Ali", "Cargo L", "EVCL-30115", "Rs 21,000/mo", "Overdue"]],
+  },
+  crm: {
+    kpis: [["New Leads", "86"], ["AI Replies Today", "214"], ["Follow-ups Due", "19"]],
+    cols: ["Customer", "Source", "Interested In", "Handled By", "Status"],
+    rows: [["Ahmed Khan", "WhatsApp", "X2 Pro", "AI Agent", "Booked"], ["Sana Riaz", "Facebook", "S1 City", "AI Agent", "Due"], ["Bilal Malik", "Website", "10 kW solar", "Hina", "Quoted"], ["Usman Ali", "Walk-in", "Cargo L", "Kashif", "Done"]],
   },
   car: {
     kpis: [["Open Leads", "64"], ["Test Drives", "12"], ["Bookings", "7"]],
