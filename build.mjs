@@ -400,7 +400,7 @@ function demoShot(s) {
 
 function demoBand(s) {
   return `<div class="demo-band reveal">
-    <div><h3>${T("demo.h")}</h3><p>${T(s.demo === "solar-erp" ? "demo.erp" : "demo.p")}</p></div>
+    <div><h3>${T("demo.h")}</h3><p>${T({ "solar-erp": "demo.erp", "solar-installment": "demo.inst" }[s.demo] || "demo.p")}</p></div>
     <a class="btn btn-primary btn-lg" href="../demo/${s.demo}/" target="_blank" rel="noopener">${T("demo.btn")} ${icon("arrow", 18)}</a>
   </div>`;
 }
