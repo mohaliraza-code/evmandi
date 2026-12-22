@@ -82,6 +82,7 @@ export const software = [
     short: "Installment plans, guarantor records, due-date reminders and recovery tracking for e-bikes.",
     problem: "Installment sales grow fast but recovery is where money is lost. Missed due dates, untracked guarantors and manual ledgers make it hard to know who owes what.",
     features: ["Flexible installment plans: advance, tenure and markup", "Customer + guarantor KYC with CNIC copies", "Automatic due-date and overdue lists", "Receipt printing and payment ledger per customer", "Recovery officer assignment and visit notes", "Default, aging and collection reports"],
+    video: { file: "ev-bike-installment-software-demo", w: 720, h: 1280, sec: 90, date: "2026-12-22", points: ["Customer and guarantor record", "Installment plan with markup and monthly qist", "Full-year qist schedule", "Payment receipt, print or WhatsApp PDF", "AI workflow reminder for due and late customers", "Recovery record and double-entry ledger"] },
     audience: ["Installment dealers", "eBike showrooms", "Micro-finance partners"],
   },
   {
