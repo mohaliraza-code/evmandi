@@ -170,6 +170,7 @@ export const strings = {
   "demo.btn": ["Try live demo", "لائیو ڈیمو چلائیں"],
   "demo.h": ["Click through it yourself", "خود چلا کر دیکھیں"],
   "demo.p": ["Add a lead, make a quotation, sign it. Sample data, no sign-up.", "لیڈ ڈالیں، کوٹیشن بنائیں، سائن کریں۔ نمونے کا ڈیٹا، سائن اپ کے بغیر۔"],
+  "demo.erp": ["Order stock, issue material, see the profit. Sample data, no sign-up.", "اسٹاک آرڈر کریں، میٹریل ایشو کریں، منافع دیکھیں۔ نمونے کا ڈیٹا، سائن اپ کے بغیر۔"],
   "video.h": ["Watch the demo", "ڈیمو ویڈیو دیکھیں"],
   "video.play": ["Play video", "ویڈیو چلائیں"],
   "video.in": ["What you will see", "ویڈیو میں کیا ہے"],
