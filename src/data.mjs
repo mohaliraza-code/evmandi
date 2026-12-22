@@ -221,7 +221,7 @@ export const software = [
       ["Can I try the Solar ERP myself?", "Yes. Open the live demo on this page. It has sample projects, so you can click everything without signing up."],
     ],
     demo: "solar-erp",
-    video: { file: "solar-erp-software-demo", w: 720, h: 1280, sec: 135, date: "2026-12-22", points: ["Planned and actual cost of every project", "Live stock in every warehouse", "AI reminder before the work stops", "Serial number scan and issue to site", "Double Entry, attendance and payroll", "Which project made money, and which did not"] },
+    video: { file: "solar-erp-software-demo", w: 720, h: 1280, sec: 130, date: "2026-12-22", points: ["Planned and actual cost of every project", "Live stock in every warehouse", "AI reminder before the work stops", "Serial number scan and issue to site", "Double Entry, attendance and payroll", "Which project made money, and which did not"] },
     audience: ["Solar EPC companies", "Solar installers", "Solar distributors", "Multi-city solar teams"],
   },
   {
