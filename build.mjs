@@ -89,9 +89,11 @@ function nav(root) {
 }
 
 function footer(root) {
-  const cols = categories.map((c) => {
+  const siteLinks = `<h4>EVMandi</h4><a href="${root}#software">${T("nav.software")}</a><a href="${root}blog/">${T("nav.blog")}</a><a href="${root}#news">${T("nav.news")}</a><a href="${root}#white-label">${T("nav.whitelabel")}</a><a href="${root}login/">${T("nav.login")}</a>`;
+  // The site links share the last (short) category column so the footer keeps even rows.
+  const cols = categories.map((c, i) => {
     const items = software.filter((s) => s.cat === c.id);
-    return `<div><h4>${T("cat." + c.id)}</h4>${items.map((s) => `<a href="${root}${s.slug}/">${esc(s.name.replace(/ Software$/, ""))}</a>`).join("")}</div>`;
+    return `<div><h4>${T("cat." + c.id)}</h4>${items.map((s) => `<a href="${root}${s.slug}/">${esc(s.name.replace(/ Software$/, ""))}</a>`).join("")}${i === categories.length - 1 ? siteLinks : ""}</div>`;
   }).join("");
   return `<footer class="footer">
   <div class="wrap">
@@ -102,7 +104,7 @@ function footer(root) {
         <p class="muted">${T("foot.sub")}</p>
         <a class="btn btn-primary btn-sm" href="${wa("Hello, I want a demo of EVMandi software.")}" target="_blank" rel="noopener">${whatsappSvg(16)} ${T("foot.chat")}</a>
       </div>
-      <div class="footer-cols">${cols}<div><h4>EVMandi</h4><a href="${root}#software">${T("nav.software")}</a><a href="${root}blog/">${T("nav.blog")}</a><a href="${root}#news">${T("nav.news")}</a><a href="${root}#white-label">${T("nav.whitelabel")}</a><a href="${root}login/">${T("nav.login")}</a></div></div>
+      <div class="footer-cols">${cols}</div>
     </div>
     <div class="footer-bottom">
       <span>© ${year} EVMandi. ${T("foot.made")}</span>
@@ -127,6 +129,7 @@ function card(s, root) {
   <p>${esc(s.short)}</p>
   <div class="card-foot">
     <span class="card-link">${T("card.view")} ${icon("arrow", 16)}</span>
+    ${s.video ? `<span class="card-video">${icon("play", 13)} ${T("video.badge")}</span>` : ""}
   </div>
 </a>`;
 }
@@ -246,7 +249,7 @@ function homePage() {
 
   return `${head({
     title: "EVMandi - Pakistan's No 1 EV Software Marketplace | eBike, Rickshaw, Car, Solar",
-    description: `EV business software for Pakistan: eBike showroom, installments, rental, EV car, e-rickshaw, solar CRM/ERP/POS, charging station, fleet and more. ${software.length} solutions in one place. White-label available. Free demo.`,
+    description: `EV business software for Pakistan: eBike showroom, installments, rental, EV car, e-rickshaw, solar CRM/ERP/POS, charging station, fleet, CRM, AI agent and more. ${software.length} solutions in one place. White-label available. Free demo.`,
     path: "/",
     root,
   })}
@@ -280,6 +283,7 @@ ${nav(root)}
       <a href="#rickshaw" data-jump="rickshaw"><span>${icon("rickshaw", 22)}</span><b>${T("veh.3")}</b><small>${T("veh.3s")}</small></a>
       <a href="#car" data-jump="car"><span>${icon("car", 22)}</span><b>${T("veh.4")}</b><small>${T("veh.4s")}</small></a>
       <a href="#solar" data-jump="solar"><span>${icon("sun", 22)}</span><b>${T("veh.s")}</b><small>${T("veh.ss")}</small></a>
+      <a href="#crm" data-jump="crm"><span>${icon("bot", 22)}</span><b>${T("veh.ai")}</b><small>${T("veh.ais")}</small></a>
     </div>
   </div>
 </section>
@@ -386,10 +390,25 @@ ${pulseStrip()}
 ${footer(root)}`;
 }
 
+function demoShot(s) {
+  const src = `../assets/img/demo-${s.demo}`;
+  return `<a class="demo-shot reveal" href="../demo/${s.demo}/" target="_blank" rel="noopener" aria-label="Open the ${esc(s.name)} live demo">
+    <img class="demo-desk" src="${src}.webp" alt="${esc(s.name)} dashboard with sample data" loading="lazy" decoding="async" width="1440" height="900">
+    <img class="demo-phone" src="${src}-phone.webp" alt="${esc(s.name)} on a phone" loading="lazy" decoding="async" width="390" height="800">
+  </a>`;
+}
+
+function demoBand(s) {
+  return `<div class="demo-band reveal">
+    <div><h3>${T("demo.h")}</h3><p>${T({ "solar-erp": "demo.erp", "solar-installment": "demo.inst", "solar-amc": "demo.amc", "ebike-dms": "demo.dms", "pave-scheme": "demo.pave", "ev-crm": "demo.evcrm", "ai-agent": "demo.agent", "ev-car-showroom": "demo.evcar", "ev-car-rental": "demo.evrent", "ev-car-leasing": "demo.evlease", "ebike-installment": "demo.inst" }[s.demo] || "demo.p")}</p></div>
+    <a class="btn btn-primary btn-lg" href="../demo/${s.demo}/" target="_blank" rel="noopener">${T("demo.btn")} ${icon("arrow", 18)}</a>
+  </div>`;
+}
+
 function screenshot(s) {
   const d = screens[s.cat];
   const pill = (v) => {
-    const k = /paid|done|approved|installed|booked/i.test(v) ? "ok" : /overdue/i.test(v) ? "bad" : /due|survey|charging/i.test(v) ? "warn" : "idle";
+    const k = /paid|done|approved|installed|booked/i.test(v) ? "ok" : /overdue/i.test(v) ? "bad" : /due|survey|charging|quoted/i.test(v) ? "warn" : "idle";
     return `<span class="pill ${k}">${esc(v)}</span>`;
   };
   const nav = ["Dashboard", ...s.features.slice(0, 4).map((f) => f.split(/[:,(]| with | and /)[0].trim().slice(0, 26)), "Reports", "Settings"];
@@ -417,12 +436,24 @@ function screenshot(s) {
 
 function videoBlock(s, demoMsg) {
   if (s.video) {
-    return `<div class="video reveal">
-      <button class="video-facade" type="button" data-yt="${esc(s.video)}" aria-label="Play ${esc(s.name)} demo video">
-        <img src="https://i.ytimg.com/vi/${esc(s.video)}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
-        <span class="video-play">${icon("play", 34)}</span>
-        <span class="video-label">${T("video.h")}</span>
-      </button>
+    const v = s.video;
+    const src = `../assets/video/${v.file}`;
+    const time = `${Math.floor(v.sec / 60)}:${String(v.sec % 60).padStart(2, "0")}`;
+    return `<div class="video ${v.h > v.w ? "is-tall" : "is-wide"} reveal" id="video">
+      <div class="video-frame" style="aspect-ratio:${v.w} / ${v.h}">
+        <button class="video-facade" type="button" data-src="${src}.mp4" aria-label="Play ${esc(s.name)} demo video">
+          <img src="${src}.webp" alt="" loading="lazy" decoding="async" width="${v.w}" height="${v.h}">
+          <span class="video-play">${icon("play", 30)}</span>
+          <span class="video-time">${time}</span>
+        </button>
+      </div>
+      <div class="video-info">
+        <h3>${T("video.h")}</h3>
+        <p class="video-in">${T("video.in")}</p>
+        <ul>${v.points.map((p) => `<li>${icon("check", 16)} <span>${esc(p)}</span></li>`).join("")}</ul>
+        <a class="btn btn-primary" href="${wa(demoMsg)}" target="_blank" rel="noopener">${whatsappSvg(16)} ${T("sw.demo")}</a>
+        <small>${T("video.note")}</small>
+      </div>
     </div>`;
   }
   return `<div class="video-soon reveal">
@@ -592,6 +623,7 @@ function softwarePage(s) {
   const related = software.filter((x) => x.cat === s.cat && x.slug !== s.slug).concat(software.filter((x) => x.cat !== s.cat)).slice(0, 3);
   const demoMsg = `Hello, I want a demo of ${s.name}.\n${site.url}/${s.slug}/`;
   const faqs = [
+    ...(s.faqs || []),
     [`How much does ${s.name} cost?`, "Pricing depends on the number of users, branches and features you need. Plans are in PKR, as a monthly subscription or a one-time licence. Book a free demo and we will share an exact quote."],
     ["Can I see it before I buy?", `Yes. We give a free live demo of ${s.name} using your own products, prices and workflow, on WhatsApp video or in person.`],
     ["Does it work on mobile phones?", "Yes. It runs in the cloud, so you and your staff can use it on any phone, tablet or laptop with internet."],
@@ -609,6 +641,16 @@ function softwarePage(s) {
     url: `${site.url}/${s.slug}/`,
     areaServed: "PK",
     offers: { "@type": "Offer", priceCurrency: "PKR", availability: "https://schema.org/InStock" },
+  };
+  const videoLd = s.video && {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: `${s.name} demo`,
+    description: `${s.name} demo: ${s.video.points.join(", ")}.`,
+    thumbnailUrl: `${site.url}/assets/video/${s.video.file}.webp`,
+    contentUrl: `${site.url}/assets/video/${s.video.file}.mp4`,
+    uploadDate: s.video.date,
+    duration: `PT${Math.floor(s.video.sec / 60)}M${s.video.sec % 60}S`,
   };
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -639,7 +681,9 @@ ${nav(root)}
       <p class="lead">${esc(s.short)}</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="${wa(demoMsg)}" target="_blank" rel="noopener">${whatsappSvg(18)} ${T("sw.demo")}</a>
-        <a class="btn btn-glass btn-lg" href="#features">${T("sw.see")} ${icon("arrow", 18)}</a>
+        ${s.demo
+          ? `<a class="btn btn-glass btn-lg" href="${root}demo/${s.demo}/" target="_blank" rel="noopener">${T("demo.btn")} ${icon("arrow", 18)}</a>`
+          : `<a class="btn btn-glass btn-lg" href="#features">${T("sw.see")} ${icon("arrow", 18)}</a>`}
       </div>
       <ul class="hero-trust">
         <li>${icon("check", 14)} ${T("sw.t1")}</li>
@@ -687,8 +731,9 @@ ${nav(root)}
     </div>
     <div class="shot-stage">
       <img class="shot-photo" style="object-position:${photos[s.cat].pos}" src="${root}assets/img/${s.cat}.webp" alt="${esc(photos[s.cat].alt)}" loading="lazy" decoding="async" width="1200" height="800">
-      ${screenshot(s)}
+      ${s.demo ? demoShot(s) : screenshot(s)}
     </div>
+    ${s.demo ? demoBand(s) : ""}
     ${videoBlock(s, demoMsg)}
   </div>
 </section>
@@ -699,7 +744,7 @@ ${nav(root)}
       <span class="eyebrow">${T("sw.features")}</span>
       <h2>${T("sw.featuresh")}</h2>
     </div>
-    <div class="feat-grid">${s.features.map((f, i) => `<div class="feat reveal"><span class="feat-n">${String(i + 1).padStart(2, "0")}</span>${icon("check", 18)}<p>${esc(f)}</p></div>`).join("")}</div>
+    <div class="feat-grid">${s.features.map((f, i) => `<div class="feat reveal"><span class="feat-n">${String(i + 1).padStart(2, "0")}</span>${icon("check", 18)}${s.modules ? `<h3>${esc(f)}</h3><p class="feat-d">${esc(s.modules[i])}</p>` : `<p>${esc(f)}</p>`}</div>`).join("")}</div>
   </div>
 </section>
 
@@ -742,7 +787,8 @@ ${nav(root)}
 </section>
 </main>
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-<script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>
+<script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>${videoLd ? `
+<script type="application/ld+json">${JSON.stringify(videoLd)}</script>` : ""}
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) })}</script>
 ${footer(root)}`;
 }
@@ -842,5 +888,11 @@ writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map((u) => `  <url><loc>${site.url}${u}</loc></url>`).join("\n")}
 </urlset>
 `);
+// Clickable software demos: demos/<name>/index.html -> /demo/<name>/
+for (const s of software.filter((x) => x.demo)) {
+  const dir = join(OUT, "demo", s.demo);
+  mkdirSync(dir, { recursive: true });
+  copyFileSync(join("demos", s.demo, "index.html"), join(dir, "index.html"));
+}
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /login/\nSitemap: ${site.url}/sitemap.xml\n`);
 console.log(`Built home, login and ${software.length} software pages into ${OUT}/`);
