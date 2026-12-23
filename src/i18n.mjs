@@ -172,6 +172,7 @@ export const strings = {
   "demo.p": ["Add a lead, make a quotation, sign it. Sample data, no sign-up.", "لیڈ ڈالیں، کوٹیشن بنائیں، سائن کریں۔ نمونے کا ڈیٹا، سائن اپ کے بغیر۔"],
   "demo.evcrm": ["Add a lead, make a quotation, sign it, receive the payment. Sample data, no sign-up.", "لیڈ ڈالیں، کوٹیشن بنائیں، سائن کریں، ادائیگی وصول کریں۔ نمونے کا ڈیٹا، سائن اپ کے بغیر۔"],
   "demo.evrent": ["Book a car, hand it over and make the return bill. Sample data, no sign-up.", "گاڑی بک کریں، حوالے کریں اور واپسی کا بل بنائیں۔ نمونے کا ڈیٹا، سائن اپ کے بغیر۔"],
+  "demo.evlease": ["Approve an application, make a lease plan and close a lease early. Sample data, no sign-up.", "درخواست منظور کریں، لیز پلان بنائیں اور لیز وقت سے پہلے بند کریں۔ نمونے کا ڈیٹا، سائن اپ کے بغیر۔"],
   "demo.evcar": ["Book a car, make the deal and track the file. Sample data, no sign-up.", "گاڑی بک کریں، ڈیل بنائیں اور فائل ٹریک کریں۔ نمونے کا ڈیٹا، سائن اپ کے بغیر۔"],
   "demo.agent": ["Write like a customer and see the reply. Sample data, no sign-up.", "گاہک بن کر میسج لکھیں اور جواب دیکھیں۔ نمونے کا ڈیٹا، سائن اپ کے بغیر۔"],
   "demo.amc": ["Plan the visits, finish a job, renew a contract. Sample data, no sign-up.", "وزٹ پلان کریں، کام مکمل کریں، کنٹریکٹ رینیو کریں۔ نمونے کا ڈیٹا، سائن اپ کے بغیر۔"],
