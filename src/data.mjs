@@ -71,12 +71,17 @@ export const software = [
     slug: "ev-manufacturing-software-pakistan", cat: "ebike", icon: "factory", tag: "Manufacturing",
     // featured: wide highlighted card on the home page, with these words as chips.
     featured: ["CKD / SKD", "BOM", "Work Orders", "QC", "Serial Traceability", "Dealer Dispatch"],
-    name: "EV Manufacturing ERP", seoTitle: "EV Manufacturing Software - CKD / Assembly",
-    short: "CKD / SKD kits, bill of materials, work orders, quality checks and serial-level traceability, up to dealer dispatch.",
-    problem: "Local EV assembly runs on imported CKD kits with hundreds of parts. Without a BOM and serial tracking, shortages stop the line and quality issues can't be traced back.",
+    name: "EV Manufacturing ERP", seoTitle: "EV Manufacturing Software & Factory ERP - CKD / Assembly",
+    short: "Factory ERP software for EV makers: CKD / SKD kits, bill of materials, work orders, quality checks and serial-level traceability, up to dealer dispatch.",
+    problem: "Local EV assembly runs on imported CKD kits with hundreds of parts. Without a BOM and serial tracking, shortages stop the line and quality issues can't be traced back. A factory management system puts parts, production, quality and dispatch on one screen, so the owner knows what was built today and what it cost.",
+    faqs: [
+      ["Is this a factory management software or an ERP?", "It is both. The factory side covers parts, work orders, quality checks and daily output. The ERP side connects them with purchasing, stock, cost per unit and dealer dispatch."],
+      ["Is it only for electric bikes?", "No. It suits any EV assembly factory that builds from CKD or SKD kits. We also have separate manufacturing ERPs for e-rickshaws, electric cars, batteries, chargers and solar panels."],
+      ["Can a small factory use it?", "Yes. You can start with stock, bill of materials and work orders, and add quality checks, costing and dealer dispatch as the factory grows."],
+    ],
     features: ["Bill of materials per model and variant", "CKD / SKD kit receiving and part shortages", "Assembly work orders and daily output", "Chassis, motor and battery serial mapping", "QC checklist and rejection reasons", "Production cost per unit report", "Unit history by chassis number", "Dealer dispatch with chassis list", "Finished bike stock, ready to send"],
     video: { file: "ev-manufacturing-erp-demo", w: 720, h: 1280, sec: 143, date: "2026-12-22", points: ["Bill of materials and work orders", "Material shortage with AI workflow reminder", "Production units and camera QR scan", "QC / PDI checklist with 17 check points", "Battery and motor serial tracking", "Actual cost per bike"] },
-    audience: ["EV assemblers", "CKD importers", "Battery pack makers"],
+    audience: ["EV and eBike factories", "EV assemblers", "CKD / SKD importers"],
   },
   {
     slug: "ebike-showroom-software-pakistan", cat: "ebike", icon: "store", tag: "Showroom",
@@ -251,7 +256,7 @@ export const software = [
   {
     slug: "ev-car-manufacturing-software", cat: "car", icon: "factory", tag: "Manufacturing",
     name: "EV Car Manufacturing ERP", seoTitle: "EV Car Manufacturing Software - Assembly Plant ERP",
-    short: "Body, battery and motor kits, assembly stations, inspection and VIN records for electric car assembly plants.",
+    short: "Factory ERP for electric cars: body, battery and motor kits, assembly stations, inspection and VIN records for your assembly plant.",
     problem: "A car assembly plant handles thousands of parts for every vehicle. When kits, stations and inspection sheets live in separate files, one missing part holds up the line and nobody can say which battery went into which car.",
     features: ["Bill of materials per model and variant", "CKD kit receiving with shortage list", "Station-wise assembly progress", "VIN, motor and battery pack record", "Pre-delivery inspection checklist", "Cost per car and plant output report"],
     audience: ["EV car assemblers", "CKD importers", "Electric van and pickup makers"],
@@ -352,7 +357,7 @@ export const software = [
   {
     slug: "solar-panel-manufacturing-software", cat: "solar", icon: "factory", tag: "Manufacturing",
     name: "Solar Manufacturing ERP", seoTitle: "Solar Panel Manufacturing Software - Assembly ERP",
-    short: "Cells, glass and frames, production batches, flash test results and serial numbers for solar panel makers.",
+    short: "Factory ERP for solar panel makers: cells, glass and frames, production batches, flash test results and serial numbers.",
     problem: "In a solar panel factory, a small mix-up in cells or a missed test shows up months later as a warranty claim. Without batch and serial records, you cannot trace the panel back to its material or its shift.",
     features: ["Bill of materials per panel wattage", "Cell, glass, EVA and frame stock", "Production batches by line and shift", "Flash test result saved per panel", "Serial number labels and warranty record", "Rejection, wastage and cost per watt report"],
     audience: ["Solar panel assemblers", "Mounting structure makers", "Inverter and battery assemblers"],
@@ -486,7 +491,7 @@ export const software = [
   {
     slug: "battery-manufacturing-software", cat: "service", icon: "factory", tag: "Manufacturing",
     name: "Battery Manufacturing ERP", seoTitle: "Battery Manufacturing Software - Lithium Pack Assembly ERP",
-    short: "Cell grading, pack assembly, BMS pairing, testing and serial numbers for lithium battery pack makers.",
+    short: "Factory ERP for lithium battery packs: cell grading, pack assembly, BMS pairing, testing and serial numbers.",
     problem: "A battery pack is only as good as its weakest cell. When grading sheets and test results are kept on paper, weak packs reach customers and every warranty claim becomes an argument.",
     features: ["Cell stock with grade and supplier batch", "Bill of materials per pack (48V, 60V, 72V)", "Pack assembly work orders", "BMS and cell batch linked to every pack", "Charge, discharge and capacity test record", "Pack serial number with warranty start date"],
     audience: ["Lithium battery pack makers", "eBike and rickshaw battery assemblers", "Solar battery assemblers"],
@@ -538,7 +543,7 @@ export const software = [
   {
     slug: "ev-charger-manufacturing-software", cat: "charging", icon: "factory", tag: "Manufacturing",
     name: "EV Charger Manufacturing ERP", seoTitle: "EV Charger Manufacturing Software - Production ERP",
-    short: "Parts, assembly, safety testing, serial numbers and dispatch for EV charger and swap cabinet makers.",
+    short: "Factory ERP for EV chargers and swap cabinets: parts, assembly, safety testing, serial numbers and dispatch.",
     problem: "Every charger that leaves your factory carries your name on a high-voltage product. If test results and serial numbers are not saved, one field complaint can put a whole batch in doubt.",
     features: ["Bill of materials per charger model", "Power module and parts stock", "Assembly work orders and daily output", "Safety and load test record per unit", "Serial number and firmware version", "Dispatch, installation site and warranty record"],
     audience: ["EV charger makers", "Battery swap cabinet makers", "Electrical panel makers"],

@@ -80,6 +80,31 @@ export const tools = [
   },
 ];
 
+// Free tools mentioned on software pages: slug -> [tool kind, sentence]. {tool} becomes the link.
+export const toolLinks = {
+  "ev-manufacturing-software-pakistan": [["savings", "Pricing a new model? Show dealers what the rider saves on petrol with the free {tool}."]],
+  "ebike-showroom-software-pakistan": [["savings", "Show a customer the petrol saving before they ask for a discount, with the free {tool}."], ["emi", "If they want to pay in qist, the free {tool} gives the 6, 12 and 24 month plan on the spot."]],
+  "ev-bike-installment-software": [["emi", "Need a quick quote first? The free {tool} works out the monthly qist, and this software tracks it after the sale."]],
+  "ebike-rental-software-pakistan": [["savings", "Riders ask what a day on the road costs. The free {tool} gives charging cost against petrol."]],
+  "ev-dealership-management-software": [["emi", "Share the free {tool} with your dealers, so every branch quotes installments the same way."], ["savings", "The free {tool} gives their sales staff a rupee figure to show customers."]],
+  "pave-scheme-software": [["emi", "To see what remains after the subsidy in monthly terms, use the free {tool}."]],
+  "ev-car-showroom-software": [["solar", "Buyers with solar at home often ask about charging. The free {tool} shows how many kilometres their spare units give."]],
+  "ev-car-leasing-finance-software": [["emi", "For a quick estimate of a flat or reducing markup plan, try the free {tool}."]],
+  "solar-panel-manufacturing-software": [["solar", "Your installers can size a system for homes with an EV using the free {tool}."]],
+  "solar-crm-software-pakistan": [["solar", "Ask every lead if they plan to buy an EV, then size the system with the free {tool}."]],
+  "solar-erp-software-pakistan": [["solar", "Before the survey, estimate a home's EV charging load with the free {tool}."]],
+  "solar-pos-software": [["solar", "Walk-in customer with an e-bike? The free {tool} shows the extra solar they need."]],
+  "solar-installment-software": [["solar", "To choose the right system size before the qist plan, use the free {tool}."]],
+  "solar-amc-software": [["solar", "If a client adds an EV, check the new load with the free {tool} on your next visit."]],
+  "ev-workshop-software": [["savings", "Customers comparing petrol and electric can check the monthly cost on the free {tool}."]],
+  "e-rickshaw-rental-software": [["solar", "Charging rickshaws from your own solar? The free {tool} shows the range your spare units give."]],
+  "ev-charging-station-software": [["savings", "Give drivers a simple cost comparison with the free {tool}."], ["solar", "Planning solar for the station? Start with the free {tool}."]],
+  "battery-swap-station-software": [["savings", "To explain swap pricing against petrol, use the free {tool}."]],
+  "ev-delivery-fleet-software": [["savings", "Moving riders from petrol to electric? Estimate the monthly saving per bike with the free {tool}."]],
+  "ev-taxi-software": [["solar", "Drivers who charge at home can check their solar range with the free {tool}."]],
+  "ev-charging-finder-app": [["savings", "Compare charging with petrol on the free {tool}."]],
+};
+
 export const toolStrings = {
   "tools.nav": ["Free EV Tools", "مفت ای وی ٹولز"],
   "tools.eyebrow": ["Free EV Tools", "مفت ای وی ٹولز"],
@@ -90,6 +115,7 @@ export const toolStrings = {
   "tools.input": ["Your numbers", "آپ کے اعداد"],
   "tools.share": ["Share on WhatsApp", "واٹس ایپ پر شیئر کریں"],
   "tools.how": ["How it is calculated", "حساب کیسے ہوتا ہے"],
+  "tools.guides": ["Read more", "مزید پڑھیں"],
   "tools.soft": ["Software for this business", "اس کاروبار کے لیے سافٹ ویئر"],
 };
 for (const t of tools) {

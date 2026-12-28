@@ -7,7 +7,7 @@ import { site, categories, software, clients, news, screens, caseStudies, photos
 import { icon, whatsappSvg } from "./src/icons.mjs";
 import { strings, T, en } from "./src/i18n.mjs";
 import { posts } from "./src/blog.mjs";
-import { tools, toolStrings } from "./src/tools.mjs";
+import { tools, toolLinks, toolStrings } from "./src/tools.mjs";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 Object.assign(strings, toolStrings);
@@ -721,6 +721,7 @@ ${nav(root)}
       <span class="eyebrow">${T("sw.problem")}</span>
       <h2>${T("sw.why")}</h2>
       <p class="big">${esc(s.problem)}</p>
+      ${toolMentions(s)}
     </div>
     <div class="who reveal">
       <h3>${T("sw.who")}</h3>
@@ -811,6 +812,17 @@ ${s.story ? `<section class="section section-alt" id="story">
 ${footer(root)}`;
 }
 
+// Free tools and blog guides that fit this software, linked from its description.
+function toolMentions(s) {
+  const links = (toolLinks[s.slug] || []).map(([kind, text]) => {
+    const t = tools.find((x) => x.kind === kind);
+    const [a, b] = text.split("{tool}");
+    return `<p>${icon(t.icon, 20)}<span>${esc(a)}<a href="../tools/${t.slug}/">${esc(t.name[0])}</a>${esc(b)}</span></p>`;
+  });
+  const guides = posts.filter((p) => p.related.includes(s.slug)).slice(0, 2);
+  if (guides.length) links.push(`<p>${icon("clipboard", 20)}<span>${T("tools.guides")}: ${guides.map((p) => `<a href="../blog/${p.slug}/">${esc(p.title)}</a>`).join(" · ")}</span></p>`);
+  return links.length ? `<div class="mentions">${links.join("")}</div>` : "";
+}
 function toolCard(t, root) {
   return `<a class="tool-card" href="${root}tools/${t.slug}/">
   <span class="card-ico">${icon(t.icon, 22)}</span>

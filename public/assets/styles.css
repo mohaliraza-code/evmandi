@@ -942,3 +942,8 @@ html[dir="rtl"] .prose ul { padding-left: 0; padding-right: 22px; }
 @media (max-width: 520px) { .tools-strip { padding: 22px 16px; } .tools-head { flex-direction: column; align-items: flex-start; } .tool-form, .tool-res { padding: 22px 18px; } .tf-grid { gap: 14px 12px; } .tool-table th, .tool-table td { padding: 12px; font-size: 14px; } }
 html[dir="rtl"] .tool-main b { text-align: right; }
 .hero-sub { text-wrap: balance; }
+/* ---------- Free tools and guides mentioned in a software description ---------- */
+.mentions { margin-top: 26px; display: grid; gap: 14px; padding: 20px 22px; border-radius: 18px; background: #eef8f2; border: 1px solid #cfeadb; }
+.mentions p { display: flex; gap: 12px; font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.mentions .ico { color: var(--g-600); margin-top: 3px; }
+.mentions a { color: var(--g-700); font-weight: 700; text-decoration: underline; text-decoration-color: rgba(34, 164, 93, .4); text-underline-offset: 3px; }
