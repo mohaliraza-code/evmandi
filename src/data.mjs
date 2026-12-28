@@ -53,7 +53,7 @@ export const news = [
 ];
 
 export const categories = [
-  { id: "ebike", name: "eBike", long: "eBike Dealer Management System", icon: "bike", blurb: "Showroom, installments, rental, dealership, PAVE and assembly." },
+  { id: "ebike", name: "eBike", long: "eBike Manufacturing ERP & Showroom System", icon: "bike", blurb: "Manufacturing, showroom, installments, rental, dealership and PAVE." },
   { id: "crm", name: "CRM & AI Agent", long: "CRM & AI Agent for EV Business", icon: "bot", blurb: "Lead CRM and an AI agent that replies to customers on WhatsApp." },
   { id: "car", name: "EV Car", long: "EV Car Showroom & Rental System", icon: "car", blurb: "Showroom and rental software for electric cars." },
   { id: "solar", name: "Solar", long: "Solar CRM, ERP & POS", icon: "sun", blurb: "CRM, ERP, POS, installments and AMC for solar companies." },
@@ -67,6 +67,15 @@ export const categories = [
 // video (optional): file = public/assets/video/<file>.mp4 + .webp poster; points = what the video shows.
 export const software = [
   // A - eBike
+  {
+    slug: "ev-manufacturing-software-pakistan", cat: "ebike", icon: "factory", tag: "Manufacturing",
+    name: "EV Manufacturing ERP", seoTitle: "EV Manufacturing Software - CKD / Assembly",
+    short: "CKD kits, bill of materials, assembly line output and serial-level quality checks.",
+    problem: "Local EV assembly runs on imported CKD kits with hundreds of parts. Without a BOM and serial tracking, shortages stop the line and quality issues can't be traced back.",
+    features: ["Bill of materials per model and variant", "CKD / SKD kit receiving and part shortages", "Assembly work orders and daily output", "Chassis, motor and battery serial mapping", "QC checklist and rejection reasons", "Production cost per unit report"],
+    video: { file: "ev-manufacturing-erp-demo", w: 720, h: 1280, sec: 143, date: "2026-12-22", points: ["Bill of materials and work orders", "Material shortage with AI workflow reminder", "Production units and camera QR scan", "QC / PDI checklist with 17 check points", "Battery and motor serial tracking", "Actual cost per bike"] },
+    audience: ["EV assemblers", "CKD importers", "Battery pack makers"],
+  },
   {
     slug: "ebike-showroom-software-pakistan", cat: "ebike", icon: "store", tag: "Showroom",
     name: "eBike Showroom Software", seoTitle: "eBike Showroom Software in Pakistan",
@@ -172,15 +181,6 @@ export const software = [
     demo: "pave-scheme",
     video: { file: "pave-scheme-software-demo", w: 720, h: 1280, sec: 87, date: "2026-12-23", points: ["Every scheme case on one screen", "New application with pay order amount", "Seven steps from application to delivery", "AI Workflow reminders for stuck cases", "Subsidy claims with Double Entry", "PITB integration with practice mode"] },
     audience: ["Participating manufacturers", "Authorised dealers", "Scheme partners"],
-  },
-  {
-    slug: "ev-manufacturing-software-pakistan", cat: "ebike", icon: "factory", tag: "Manufacturing",
-    name: "EV Manufacturing ERP", seoTitle: "EV Manufacturing Software - CKD / Assembly",
-    short: "CKD kits, bill of materials, assembly line output and serial-level quality checks.",
-    problem: "Local EV assembly runs on imported CKD kits with hundreds of parts. Without a BOM and serial tracking, shortages stop the line and quality issues can't be traced back.",
-    features: ["Bill of materials per model and variant", "CKD / SKD kit receiving and part shortages", "Assembly work orders and daily output", "Chassis, motor and battery serial mapping", "QC checklist and rejection reasons", "Production cost per unit report"],
-    video: { file: "ev-manufacturing-erp-demo", w: 720, h: 1280, sec: 143, date: "2026-12-22", points: ["Bill of materials and work orders", "Material shortage with AI workflow reminder", "Production units and camera QR scan", "QC / PDI checklist with 17 check points", "Battery and motor serial tracking", "Actual cost per bike"] },
-    audience: ["EV assemblers", "CKD importers", "Battery pack makers"],
   },
 
   // CRM & AI
