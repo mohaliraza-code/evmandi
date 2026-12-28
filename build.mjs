@@ -253,7 +253,7 @@ function homePage() {
 
   return `${head({
     title: "EVMandi - Pakistan's No 1 EV Software Marketplace | eBike, Rickshaw, Car, Solar",
-    description: `EV business software for Pakistan: eBike showroom, installments, rental, EV car, e-rickshaw, solar CRM/ERP/POS, charging station, fleet, CRM, AI agent and more. ${software.length} solutions in one place. White-label available. Free demo.`,
+    description: `EV business software for Pakistan: EV manufacturing ERP, eBike showroom, installments, rental, EV car, e-rickshaw, solar CRM/ERP/POS, charging station, fleet, CRM, AI agent and more. ${software.length} solutions in one place. White-label available. Free demo.`,
     path: "/",
     root,
   })}
