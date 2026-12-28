@@ -53,14 +53,14 @@ export const news = [
 ];
 
 export const categories = [
-  { id: "ebike", name: "eBike", long: "eBike Manufacturing ERP & Showroom System", icon: "bike", blurb: "Manufacturing, showroom, installments, rental, dealership and PAVE." },
+  { id: "ebike", name: "eBike", long: "eBike & EV Software Suite", icon: "bike", blurb: "Manufacturing, showroom, installments, rental, dealership and PAVE." },
   { id: "crm", name: "CRM & AI Agent", long: "CRM & AI Agent for EV Business", icon: "bot", blurb: "Lead CRM and an AI agent that replies to customers on WhatsApp." },
-  { id: "car", name: "EV Car", long: "EV Car Showroom & Rental System", icon: "car", blurb: "Showroom and rental software for electric cars." },
-  { id: "solar", name: "Solar", long: "Solar CRM, ERP & POS", icon: "sun", blurb: "CRM, ERP, POS, installments and AMC for solar companies." },
-  { id: "service", name: "Service & Parts", long: "EV Workshop & Parts Management", icon: "wrench", blurb: "Workshops, battery warranty and spare parts." },
+  { id: "car", name: "EV Car", long: "EV Car Manufacturing, Showroom & Rental", icon: "car", blurb: "Assembly, showroom, rental and leasing software for electric cars." },
+  { id: "solar", name: "Solar", long: "Solar CRM, ERP & POS", icon: "sun", blurb: "Panel manufacturing, CRM, ERP, POS, installments and AMC for solar companies." },
+  { id: "service", name: "Service & Parts", long: "EV Workshop & Parts Management", icon: "wrench", blurb: "Battery manufacturing, workshops, battery warranty and spare parts." },
   { id: "rickshaw", name: "Rickshaw", long: "E-Rickshaw ERP & Fleet Management", icon: "rickshaw", blurb: "Software for e-rickshaw manufacturers and rickshaw rental fleets." },
-  { id: "charging", name: "Charging & Fleet", long: "Charging, Fleet & GPS Apps", icon: "zap", blurb: "Charging, swapping, fleets, taxis, GPS and driver apps." },
-  { id: "events", name: "Events", long: "EV Event Booking System", icon: "ticket", blurb: "Expos, test-drive days and EV event bookings." },
+  { id: "charging", name: "Charging & Fleet", long: "Charging, Fleet & GPS Apps", icon: "zap", blurb: "Charger manufacturing, charging, swapping, fleets, taxis, GPS and driver apps." },
+  { id: "events", name: "Events", long: "Expo & Exhibition Management", icon: "ticket", blurb: "Business expos, exhibition stalls, visitor leads and EV event bookings." },
 ];
 
 // Each item: slug is the page URL (keyword-rich), cat links to categories[].id.
@@ -69,10 +69,12 @@ export const software = [
   // A - eBike
   {
     slug: "ev-manufacturing-software-pakistan", cat: "ebike", icon: "factory", tag: "Manufacturing",
+    // featured: wide highlighted card on the home page, with these words as chips.
+    featured: ["CKD / SKD", "BOM", "Work Orders", "QC", "Serial Traceability", "Dealer Dispatch"],
     name: "EV Manufacturing ERP", seoTitle: "EV Manufacturing Software - CKD / Assembly",
-    short: "CKD kits, bill of materials, assembly line output and serial-level quality checks.",
+    short: "CKD / SKD kits, bill of materials, work orders, quality checks and serial-level traceability, up to dealer dispatch.",
     problem: "Local EV assembly runs on imported CKD kits with hundreds of parts. Without a BOM and serial tracking, shortages stop the line and quality issues can't be traced back.",
-    features: ["Bill of materials per model and variant", "CKD / SKD kit receiving and part shortages", "Assembly work orders and daily output", "Chassis, motor and battery serial mapping", "QC checklist and rejection reasons", "Production cost per unit report"],
+    features: ["Bill of materials per model and variant", "CKD / SKD kit receiving and part shortages", "Assembly work orders and daily output", "Chassis, motor and battery serial mapping", "QC checklist and rejection reasons", "Production cost per unit report", "Unit history by chassis number", "Dealer dispatch with chassis list", "Finished bike stock, ready to send"],
     video: { file: "ev-manufacturing-erp-demo", w: 720, h: 1280, sec: 143, date: "2026-12-22", points: ["Bill of materials and work orders", "Material shortage with AI workflow reminder", "Production units and camera QR scan", "QC / PDI checklist with 17 check points", "Battery and motor serial tracking", "Actual cost per bike"] },
     audience: ["EV assemblers", "CKD importers", "Battery pack makers"],
   },
@@ -126,7 +128,7 @@ export const software = [
   {
     slug: "ev-dealership-management-software", cat: "ebike", icon: "users", tag: "Dealers",
     name: "EV Dealer Management System (DMS)", seoTitle: "EV Dealership Management Software in Pakistan",
-    short: "Dealer network, stock allocation, targets and dealer ledgers for EV brands and distributors.",
+    short: "For EV brands and distributors: dealer network, stock allocation and dealer ledgers.",
     problem: "EV brands selling through dealers across cities lose visibility the moment stock leaves the warehouse. Targets, credit limits and dealer payments end up scattered in calls and chats.",
     features: ["Dealer records", "Credit limits", "Online dealer orders", "One-click approval", "Dispatch and gate pass", "Chassis, motor and battery tracking", "Dealer-wise stock", "AI Workflow reminders", "WhatsApp messages", "Targets and incentives", "Dealer ledger with Double Entry", "Dealer portal"],
     modules: [
@@ -247,6 +249,14 @@ export const software = [
 
   // B - Car
   {
+    slug: "ev-car-manufacturing-software", cat: "car", icon: "factory", tag: "Manufacturing",
+    name: "EV Car Manufacturing ERP", seoTitle: "EV Car Manufacturing Software - Assembly Plant ERP",
+    short: "Body, battery and motor kits, assembly stations, inspection and VIN records for electric car assembly plants.",
+    problem: "A car assembly plant handles thousands of parts for every vehicle. When kits, stations and inspection sheets live in separate files, one missing part holds up the line and nobody can say which battery went into which car.",
+    features: ["Bill of materials per model and variant", "CKD kit receiving with shortage list", "Station-wise assembly progress", "VIN, motor and battery pack record", "Pre-delivery inspection checklist", "Cost per car and plant output report"],
+    audience: ["EV car assemblers", "CKD importers", "Electric van and pickup makers"],
+  },
+  {
     slug: "ev-car-showroom-software", cat: "car", icon: "car", tag: "Showroom",
     name: "EV Car Showroom Software", seoTitle: "EV Car Showroom Software in Pakistan",
     short: "Leads, bayana, VIN stock, installments, file transfer, battery warranty and accounts for EV car showrooms.",
@@ -339,6 +349,14 @@ export const software = [
   },
 
   // C - Solar
+  {
+    slug: "solar-panel-manufacturing-software", cat: "solar", icon: "factory", tag: "Manufacturing",
+    name: "Solar Manufacturing ERP", seoTitle: "Solar Panel Manufacturing Software - Assembly ERP",
+    short: "Cells, glass and frames, production batches, flash test results and serial numbers for solar panel makers.",
+    problem: "In a solar panel factory, a small mix-up in cells or a missed test shows up months later as a warranty claim. Without batch and serial records, you cannot trace the panel back to its material or its shift.",
+    features: ["Bill of materials per panel wattage", "Cell, glass, EVA and frame stock", "Production batches by line and shift", "Flash test result saved per panel", "Serial number labels and warranty record", "Rejection, wastage and cost per watt report"],
+    audience: ["Solar panel assemblers", "Mounting structure makers", "Inverter and battery assemblers"],
+  },
   {
     slug: "solar-crm-software-pakistan", cat: "solar", icon: "sun", tag: "CRM",
     name: "Solar CRM Software", seoTitle: "Solar CRM Software in Pakistan",
@@ -466,6 +484,14 @@ export const software = [
 
   // D - Service / Parts
   {
+    slug: "battery-manufacturing-software", cat: "service", icon: "factory", tag: "Manufacturing",
+    name: "Battery Manufacturing ERP", seoTitle: "Battery Manufacturing Software - Lithium Pack Assembly ERP",
+    short: "Cell grading, pack assembly, BMS pairing, testing and serial numbers for lithium battery pack makers.",
+    problem: "A battery pack is only as good as its weakest cell. When grading sheets and test results are kept on paper, weak packs reach customers and every warranty claim becomes an argument.",
+    features: ["Cell stock with grade and supplier batch", "Bill of materials per pack (48V, 60V, 72V)", "Pack assembly work orders", "BMS and cell batch linked to every pack", "Charge, discharge and capacity test record", "Pack serial number with warranty start date"],
+    audience: ["Lithium battery pack makers", "eBike and rickshaw battery assemblers", "Solar battery assemblers"],
+  },
+  {
     slug: "ev-workshop-software", cat: "service", icon: "wrench", tag: "Workshop",
     name: "EV Workshop Management System", seoTitle: "EV Workshop Software - EV Service Center Software",
     short: "Job cards, service history, parts used and mechanic performance for EV service centres.",
@@ -509,6 +535,14 @@ export const software = [
   },
 
   // F - Charging / Fleet / App
+  {
+    slug: "ev-charger-manufacturing-software", cat: "charging", icon: "factory", tag: "Manufacturing",
+    name: "EV Charger Manufacturing ERP", seoTitle: "EV Charger Manufacturing Software - Production ERP",
+    short: "Parts, assembly, safety testing, serial numbers and dispatch for EV charger and swap cabinet makers.",
+    problem: "Every charger that leaves your factory carries your name on a high-voltage product. If test results and serial numbers are not saved, one field complaint can put a whole batch in doubt.",
+    features: ["Bill of materials per charger model", "Power module and parts stock", "Assembly work orders and daily output", "Safety and load test record per unit", "Serial number and firmware version", "Dispatch, installation site and warranty record"],
+    audience: ["EV charger makers", "Battery swap cabinet makers", "Electrical panel makers"],
+  },
   {
     slug: "ev-charging-station-software", cat: "charging", icon: "zap", tag: "Charging",
     name: "EV Charging Station Software", seoTitle: "EV Charging Station Software in Pakistan",
@@ -561,12 +595,43 @@ export const software = [
 
   // G - Events
   {
-    slug: "ev-events-booking-software", cat: "events", icon: "ticket", tag: "Events",
-    name: "EV Event Booking System", seoTitle: "EV Events Booking Software",
-    short: "Registrations, tickets, exhibitor stalls and test-drive slots for EV expos and events.",
-    problem: "EV expos and test-drive days need registrations, stall bookings and check-ins. Google Forms and spreadsheets fall apart on event day.",
-    features: ["Event page with online registration", "Paid and free tickets with QR codes", "Exhibitor stall booking", "Test-drive slot scheduling", "QR check-in on event day", "Attendee and lead export for exhibitors"],
-    audience: ["Event organisers", "EV brands", "Associations & expos"],
+    slug: "ev-events-booking-software", cat: "events", icon: "ticket", tag: "Exhibition",
+    name: "Expo & Event Management Software", seoTitle: "Expo & Exhibition Management Software in Pakistan",
+    short: "Stall leads, visitor queries and feedback on your mobile or tab, plus registration and stall booking for business expos and EV events.",
+    problem: "Companies spend lakhs on an exhibition stall, and then the stall team writes client queries and phone numbers on paper. Pages get lost, digits are misread, and by the time the expo ends nobody knows who to call first.",
+    features: ["Visitor lead capture", "Client queries", "Feedback form", "Hot, warm and cold leads", "Follow-up list", "Stall team report", "Exhibition ROI report", "Online registration", "QR tickets and check-in", "Exhibitor stall booking", "Test-drive slots", "Lead export"],
+    modules: [
+      "Save name, phone number, city and company on a mobile or tab while the visitor is still at your stall.",
+      "Note the product, quantity and price each client asked about, in their own words.",
+      "Ask visitors what they liked and what stopped them from buying, and keep every answer.",
+      "Mark serious buyers on the spot, so your team knows who to call first.",
+      "Every lead gets a date and a person responsible for the next call.",
+      "See how many visitors each team member met, day by day.",
+      "Put stall cost next to the leads and sales it brought, and see what the expo really earned.",
+      "For organisers: an event page where visitors register before they arrive.",
+      "Paid or free tickets with a QR code, scanned at the gate on event day.",
+      "For organisers: stall numbers, bookings and payments of every exhibitor in one list.",
+      "Visitors pick a time for their test drive, so there is no queue and no confusion.",
+      "Download all leads in Excel, ready for your sales team or CRM.",
+    ],
+    story: {
+      title: "Three days, one stall, and a register full of phone numbers",
+      note: "An example story to show how the software is used. It is not a client case study.",
+      parts: [
+        "Picture a brand like E Metro Mobility at a business exhibition in Lahore. Lakhs have gone into the stall: the space, the branding, the bikes on display, the team's travel. From the first morning the stall is packed. A dealer from Multan wants 40 bikes. A school owner asks about scooters for the staff. A family wants to know about installments.",
+        "On many stalls, the team writes all of this on paper. A name here, a phone number there, a few words in the margin. After three days there is a thick register, and then the real problem starts. One number has a digit missing. One page is gone. The dealer from Multan is somewhere in there, but nobody remembers which page.",
+        "Now picture the same stall with EV Mandi's exhibition software open on a tab. The dealer from Multan is saved in a few taps: name, number, 40 bikes, call on Monday. The school owner's query and the family's feedback go in the same way. Nothing depends on anyone's handwriting or memory.",
+        "On Monday the sales team does not open a register. They open a list, with the serious buyers on top. That is where the return on an exhibition comes from: not from how many people stopped at the stall, but from how many got a call back.",
+      ],
+      end: "Your next business display stall can work the same way.",
+    },
+    faqs: [
+      ["Can my stall team use it on a mobile or tab?", "Yes. Your team opens it on any mobile, tab or laptop and saves each visitor's details, query and feedback at the stall."],
+      ["Is it for exhibitors or for event organisers?", "Both. Exhibitors use it to save leads and follow up after the expo. Organisers use it for registration, stall booking, tickets and check-in."],
+      ["How does it help with the ROI of an exhibition?", "It keeps the stall cost, the leads and the sales that came from them in one report, so you can see what the exhibition earned and which leads still need a call."],
+      ["Does it work for exhibitions outside the EV industry?", "Yes. Any company that takes a stall at a trade show, business expo or industrial exhibition can use it."],
+    ],
+    audience: ["Companies with an expo stall", "Exhibition and event organisers", "EV and solar brands", "Trade associations and chambers"],
   },
 ];
 
@@ -620,9 +685,9 @@ export const screens = {
     rows: [["DHA Phase 6 · C2", "LEB-4412", "18.4", "Rs 1,290", "Charging"], ["Gulberg · C1", "ICT-0921", "32.0", "Rs 2,240", "Paid"], ["Swap · Bay 4", "Rider 118", "Swap", "Rs 350", "Paid"], ["Motorway · C3", "LEC-7730", "41.6", "Rs 2,910", "Due"]],
   },
   events: {
-    kpis: [["Registrations", "1,240"], ["Exhibitors", "38"], ["Test Drives", "210"]],
-    cols: ["Attendee", "Ticket", "Slot", "Amount", "Status"],
-    rows: [["Imran Butt", "VIP", "Day 1 · 11:00", "Rs 5,000", "Paid"], ["Green Motors", "Stall B12", "Both days", "Rs 150,000", "Paid"], ["Maryam Ali", "Visitor", "Day 2 · 15:30", "Free", "Booked"], ["Zain Ahmed", "Test drive", "Day 1 · 14:00", "Free", "Due"]],
+    kpis: [["Stall Leads", "312"], ["Hot Leads", "47"], ["Follow-ups Due", "19"]],
+    cols: ["Visitor", "Query", "City", "Follow-up", "Status"],
+    rows: [["Imran Butt", "40 bikes, dealer price", "Multan", "Mon 11:00", "Due"], ["City School", "Staff scooters", "Lahore", "Tue 10:30", "Quoted"], ["Maryam Ali", "Installment plan", "Lahore", "Tue 15:00", "Booked"], ["Zain Ahmed", "Test drive", "Sialkot", "Wed 12:00", "Done"]],
   },
 };
 

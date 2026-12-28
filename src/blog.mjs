@@ -4,6 +4,8 @@
 // Keep the slug of a post once it is published: Google ranks it by that URL.
 
 const S = {
+  petrol: "https://petrol.com.pk/petrol-price-on/26-december-2026",
+  units: "https://www.powerpost.pk/tariffs",
   licences: "https://minutemirror.com.pk/electric-vehicle-licences-go-125-673075/",
   pave2: "https://www.techjuice.pk/govt-approves-rs-9-billion-subsidy-for-e-bikes-under-pave-phase-2/",
   pave100: "https://propakistani.pk/2026/01/22/govt-to-give-rs-100-billion-subsidy-on-electric-vehicles-till-2030/",
@@ -12,6 +14,72 @@ const S = {
 };
 
 export const posts = [
+  {
+    slug: "petrol-bike-vs-electric-bike-monthly-cost-pakistan",
+    title: "Petrol Bike vs Electric Bike: The Real Monthly Cost in Pakistan",
+    description: "Units, tariff and petrol, worked out step by step: what a petrol bike and an electric bike cost to run for one month in Pakistan.",
+    date: "2026-12-28", tag: "Savings", cat: "ebike", read: 4,
+    related: ["ebike-showroom-software-pakistan", "ev-bike-installment-software", "ev-manufacturing-software-pakistan"],
+    body: [
+      ["p", "Everyone says an electric bike is cheaper to run. Few people sit down and check by how much. The maths takes two minutes, and you only need numbers you already have: your daily travel, your bike's average and your electricity bill."],
+      ["h2", "Step 1: what petrol costs you"],
+      ["p", "Take a rider who covers 40 km a day, 26 days a month. That is 1,040 km. A petrol bike that gives 45 km per litre burns about 23 litres. With [petrol at Rs 305 per litre](" + S.petrol + ") on 26 December 2026, the month costs about Rs 7,050."],
+      ["h2", "Step 2: what charging costs you"],
+      ["p", "Now take an e-bike that uses 2.5 units for a full charge and runs 80 km on it. For 1,040 km it needs 13 charges, or 32.5 units."],
+      ["p", "What is a unit worth? Domestic [base rates run from about Rs 33 to Rs 47 per unit](" + S.units + ") above 200 units a month, before adjustments and taxes. With those added we used Rs 55 as an example. The month's charging then costs about Rs 1,790."],
+      ["h2", "Step 3: the difference"],
+      ["p", "Rs 7,050 minus Rs 1,790 leaves about Rs 5,260 a month, or roughly Rs 63,000 a year. Your own figure will be different, because your travel and your bill are different."],
+      ["tip", "Put in your own numbers with the free [eBike Charging Savings Calculator](../../tools/ebike-charging-savings-calculator/)."],
+      ["h2", "What this does not include"],
+      ["ul", ["Battery replacement, the biggest future cost of an e-bike. Ask for the price and the warranty before you buy", "Oil changes and engine work on a petrol bike", "The purchase price or the installment markup", "Range that drops with weight, speed, hot weather and battery age"]],
+      ["h2", "If you run a showroom"],
+      ["p", "Do this sum in front of the customer, with the customer's own daily travel. A saving in rupees that they worked out themselves is easier to trust than any claim on a banner. If they then ask about qist, the [installment calculator](../../tools/ebike-installment-emi-calculator/) gives the 6, 12 and 24 month plan."],
+    ],
+  },
+  {
+    slug: "ev-buying-checklist-pakistan",
+    title: "EV Buyer Checklist: 3 Things to Check Before You Buy in Pakistan",
+    description: "Before you buy an electric bike, rickshaw or car in Pakistan, check three things: the warranty, your charging setup and the service network.",
+    date: "2026-12-28", tag: "Buyer Guide", cat: "service", read: 5,
+    related: ["battery-warranty-software", "ev-workshop-software", "ebike-showroom-software-pakistan"],
+    body: [
+      ["p", "Most buyers compare colour, speed and price. The questions that decide whether you are still happy after a year are less exciting: who pays if the battery fails, where will you charge, and who will repair it."],
+      ["h2", "1. Warranty: read the battery line first"],
+      ["p", "The battery is the most expensive part of most electric bikes, so its warranty matters more than the warranty on the rest of the vehicle. Ask for it in writing."],
+      ["ul", ["How many months, or how many kilometres, is the battery covered?", "Is it a replacement, a repair, or a part payment?", "Does it cover loss of range, or only a dead battery?", "Are the battery, motor and chassis numbers written on your invoice?", "What cancels the warranty: another charger, water, an outside repair?"]],
+      ["tip", "Match the serial number on the battery with the number on the invoice before you leave the showroom. Most warranty arguments start there."],
+      ["h2", "2. Charging: check your home before the vehicle"],
+      ["ul", ["Is there a safe socket where you park, away from rain?", "Is the wiring and earthing good enough? Ask an electrician if you are not sure", "Can the battery be taken out and charged upstairs if you live in a flat?", "How long does a full charge take, and does that fit your day?", "Where will you charge when load-shedding hits your usual time?"]],
+      ["p", "If you have solar at home, daytime charging can use your spare units. The [Solar + EV Load Calculator](../../tools/solar-ev-load-calculator/) shows how many kilometres that gives you. For the grid cost, use the [charging savings calculator](../../tools/ebike-charging-savings-calculator/)."],
+      ["h2", "3. Service network: who will fix it?"],
+      ["ul", ["Is there a service point in your city, not just a sales point?", "Are controllers, chargers, tyres and brake parts in stock today?", "How long does a normal repair take?", "Can you speak to someone who bought the same model six months ago?"]],
+      ["p", "A slightly dearer bike with a workshop near your home is often the better deal than a cheap one with nobody to call."],
+      ["h2", "Before you pay"],
+      ["ul", ["Take a test ride with the load you normally carry", "Get the invoice, warranty card and registration papers together", "If you are buying on qist, see the total amount and not only the monthly one. The [installment calculator](../../tools/ebike-installment-emi-calculator/) shows both"]],
+    ],
+  },
+  {
+    slug: "solar-ev-charging-home-range-pakistan",
+    title: "How Many Kilometres Can Your Home Solar Give an EV Every Day?",
+    description: "How to turn spare solar units into daily EV range in Pakistan, with a worked example for an e-bike, an e-rickshaw and an electric car.",
+    date: "2026-12-28", tag: "Solar + EV", cat: "solar", read: 4,
+    related: ["solar-crm-software-pakistan", "solar-panel-manufacturing-software", "ev-charging-station-software"],
+    body: [
+      ["p", "Many homes with solar make more units at noon than they can use. An electric vehicle is one of the simplest ways to use those spare units. So how far can they take you?"],
+      ["h2", "Step 1: find your spare units"],
+      ["p", "Take a 5 kW system with 4.5 good sun hours. After losses from heat, dust and the inverter, count about 80% of that: 5 x 4.5 x 0.8 = 18 units a day. If the home uses 12 units a day, 6 are left."],
+      ["h2", "Step 2: turn units into kilometres"],
+      ["ul", ["eBike or scooter, about 3.2 units per 100 km: close to 190 km", "E-rickshaw or loader, about 8 units per 100 km: 75 km", "Electric car, about 16 units per 100 km: around 37 km"]],
+      ["p", "These are typical figures, not promises. Load, speed, heat and driving style all change them."],
+      ["h2", "Step 3: compare with your commute"],
+      ["p", "A 40 km commute on an e-bike needs about 1.3 units, so this home has far more than enough. The same commute in an electric car needs about 6.4 units, slightly more than the 6 units left. A small addition to the system, or one lighter day at home, closes the gap."],
+      ["tip", "Try it with your own system size and travel: [Solar + EV Load Calculator](../../tools/solar-ev-load-calculator/)."],
+      ["h2", "Timing matters"],
+      ["p", "Solar units are free only while the sun is producing them. If the vehicle is at work all day and charges at night, the units come from your battery or the grid. An e-bike with a removable battery makes this easy: keep a charger where the sun hours are, at home or at the shop."],
+      ["h2", "For solar companies"],
+      ["p", "Ask every customer one more question during the survey: do you plan to buy an electric bike or car? The answer changes the system size, and it is better to size it once than to go back later."],
+    ],
+  },
   {
     // Old URL already indexed by Google: keep it exactly like this.
     slug: "ev-software-manufacturers-showrooms-dealers-pakistan",
