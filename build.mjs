@@ -7,10 +7,12 @@ import { site, categories, software, clients, news, screens, caseStudies, photos
 import { icon, whatsappSvg } from "./src/icons.mjs";
 import { strings, T, en } from "./src/i18n.mjs";
 import { posts } from "./src/blog.mjs";
+import { tools, toolLinks, toolStrings } from "./src/tools.mjs";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+Object.assign(strings, toolStrings);
 // Cache-busting: browsers keep CSS/JS for a week (.htaccess), so every change gets a new ?v=.
-const VER = createHash("md5").update(readFileSync("public/assets/styles.css")).update(readFileSync("public/assets/main.js")).update(JSON.stringify(strings)).digest("hex").slice(0, 8);
+const VER = createHash("md5").update(readFileSync("public/assets/styles.css")).update(readFileSync("public/assets/main.js")).update(readFileSync("public/assets/tools.js")).update(JSON.stringify(strings)).digest("hex").slice(0, 8);
 
 const OUT = "public";
 const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
@@ -89,9 +91,11 @@ function nav(root) {
 }
 
 function footer(root) {
-  const cols = categories.map((c) => {
+  const siteLinks = `<h4>EVMandi</h4><a href="${root}#software">${T("nav.software")}</a><a href="${root}blog/">${T("nav.blog")}</a><a href="${root}tools/">${T("tools.nav")}</a><a href="${root}#news">${T("nav.news")}</a><a href="${root}#white-label">${T("nav.whitelabel")}</a><a href="${root}login/">${T("nav.login")}</a>`;
+  // The site links share the last (short) category column so the footer keeps even rows.
+  const cols = categories.map((c, i) => {
     const items = software.filter((s) => s.cat === c.id);
-    return `<div><h4>${T("cat." + c.id)}</h4>${items.map((s) => `<a href="${root}${s.slug}/">${esc(s.name.replace(/ Software$/, ""))}</a>`).join("")}</div>`;
+    return `<div><h4>${T("cat." + c.id)}</h4>${items.map((s) => `<a href="${root}${s.slug}/">${esc(s.name.replace(/ Software$/, ""))}</a>`).join("")}${i === categories.length - 1 ? siteLinks : ""}</div>`;
   }).join("");
   return `<footer class="footer">
   <div class="wrap">
@@ -102,7 +106,7 @@ function footer(root) {
         <p class="muted">${T("foot.sub")}</p>
         <a class="btn btn-primary btn-sm" href="${wa("Hello, I want a demo of EVMandi software.")}" target="_blank" rel="noopener">${whatsappSvg(16)} ${T("foot.chat")}</a>
       </div>
-      <div class="footer-cols">${cols}<div><h4>EVMandi</h4><a href="${root}#software">${T("nav.software")}</a><a href="${root}blog/">${T("nav.blog")}</a><a href="${root}#news">${T("nav.news")}</a><a href="${root}#white-label">${T("nav.whitelabel")}</a><a href="${root}login/">${T("nav.login")}</a></div></div>
+      <div class="footer-cols">${cols}</div>
     </div>
     <div class="footer-bottom">
       <span>© ${year} EVMandi. ${T("foot.made")}</span>
@@ -118,15 +122,18 @@ function footer(root) {
 }
 
 function card(s, root) {
-  return `<a class="card" href="${root}${s.slug}/" data-cat="${s.cat}" data-search="${esc([s.name, s.seoTitle, s.short, s.tag, catById[s.cat].name, s.problem, ...(s.audience || [])].join(" ").toLowerCase())}">
+  const top = s.featured && !root; // wide highlight, home page only
+  return `<a class="card${top ? " card-top1" : ""}" href="${root}${s.slug}/" data-cat="${s.cat}" data-search="${esc([s.name, s.seoTitle, s.short, s.tag, catById[s.cat].name, s.problem, ...(s.audience || [])].join(" ").toLowerCase())}">
   <div class="card-top">
     <span class="card-ico">${icon(s.icon, 22)}</span>
-    <span class="chip">${esc(s.tag)}</span>
+    <span class="chip">${top ? T("card.top") : esc(s.tag)}</span>
   </div>
   <h3>${esc(s.name)}</h3>
   <p>${esc(s.short)}</p>
+  ${top ? `<div class="card-tags">${s.featured.map((f) => `<span>${esc(f)}</span>`).join("")}</div>` : ""}
   <div class="card-foot">
     <span class="card-link">${T("card.view")} ${icon("arrow", 16)}</span>
+    ${s.video ? `<span class="card-video">${icon("play", 13)} ${T("video.badge")}</span>` : ""}
   </div>
 </a>`;
 }
@@ -246,7 +253,7 @@ function homePage() {
 
   return `${head({
     title: "EVMandi - Pakistan's No 1 EV Software Marketplace | eBike, Rickshaw, Car, Solar",
-    description: `EV business software for Pakistan: eBike showroom, installments, rental, EV car, e-rickshaw, solar CRM/ERP/POS, charging station, fleet and more. ${software.length} solutions in one place. White-label available. Free demo.`,
+    description: `EV business software for Pakistan: EV manufacturing ERP, eBike showroom, installments, rental, EV car, e-rickshaw, solar CRM/ERP/POS, charging station, fleet, CRM, AI agent and more. ${software.length} solutions in one place. White-label available. Free demo.`,
     path: "/",
     root,
   })}
@@ -280,6 +287,7 @@ ${nav(root)}
       <a href="#rickshaw" data-jump="rickshaw"><span>${icon("rickshaw", 22)}</span><b>${T("veh.3")}</b><small>${T("veh.3s")}</small></a>
       <a href="#car" data-jump="car"><span>${icon("car", 22)}</span><b>${T("veh.4")}</b><small>${T("veh.4s")}</small></a>
       <a href="#solar" data-jump="solar"><span>${icon("sun", 22)}</span><b>${T("veh.s")}</b><small>${T("veh.ss")}</small></a>
+      <a href="#crm" data-jump="crm"><span>${icon("bot", 22)}</span><b>${T("veh.ai")}</b><small>${T("veh.ais")}</small></a>
     </div>
   </div>
 </section>
@@ -300,6 +308,10 @@ ${pulseStrip()}
     </div>
     <div class="groups" id="grid">${groups}</div>
     <p class="empty" hidden>${T("mk.empty")} <a href="#white-label">${T("mk.ask")}</a></p>
+    <div class="tools-strip" id="tools">
+      <div class="tools-head"><div><span class="eyebrow">${T("tools.eyebrow")}</span><h3>${T("tools.h")}</h3></div><a class="btn btn-ghost-dark btn-sm" href="tools/">${T("tools.all")} ${icon("arrow", 16)}</a></div>
+      <div class="tools-grid">${tools.map((x) => toolCard(x, root)).join("")}</div>
+    </div>
   </div>
 </section>
 
@@ -386,10 +398,25 @@ ${pulseStrip()}
 ${footer(root)}`;
 }
 
+function demoShot(s) {
+  const src = `../assets/img/demo-${s.demo}`;
+  return `<a class="demo-shot reveal" href="../demo/${s.demo}/" target="_blank" rel="noopener" aria-label="Open the ${esc(s.name)} live demo">
+    <img class="demo-desk" src="${src}.webp" alt="${esc(s.name)} dashboard with sample data" loading="lazy" decoding="async" width="1440" height="900">
+    <img class="demo-phone" src="${src}-phone.webp" alt="${esc(s.name)} on a phone" loading="lazy" decoding="async" width="390" height="800">
+  </a>`;
+}
+
+function demoBand(s) {
+  return `<div class="demo-band reveal">
+    <div><h3>${T("demo.h")}</h3><p>${T({ "solar-erp": "demo.erp", "solar-installment": "demo.inst", "solar-amc": "demo.amc", "ebike-dms": "demo.dms", "pave-scheme": "demo.pave", "ev-crm": "demo.evcrm", "ai-agent": "demo.agent", "ev-car-showroom": "demo.evcar", "ev-car-rental": "demo.evrent", "ev-car-leasing": "demo.evlease", "ev-expo": "demo.evexpo", "ebike-installment": "demo.inst" }[s.demo] || "demo.p")}</p></div>
+    <a class="btn btn-primary btn-lg" href="../demo/${s.demo}/" target="_blank" rel="noopener">${T("demo.btn")} ${icon("arrow", 18)}</a>
+  </div>`;
+}
+
 function screenshot(s) {
   const d = screens[s.cat];
   const pill = (v) => {
-    const k = /paid|done|approved|installed|booked/i.test(v) ? "ok" : /overdue/i.test(v) ? "bad" : /due|survey|charging/i.test(v) ? "warn" : "idle";
+    const k = /paid|done|approved|installed|booked/i.test(v) ? "ok" : /overdue/i.test(v) ? "bad" : /due|survey|charging|quoted/i.test(v) ? "warn" : "idle";
     return `<span class="pill ${k}">${esc(v)}</span>`;
   };
   const nav = ["Dashboard", ...s.features.slice(0, 4).map((f) => f.split(/[:,(]| with | and /)[0].trim().slice(0, 26)), "Reports", "Settings"];
@@ -417,12 +444,24 @@ function screenshot(s) {
 
 function videoBlock(s, demoMsg) {
   if (s.video) {
-    return `<div class="video reveal">
-      <button class="video-facade" type="button" data-yt="${esc(s.video)}" aria-label="Play ${esc(s.name)} demo video">
-        <img src="https://i.ytimg.com/vi/${esc(s.video)}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
-        <span class="video-play">${icon("play", 34)}</span>
-        <span class="video-label">${T("video.h")}</span>
-      </button>
+    const v = s.video;
+    const src = `../assets/video/${v.file}`;
+    const time = `${Math.floor(v.sec / 60)}:${String(v.sec % 60).padStart(2, "0")}`;
+    return `<div class="video ${v.h > v.w ? "is-tall" : "is-wide"} reveal" id="video">
+      <div class="video-frame" style="aspect-ratio:${v.w} / ${v.h}">
+        <button class="video-facade" type="button" data-src="${src}.mp4" aria-label="Play ${esc(s.name)} demo video">
+          <img src="${src}.webp" alt="" loading="lazy" decoding="async" width="${v.w}" height="${v.h}">
+          <span class="video-play">${icon("play", 30)}</span>
+          <span class="video-time">${time}</span>
+        </button>
+      </div>
+      <div class="video-info">
+        <h3>${T("video.h")}</h3>
+        <p class="video-in">${T("video.in")}</p>
+        <ul>${v.points.map((p) => `<li>${icon("check", 16)} <span>${esc(p)}</span></li>`).join("")}</ul>
+        <a class="btn btn-primary" href="${wa(demoMsg)}" target="_blank" rel="noopener">${whatsappSvg(16)} ${T("sw.demo")}</a>
+        <small>${T("video.note")}</small>
+      </div>
     </div>`;
   }
   return `<div class="video-soon reveal">
@@ -592,6 +631,7 @@ function softwarePage(s) {
   const related = software.filter((x) => x.cat === s.cat && x.slug !== s.slug).concat(software.filter((x) => x.cat !== s.cat)).slice(0, 3);
   const demoMsg = `Hello, I want a demo of ${s.name}.\n${site.url}/${s.slug}/`;
   const faqs = [
+    ...(s.faqs || []),
     [`How much does ${s.name} cost?`, "Pricing depends on the number of users, branches and features you need. Plans are in PKR, as a monthly subscription or a one-time licence. Book a free demo and we will share an exact quote."],
     ["Can I see it before I buy?", `Yes. We give a free live demo of ${s.name} using your own products, prices and workflow, on WhatsApp video or in person.`],
     ["Does it work on mobile phones?", "Yes. It runs in the cloud, so you and your staff can use it on any phone, tablet or laptop with internet."],
@@ -609,6 +649,16 @@ function softwarePage(s) {
     url: `${site.url}/${s.slug}/`,
     areaServed: "PK",
     offers: { "@type": "Offer", priceCurrency: "PKR", availability: "https://schema.org/InStock" },
+  };
+  const videoLd = s.video && {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: `${s.name} demo`,
+    description: `${s.name} demo: ${s.video.points.join(", ")}.`,
+    thumbnailUrl: `${site.url}/assets/video/${s.video.file}.webp`,
+    contentUrl: `${site.url}/assets/video/${s.video.file}.mp4`,
+    uploadDate: s.video.date,
+    duration: `PT${Math.floor(s.video.sec / 60)}M${s.video.sec % 60}S`,
   };
   const breadcrumb = {
     "@context": "https://schema.org",
@@ -639,7 +689,9 @@ ${nav(root)}
       <p class="lead">${esc(s.short)}</p>
       <div class="hero-actions">
         <a class="btn btn-primary btn-lg" href="${wa(demoMsg)}" target="_blank" rel="noopener">${whatsappSvg(18)} ${T("sw.demo")}</a>
-        <a class="btn btn-glass btn-lg" href="#features">${T("sw.see")} ${icon("arrow", 18)}</a>
+        ${s.demo
+          ? `<a class="btn btn-glass btn-lg" href="${root}demo/${s.demo}/" target="_blank" rel="noopener">${T("demo.btn")} ${icon("arrow", 18)}</a>`
+          : `<a class="btn btn-glass btn-lg" href="#features">${T("sw.see")} ${icon("arrow", 18)}</a>`}
       </div>
       <ul class="hero-trust">
         <li>${icon("check", 14)} ${T("sw.t1")}</li>
@@ -669,6 +721,7 @@ ${nav(root)}
       <span class="eyebrow">${T("sw.problem")}</span>
       <h2>${T("sw.why")}</h2>
       <p class="big">${esc(s.problem)}</p>
+      ${toolMentions(s)}
     </div>
     <div class="who reveal">
       <h3>${T("sw.who")}</h3>
@@ -678,7 +731,17 @@ ${nav(root)}
   </div>
 </section>
 
-<section class="section" id="screens">
+${s.story ? `<section class="section section-alt" id="story">
+  <div class="wrap story">
+    <div class="story-head"><span class="eyebrow">${T("story.eyebrow")}</span><h2>${esc(s.story.title)}</h2></div>
+    <div class="story-body">${s.story.parts.map((x) => `<p>${esc(x)}</p>`).join("")}<p class="story-end">${esc(s.story.end)}</p>
+      <a class="btn btn-primary" href="${wa(demoMsg)}" target="_blank" rel="noopener">${whatsappSvg(16)} ${T("sw.demo")}</a>
+      <small>${esc(s.story.note)}</small>
+    </div>
+  </div>
+</section>
+
+` : ""}<section class="section" id="screens">
   <div class="wrap">
     <div class="sec-head">
       <span class="eyebrow">${T("shot.eyebrow")}</span>
@@ -687,8 +750,9 @@ ${nav(root)}
     </div>
     <div class="shot-stage">
       <img class="shot-photo" style="object-position:${photos[s.cat].pos}" src="${root}assets/img/${s.cat}.webp" alt="${esc(photos[s.cat].alt)}" loading="lazy" decoding="async" width="1200" height="800">
-      ${screenshot(s)}
+      ${s.demo ? demoShot(s) : screenshot(s)}
     </div>
+    ${s.demo ? demoBand(s) : ""}
     ${videoBlock(s, demoMsg)}
   </div>
 </section>
@@ -699,7 +763,7 @@ ${nav(root)}
       <span class="eyebrow">${T("sw.features")}</span>
       <h2>${T("sw.featuresh")}</h2>
     </div>
-    <div class="feat-grid">${s.features.map((f, i) => `<div class="feat reveal"><span class="feat-n">${String(i + 1).padStart(2, "0")}</span>${icon("check", 18)}<p>${esc(f)}</p></div>`).join("")}</div>
+    <div class="feat-grid">${s.features.map((f, i) => `<div class="feat reveal"><span class="feat-n">${String(i + 1).padStart(2, "0")}</span>${icon("check", 18)}${s.modules ? `<h3>${esc(f)}</h3><p class="feat-d">${esc(s.modules[i])}</p>` : `<p>${esc(f)}</p>`}</div>`).join("")}</div>
   </div>
 </section>
 
@@ -742,8 +806,98 @@ ${nav(root)}
 </section>
 </main>
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
-<script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>
+<script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>${videoLd ? `
+<script type="application/ld+json">${JSON.stringify(videoLd)}</script>` : ""}
 <script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) })}</script>
+${footer(root)}`;
+}
+
+// Free tools and blog guides that fit this software, linked from its description.
+function toolMentions(s) {
+  const links = (toolLinks[s.slug] || []).map(([kind, text]) => {
+    const t = tools.find((x) => x.kind === kind);
+    const [a, b] = text.split("{tool}");
+    return `<p>${icon(t.icon, 20)}<span>${esc(a)}<a href="../tools/${t.slug}/">${esc(t.name[0])}</a>${esc(b)}</span></p>`;
+  });
+  const guides = posts.filter((p) => p.related.includes(s.slug)).slice(0, 2);
+  if (guides.length) links.push(`<p>${icon("clipboard", 20)}<span>${T("tools.guides")}: ${guides.map((p) => `<a href="../blog/${p.slug}/">${esc(p.title)}</a>`).join(" · ")}</span></p>`);
+  return links.length ? `<div class="mentions">${links.join("")}</div>` : "";
+}
+function toolCard(t, root) {
+  return `<a class="tool-card" href="${root}tools/${t.slug}/">
+  <span class="card-ico">${icon(t.icon, 22)}</span>
+  <div><h4>${T(`tool.${t.kind}.name`)}</h4><p>${T(`tool.${t.kind}.short`)}</p><span class="card-link">${T("tools.open")} ${icon("arrow", 16)}</span></div>
+</a>`;
+}
+function toolHero(root, crumbs, h1, lead) {
+  return `<section class="hero hero-sm tool-hero">
+  <div class="hero-bg"><div class="glow g1"></div><div class="glow g2"></div><div class="gridlines"></div></div>
+  <div class="wrap"><div class="hero-copy cs-hero">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="${root}">${T("crumb.home")}</a><span>/</span>${crumbs}</nav>
+    <h1>${h1}</h1>
+    <p class="lead">${lead}</p>
+  </div></div>
+</section>`;
+}
+function toolsIndexPage() {
+  const root = "../";
+  const ld = { "@context": "https://schema.org", "@type": "ItemList", name: "Free EV Tools", itemListElement: tools.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name[0], url: `${site.url}/tools/${t.slug}/` })) };
+  return `${head({ title: "Free EV Calculators Pakistan - Charging, Installment, Solar | EVMandi", description: "Free EV tools for Pakistan: eBike charging cost vs petrol, eBike installment (EMI) plan, and solar + EV load calculator. No sign-up.", path: "/tools/", root })}
+<body>
+${nav(root)}
+<main>
+${toolHero(root, `<b>${T("tools.nav")}</b>`, T("tools.nav"), T("tools.p"))}
+<section class="section"><div class="wrap"><div class="tools-grid">${tools.map((x) => toolCard(x, root)).join("")}</div></div></section>
+</main>
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+${footer(root)}`;
+}
+function toolPage(t) {
+  const root = "../../";
+  const k = `tool.${t.kind}`;
+  const url = `${site.url}/tools/${t.slug}/`;
+  const field = (f) => `<label class="tf"><span>${T(`${k}.f.${f.id}`)}</span><span class="tf-in"><input type="number" inputmode="decimal" name="${f.id}" value="${f.value}" min="0" step="any"${f.max ? ` max="${f.max}"` : ""}${f.zero ? " data-zero" : ""}><em>${esc(f.unit)}</em></span></label>`;
+  // <option> text cannot hold a <span>, so main.js switches it through data-i18n on the option itself.
+  const sel = t.select ? `<label class="tf tf-wide"><span>${T(`${k}.f.${t.select.id}`)}</span><select name="${t.select.id}">${t.select.options.map(([v, l]) => `<option value="${v}" data-i18n="${k}.v.${v}">${esc(l[0])}</option>`).join("")}</select></label>` : "";
+  const ld = [
+    { "@context": "https://schema.org", "@type": "WebApplication", name: t.name[0], url, applicationCategory: "FinanceApplication", operatingSystem: "Any", description: t.short[0], isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "PKR" }, publisher: { "@type": "Organization", name: "EVMandi", url: `${site.url}/` } },
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["EVMandi", `${site.url}/`], ["Free EV Tools", `${site.url}/tools/`], [t.name[0], url]].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })) },
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: t.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+  ];
+  return `${head({ title: `${t.title} | EVMandi`, description: `${t.short[0]} Free ${t.name[0]} by EVMandi, in PKR. No sign-up.`, path: `/tools/${t.slug}/`, root })}
+<body>
+${nav(root)}
+<main>
+${toolHero(root, `<a href="${root}tools/">${T("tools.nav")}</a><span>/</span><b>${T(`${k}.name`)}</b>`, T(`${k}.name`), T(`${k}.short`))}
+<section class="section tool-sec">
+  <div class="wrap">
+    <div class="tool" data-tool="${t.kind}" data-name="${esc(t.name[0])}">
+      <div class="tool-form"><h2>${T("tools.input")}</h2><div class="tf-grid">${t.fields.map(field).join("")}${sel}</div></div>
+      <div class="tool-res" aria-live="polite">
+        <div class="tool-main" data-line>${T(`${k}.main`)}<b dir="ltr" data-out="main">–</b></div>
+        <div class="tool-rows">${t.out.map(([id]) => `<div data-line>${T(`${k}.o.${id}`)}<b dir="ltr" data-out="${id}">–</b></div>`).join("")}</div>
+        <a class="btn btn-primary tool-share" href="https://wa.me/" target="_blank" rel="noopener">${whatsappSvg(16)} ${T("tools.share")}</a>
+      </div>
+      ${t.table ? `<div class="tool-table"><table><thead><tr>${t.table.map((_, i) => `<th>${T(`${k}.t.${i}`)}</th>`).join("")}</tr></thead><tbody></tbody></table></div>` : ""}
+    </div>
+    <div class="tool-how"><h2>${T("tools.how")}</h2><ul>${t.how.map((x) => `<li>${icon("check", 16)} <span>${esc(x)}</span></li>`).join("")}</ul><p class="muted">${esc(t.note)}</p></div>
+  </div>
+</section>
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="sec-head"><h2>${T("tools.soft")}</h2></div>
+    <div class="grid grid-3">${t.related.map((sl) => card(software.find((s) => s.slug === sl), root)).join("")}</div>
+  </div>
+</section>
+<section class="section" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="sec-head"><span class="eyebrow">${T("faq.eyebrow")}</span><h2>${T("faq.h")}</h2></div>
+    <div class="faq">${t.faqs.map(([q, a], i) => `<details${i === 0 ? " open" : ""}><summary>${esc(q)}<span class="faq-x"></span></summary><p>${esc(a)}</p></details>`).join("")}</div>
+  </div>
+</section>
+</main>
+${ld.map((x) => `<script type="application/ld+json">${JSON.stringify(x)}</script>`).join("\n")}
+<script src="${root}assets/tools.js?v=${VER}" defer></script>
 ${footer(root)}`;
 }
 
@@ -832,15 +986,27 @@ for (const p of posts) {
   mkdirSync(join(OUT, "blog", p.slug), { recursive: true });
   writeFileSync(join(OUT, "blog", p.slug, "index.html"), blogPostPage(p));
 }
+mkdirSync(join(OUT, "tools"), { recursive: true });
+writeFileSync(join(OUT, "tools", "index.html"), toolsIndexPage());
+for (const t of tools) {
+  mkdirSync(join(OUT, "tools", t.slug), { recursive: true });
+  writeFileSync(join(OUT, "tools", t.slug, "index.html"), toolPage(t));
+}
 mkdirSync(join(OUT, "login"), { recursive: true });
 writeFileSync(join(OUT, "login", "index.html"), loginPage());
 const ur = Object.fromEntries(Object.entries(strings).map(([k, v]) => [k, v[1]]));
 writeFileSync(join(OUT, "assets", "i18n.js"), `// Generated by build.mjs from src/i18n.mjs. Do not edit by hand.\nwindow.EVM_UR = ${JSON.stringify(ur)};\n`);
-const urls = ["/", ...software.map((s) => `/${s.slug}/`), "/blog/", ...posts.map((p) => `/blog/${p.slug}/`), ...caseStudies.filter((c) => !c.draft).map((c) => `/case-study/${c.slug}/`)];
+const urls = ["/", ...software.map((s) => `/${s.slug}/`), "/tools/", ...tools.map((t) => `/tools/${t.slug}/`), "/blog/", ...posts.map((p) => `/blog/${p.slug}/`), ...caseStudies.filter((c) => !c.draft).map((c) => `/case-study/${c.slug}/`)];
 writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url><loc>${site.url}${u}</loc></url>`).join("\n")}
 </urlset>
 `);
+// Clickable software demos: demos/<name>/index.html -> /demo/<name>/
+for (const s of software.filter((x) => x.demo)) {
+  const dir = join(OUT, "demo", s.demo);
+  mkdirSync(dir, { recursive: true });
+  copyFileSync(join("demos", s.demo, "index.html"), join(dir, "index.html"));
+}
 writeFileSync(join(OUT, "robots.txt"), `User-agent: *\nAllow: /\nDisallow: /login/\nSitemap: ${site.url}/sitemap.xml\n`);
 console.log(`Built home, login and ${software.length} software pages into ${OUT}/`);

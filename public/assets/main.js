@@ -52,14 +52,17 @@
     });
   });
 
-  // ---------- Demo video: load YouTube only after a click ----------
+  // ---------- Demo video: the file downloads only after a click ----------
   document.querySelectorAll(".video-facade").forEach((btn) => btn.addEventListener("click", () => {
-    const f = document.createElement("iframe");
-    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(btn.dataset.yt)}?autoplay=1&rel=0`;
-    f.title = btn.getAttribute("aria-label") || "Demo video";
-    f.allow = "autoplay; encrypted-media; picture-in-picture";
-    f.allowFullscreen = true;
-    btn.replaceWith(f);
+    const v = document.createElement("video");
+    v.src = btn.dataset.src;
+    v.poster = btn.querySelector("img").src;
+    v.controls = true;
+    v.playsInline = true;
+    v.setAttribute("aria-label", btn.getAttribute("aria-label"));
+    btn.replaceWith(v);
+    v.focus();
+    v.play().catch(() => {});
   }));
 
   // ---------- Login (portal not live yet) ----------
