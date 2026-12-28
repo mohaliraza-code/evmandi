@@ -636,6 +636,8 @@ export const software = [
       ["How does it help with the ROI of an exhibition?", "It keeps the stall cost, the leads and the sales that came from them in one report, so you can see what the exhibition earned and which leads still need a call."],
       ["Does it work for exhibitions outside the EV industry?", "Yes. Any company that takes a stall at a trade show, business expo or industrial exhibition can use it."],
     ],
+    demo: "ev-expo",
+    video: { file: "ev-expo-event-software-demo", w: 720, h: 1280, sec: 100, date: "2026-12-28", points: ["Visitor details on mobile or tablet", "Query, quantity, price and feedback", "Hot, warm and cold leads", "AI Workflow follow-ups with WhatsApp message", "Exhibition ROI in one report", "Online registration and stall booking", "QR ticket check-in at the gate"] },
     audience: ["Companies with an expo stall", "Exhibition and event organisers", "EV and solar brands", "Trade associations and chambers"],
   },
 ];
